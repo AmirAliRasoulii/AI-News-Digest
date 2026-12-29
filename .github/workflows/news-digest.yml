@@ -20,6 +20,29 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      - name: Validate required repository secrets
+        shell: bash
+        env:
+          GEMINI_API_KEY: \${{ secrets.GEMINI_API_KEY }}
+          TELEGRAM_BOT_TOKEN: \${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: \${{ secrets.TELEGRAM_CHAT_ID }}
+        run: |
+          missing=()
+          for name in GEMINI_API_KEY TELEGRAM_BOT_TOKEN TELEGRAM_CHAT_ID; do
+            value="\${!name:-}"
+            if [[ -z "\${value//[[:space:]]/}" ]]; then
+              missing+=("$name")
+            fi
+          done
+
+          if (( \${#missing[@]} )); then
+            echo "::error title=Missing GitHub repository secrets::Missing or empty: \${missing[*]}"
+            echo "Add these exact names under Settings > Secrets and variables > Actions > Repository secrets."
+            exit 1
+          fi
+
+          echo "All required repository secrets are present. Values are hidden."
+
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
