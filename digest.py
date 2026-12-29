@@ -90,12 +90,22 @@ def fetch_articles():
 
 
 def _bounded_text(value, limit, fallback=""):
-    """Coerce model output to bounded text before it reaches HTML formatting."""
+    """Coerce model output to bounded text measured in UTF-16 code units."""
     if value is None:
         value = fallback
     if not isinstance(value, str):
         value = str(value)
-    return value.strip()[:limit]
+    value = value.strip()
+    if not value and fallback:
+        value = fallback if isinstance(fallback, str) else str(fallback)
+    bounded, used = [], 0
+    for character in value:
+        units = 2 if ord(character) > 0xFFFF else 1
+        if used + units > limit:
+            break
+        bounded.append(character)
+        used += units
+    return "".join(bounded)
 
 
 def _normalized_title(title):
@@ -330,7 +340,7 @@ def format_message(stories):
         raw_link = canonicalize_link(_bounded_text(story.get("link"), 2000))
         parsed_link = urlsplit(raw_link)
         if (
-            len(raw_link) <= 1200
+            len(raw_link) <= 600
             and parsed_link.scheme in {"http", "https"}
             and bool(parsed_link.netloc)
         ):
@@ -339,7 +349,8 @@ def format_message(stories):
             link_line = "🔗 لینک منبع در دسترس نیست."
 
         try:
-            score = max(0.0, min(10.0, float(story.get("importance_score", 0))))
+            score = float(story.get("importance_score", 0))
+            score = max(0.0, min(10.0, score)) if math.isfinite(score) else 0.0
         except (TypeError, ValueError):
             score = 0.0
         try:
