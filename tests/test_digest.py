@@ -117,6 +117,14 @@ class DigestTests(unittest.TestCase):
         self.assertIn("A &lt;B&gt; release", message)
         self.assertIn("&amp;", message)
 
+    def test_workflow_expressions_are_not_escaped(self):
+        with open(".github/workflows/news-digest.yml", "r", encoding="utf-8") as file:
+            workflow = file.read()
+        self.assertNotIn(chr(92) + chr(36) + "{{", workflow)
+        self.assertIn(chr(36) + "{{ secrets.GEMINI_API_KEY }}", workflow)
+        self.assertIn(chr(36) + "{{ secrets.TELEGRAM_BOT_TOKEN }}", workflow)
+        self.assertIn('cron: "17 0,8,16 * * *"', workflow)
+
     def test_message_chunking_keeps_all_story_blocks_under_limit(self):
         message = "\n\n━━━━━━━━━━━━━━━━━━\n\n".join(
             f"<b>Story {i}</b>\n" + ("x" * 1200)
