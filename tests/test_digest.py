@@ -237,7 +237,7 @@ class DigestTests(unittest.TestCase):
             "link": "https://example.com/story",
         }])
 
-        self.assertTrue(message.startswith("\u200f"))
+        self.assertTrue(message.startswith("<b>\u200f"))
         self.assertIn("\u2066GPT-5\u2069", message)
         self.assertIn("\u2066Python 3\u2069", message)
         self.assertIn("\u2066New GPT-5 release\u2069", message)
