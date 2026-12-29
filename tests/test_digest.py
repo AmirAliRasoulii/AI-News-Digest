@@ -117,12 +117,38 @@ class DigestTests(unittest.TestCase):
         self.assertIn("A &lt;B&gt; release", message)
         self.assertIn("&amp;", message)
 
+    def test_validate_configuration_accepts_all_required_telegram_settings(self):
+        env = {
+            "GEMINI_API_KEY": "test-key",
+            "TELEGRAM_BOT_TOKEN": "test-token",
+            "TELEGRAM_CHAT_ID": "123456",
+        }
+        with patch.dict(os.environ, env, clear=True), \
+             patch.object(digest, "DELIVERY_METHOD", "telegram"):
+            digest.validate_configuration()
+
+    def test_validate_configuration_names_missing_settings_without_values(self):
+        env = {
+            "GEMINI_API_KEY": "test-key",
+            "TELEGRAM_BOT_TOKEN": "   ",
+            "TELEGRAM_CHAT_ID": "",
+        }
+        with patch.dict(os.environ, env, clear=True), \
+             patch.object(digest, "DELIVERY_METHOD", "telegram"):
+            with self.assertRaisesRegex(
+                RuntimeError,
+                "TELEGRAM_BOT_TOKEN, TELEGRAM_CHAT_ID",
+            ):
+                digest.validate_configuration()
+
     def test_workflow_expressions_are_not_escaped(self):
         with open(".github/workflows/news-digest.yml", "r", encoding="utf-8") as file:
             workflow = file.read()
         self.assertNotIn(chr(92) + chr(36) + "{{", workflow)
         self.assertIn(chr(36) + "{{ secrets.GEMINI_API_KEY }}", workflow)
         self.assertIn(chr(36) + "{{ secrets.TELEGRAM_BOT_TOKEN }}", workflow)
+        self.assertIn("Validate required repository secrets", workflow)
+        self.assertIn("TELEGRAM_CHAT_ID", workflow)
         self.assertIn('cron: "17 0,8,16 * * *"', workflow)
 
     def test_duplicate_and_malformed_gemini_items_are_ignored(self):
