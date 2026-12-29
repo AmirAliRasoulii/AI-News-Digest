@@ -533,18 +533,49 @@ def summarize_with_llm(articles):
     )
     return selected_stories, list(dict.fromkeys(processed_links))
 
+_BIDI_CONTROL_TRANSLATION = str.maketrans(
+    "",
+    "",
+    "\u061c\u200e\u200f\u202a\u202b\u202c\u202d\u202e\u2066\u2067\u2068\u2069",
+)
+_LTR_RUN_PATTERN = re.compile(
+    r"(?<![A-Za-z0-9])([A-Za-z0-9](?:[A-Za-z0-9 _./:+#@%\-]*[A-Za-z0-9+#])?)(?![A-Za-z0-9])"
+)
+
+
+def _rtl_text(value):
+    """Keep each paragraph RTL while isolating Latin/numeric runs as LTR."""
+    clean = str(value or "").translate(_BIDI_CONTROL_TRANSLATION)
+    clean = clean.replace("\r\n", "\n").replace("\r", "\n")
+    return "\n".join(
+        "\u200f" + _LTR_RUN_PATTERN.sub(
+            lambda match: "\u2066" + match.group(1) + "\u2069",
+            line,
+        )
+        for line in clean.split("\n")
+    )
+
+
+def _rtl_html(value):
+    """Escape text for Telegram HTML after applying safe bidi direction marks."""
+    return html.escape(_rtl_text(value))
+
+
 def format_message(stories):
     timestamp = datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC")
-    blocks = [f"🧠 <b>رادار شخصی AI و توسعه نرم‌افزار</b>\n<i>{timestamp}</i>"]
+    blocks = [
+        f"<b>{_rtl_html('🧠 رادار شخصی AI و توسعه نرم‌افزار')}</b>\n"
+        f"<i>{_rtl_html(timestamp)}</i>"
+    ]
     for number, story in enumerate(stories, start=1):
-        title = html.escape(_bounded_text(story.get("title"), 220, "خبر جدید"))
-        original_title = html.escape(_bounded_text(story.get("original_title"), 250))
-        source = html.escape(_bounded_text(story.get("source"), 100))
-        category = html.escape(_bounded_text(story.get("category"), 60, "AI / Software"))
-        summary = html.escape(_bounded_text(story.get("summary"), 1100))
-        why = html.escape(_bounded_text(story.get("why_it_matters"), 500))
-        technical = html.escape(_bounded_text(story.get("technical_note"), 700))
-        value = html.escape(_bounded_text(story.get("developer_value"), 350))
+        title = _bounded_text(story.get("title"), 220, "خبر جدید")
+        original_title = _bounded_text(story.get("original_title"), 250)
+        source = _bounded_text(story.get("source"), 100)
+        category = _bounded_text(story.get("category"), 60, "AI / Software")
+        summary = _bounded_text(story.get("summary"), 1100)
+        why = _bounded_text(story.get("why_it_matters"), 500)
+        technical = _bounded_text(story.get("technical_note"), 700)
+        value = _bounded_text(story.get("developer_value"), 350)
         raw_link = canonicalize_link(_bounded_text(story.get("link"), 2000))
         parsed_link = urlsplit(raw_link)
         if (
@@ -552,9 +583,12 @@ def format_message(stories):
             and parsed_link.scheme in {"http", "https"}
             and bool(parsed_link.netloc)
         ):
-            link_line = f'<a href="{html.escape(raw_link, quote=True)}">مشاهده منبع اصلی</a>'
+            link_line = (
+                f'<a href="{html.escape(raw_link, quote=True)}">'
+                f'{_rtl_html("مشاهده منبع اصلی")}</a>'
+            )
         else:
-            link_line = "🔗 لینک منبع در دسترس نیست."
+            link_line = _rtl_html("🔗 لینک منبع در دسترس نیست.")
 
         try:
             score = float(story.get("importance_score", 0))
@@ -570,7 +604,7 @@ def format_message(stories):
             industry_score = max(0.0, min(10.0, industry_score)) if math.isfinite(industry_score) else score
         except (TypeError, ValueError):
             industry_score = score
-        personal_reason = html.escape(_bounded_text(story.get("personal_reason"), 250))
+        personal_reason = _bounded_text(story.get("personal_reason"), 250)
         try:
             technical_depth_score = float(story.get("technical_depth_score", 0))
             technical_depth_score = max(0.0, min(10.0, technical_depth_score)) if math.isfinite(technical_depth_score) else 0.0
@@ -578,42 +612,63 @@ def format_message(stories):
             technical_depth_score = 0.0
         evidence = _bounded_text(story.get("evidence_type"), 40)
         exceptional_selection = story.get("exceptional_selection") is True
-        selection_reason = html.escape(_bounded_text(story.get("selection_reason"), 300))
+        selection_reason = _bounded_text(story.get("selection_reason"), 300)
         item_kind = _bounded_text(story.get("item_kind"), 40, "news")
         published = _bounded_text(story.get("published"), 60)
         if item_kind == "daily_trend":
             freshness_line = "📈 وضعیت: Daily Trending فعلی؛ لزوماً به معنی انتشار جدید نیست."
         elif published:
-            freshness_line = f"📅 تاریخ انتشار: {html.escape(published[:10])}"
+            freshness_line = f"📅 تاریخ انتشار: {published[:10]}"
         else:
             freshness_line = "📅 تاریخ انتشار: نامشخص"
 
         lines = [
-            f"<b>{number}. {title}</b>",
-            f"<i>{original_title}</i>" if original_title else "",
-            f"🏷 {category}  ·  🎯 ارزش برای تو: {score:.1f}/10  ·  🧪 عمق فنی: {technical_depth_score:.1f}/10  ·  🌍 اثر عمومی: {industry_score:.1f}/10",
-            f"📰 منبع: {source}  ·  اطمینان: {confidence}/100",
-            freshness_line,
+            f"<b>{_rtl_html(f'{number}. {title}')}</b>",
+            f"<i>{_rtl_html(original_title)}</i>" if original_title else "",
+            _rtl_html(
+                f"🏷 {category}  ·  🎯 ارزش برای تو: {score:.1f}/10  ·  "
+                f"🧪 عمق فنی: {technical_depth_score:.1f}/10  ·  "
+                f"🌍 اثر عمومی: {industry_score:.1f}/10"
+            ),
+            _rtl_html(f"📰 منبع: {source}  ·  اطمینان: {confidence}/100"),
+            _rtl_html(freshness_line),
             "",
-            f"<b>📌 ماجرا چیه؟</b>\n{summary}",
-            f"<b>💡 چرا مهمه؟</b>\n{why}",
+            f"<b>{_rtl_html('📌 ماجرا چیه؟')}</b>\n{_rtl_html(summary)}",
+            f"<b>{_rtl_html('💡 چرا مهمه؟')}</b>\n{_rtl_html(why)}",
         ]
         if personal_reason:
-            lines.append(f"<b>🎯 چرا به کارت میاد؟</b>\n{personal_reason}")
+            lines.append(
+                f"<b>{_rtl_html('🎯 چرا به کارت میاد؟')}</b>\n"
+                f"{_rtl_html(personal_reason)}"
+            )
         if technical:
-            lines.append(f"<b>🧩 نکته فنی به زبان ساده</b>\n{technical}")
+            lines.append(
+                f"<b>{_rtl_html('🧩 نکته فنی به زبان ساده')}</b>\n"
+                f"{_rtl_html(technical)}"
+            )
         if value:
-            lines.append(f"<b>👨‍💻 به درد چه کسی می‌خوره؟</b>\n{value}")
+            lines.append(
+                f"<b>{_rtl_html('👨‍💻 به درد چه کسی می‌خوره؟')}</b>\n"
+                f"{_rtl_html(value)}"
+            )
         if exceptional_selection:
-            lines.insert(4, "⭐ <i>انتخاب ویژه پس از بررسی دقیق خبرهای امتیاز ۶ تا ۶.۹</i>")
+            lines.insert(
+                4,
+                f"<i>{_rtl_html('⭐ انتخاب ویژه پس از بررسی دقیق خبرهای امتیاز ۶ تا ۶.۹')}</i>",
+            )
             if selection_reason:
-                lines.insert(5, f"📝 دلیل انتخاب ویژه: {selection_reason}")
+                lines.insert(
+                    5,
+                    _rtl_html(f"📝 دلیل انتخاب ویژه: {selection_reason}"),
+                )
         if evidence == "community_unverified":
-            lines.insert(4, "⚠️ <i>گزارش جامعه است و مستقلاً تأیید نشده.</i>")
+            lines.insert(
+                4,
+                _rtl_html("⚠️ گزارش جامعه است و مستقلاً تأیید نشده."),
+            )
         lines.append(link_line)
         blocks.append("\n".join(line for line in lines if line is not None))
     return "\n\n━━━━━━━━━━━━━━━━━━\n\n".join(blocks)
-
 
 def _telegram_length(value):
     """Telegram's message limit is counted conservatively in UTF-16 code units."""
