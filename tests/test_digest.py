@@ -193,9 +193,10 @@ class DigestTests(unittest.TestCase):
             "confidence": 95, "evidence_type": "verified_source",
             "link": "https://example.com/ling",
         }])
-        self.assertIn("ارزش برای تو: 10.0/10", message)
-        self.assertIn("اثر عمومی: 7.0/10", message)
-        self.assertIn("عمق فنی: 8.5/10", message)
+        visible_message = message.translate(str.maketrans("", "", "\u200e\u200f\u2066\u2067\u2068\u2069"))
+        self.assertIn("ارزش برای تو: 10.0/10", visible_message)
+        self.assertIn("اثر عمومی: 7.0/10", visible_message)
+        self.assertIn("عمق فنی: 8.5/10", visible_message)
         self.assertIn("چرا به کارت میاد؟", message)
         self.assertIn("SWE-bench", message)
 
@@ -215,8 +216,47 @@ class DigestTests(unittest.TestCase):
             "link": "https://example.com/?a=1&b=2",
         }])
         self.assertIn("خلاصه", message)
-        self.assertIn("A &lt;B&gt; release", message)
+        self.assertIn("&lt;", message)
+        self.assertIn("&gt;", message)
+        self.assertIn("release", message)
         self.assertIn("&amp;", message)
+
+    def test_telegram_format_keeps_persian_rtl_and_latin_runs_ltr(self):
+        message = digest.format_message([{
+            "title": "مدل GPT-5 برای Python 3",
+            "original_title": "New GPT-5 release",
+            "source": "Engineering Blog",
+            "summary": "در نسخه Node.js 22، API جدید منتشر شده.",
+            "why_it_matters": "برای توسعه‌دهنده‌ها مفید است.",
+            "technical_note": "پشتیبانی از C++ و PostgreSQL",
+            "developer_value": "Backend engineers",
+            "category": "AI Engineering",
+            "importance_score": 9.2,
+            "confidence": 95,
+            "evidence_type": "verified_source",
+            "link": "https://example.com/story",
+        }])
+
+        self.assertTrue(message.startswith("\u200f"))
+        self.assertIn("\u2066GPT-5\u2069", message)
+        self.assertIn("\u2066Python 3\u2069", message)
+        self.assertIn("\u2066New GPT-5 release\u2069", message)
+        self.assertIn("\u2066Node.js 22\u2069", message)
+        self.assertIn("\u2066PostgreSQL\u2069", message)
+
+    def test_telegram_format_strips_untrusted_bidi_overrides(self):
+        message = digest.format_message([{
+            "title": "عنوان عادی",
+            "summary": "متن مخرب\u202eTXT",
+            "why_it_matters": "توضیح",
+            "technical_note": "",
+            "developer_value": "",
+            "importance_score": 8,
+            "confidence": 90,
+            "evidence_type": "verified_source",
+            "link": "https://example.com/story",
+        }])
+        self.assertNotIn("\u202e", message)
 
     def test_validate_configuration_accepts_all_required_telegram_settings(self):
         env = {
@@ -622,8 +662,9 @@ class DigestTests(unittest.TestCase):
                 "link": "https://huggingface.co/papers/new",
             },
         ])
-        self.assertIn("Daily Trending فعلی", message)
-        self.assertIn("2026-12-29", message)
+        visible_message = message.translate(str.maketrans("", "", "\u200e\u200f\u2066\u2067\u2068\u2069"))
+        self.assertIn("Daily Trending فعلی", visible_message)
+        self.assertIn("2026-12-29", visible_message)
 
 
 if __name__ == "__main__":
