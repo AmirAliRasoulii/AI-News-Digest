@@ -21,7 +21,7 @@ from datetime import datetime, timezone, timedelta
 import feedparser
 import requests
 
-from extra_sources import fetch_extra_articles
+from extra_sources import fetch_all_extra_articles
 
 # ---------------------------------------------------------------------------
 # Configuration
@@ -294,7 +294,7 @@ def send_email(message):
 
 def main():
     all_articles = fetch_articles()
-    extra_articles = fetch_extra_articles()
+    extra_articles = fetch_all_extra_articles()
     all_articles.extend(extra_articles)
     print(f"Fetched {len(extra_articles)} additional articles from AI-focused sources")
     print(f"Fetched {len(all_articles)} raw articles")
