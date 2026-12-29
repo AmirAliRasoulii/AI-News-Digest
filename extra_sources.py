@@ -23,6 +23,7 @@ ALPHASIGNAL_LATEST_URL = "https://alphasignal.ai/?sort=latest"
 REDDIT_NEW_URL = "https://www.reddit.com/r/LocalLLaMA/new.json?limit=50&raw_json=1"
 
 EXTRA_FEEDS = [
+    # Existing AI discovery and primary research sources.
     "https://alphasignal.ai/feed.xml",
     "https://huggingface.co/blog/feed.xml",
     "https://www.producthunt.com/feed?category=artificial-intelligence",
@@ -30,6 +31,25 @@ EXTRA_FEEDS = [
     "https://simonwillison.net/atom/everything/",
     "https://research.google/blog/rss/",
     "https://deepmind.google/blog/rss.xml",
+
+    # AI engineering, research explainers, models, and agent tooling.
+    "https://latent.space/feeds/news.xml",
+    "https://charonhub.deeplearning.ai/rss/",
+    "https://importai.substack.com/feed",
+    "https://thegradient.pub/rss/",
+    "https://huyenchip.com/feed.xml",
+    "https://openai.com/news/engineering/rss.xml",
+    "https://vllm.ai/blog/rss.xml",
+    "https://ollama.com/blog/rss.xml",
+    "https://blog.langchain.dev/rss.xml",
+
+    # Core software engineering, architecture, systems, and developer platforms.
+    "https://feed.infoq.com/",
+    "https://martinfowler.com/feed.atom",
+    "https://newsletter.pragmaticengineer.com/feed",
+    "https://thenewstack.io/feed/",
+    "https://blog.cloudflare.com/rss/",
+    "https://github.blog/changelog/feed/",
 ]
 
 _RETRYABLE_STATUS = {429, 500, 502, 503, 504}
