@@ -270,6 +270,13 @@ class DigestTests(unittest.TestCase):
         self.assertIn("🧩 نکته فنی به زبان ساده", message)
         self.assertTrue(message.endswith("</a>"))
 
+    def test_editorial_prompt_prioritizes_personal_developer_interests_and_benchmarks(self):
+        self.assertIn("ارزش یادگیری و کاربرد این خبر", digest.EDITORIAL_PROMPT)
+        self.assertIn("AI Coding", digest.EDITORIAL_PROMPT)
+        self.assertIn("Agentic workflows", digest.EDITORIAL_PROMPT)
+        self.assertIn("benchmark_details_fa", digest.EDITORIAL_PROMPT)
+        self.assertIn("شرایط آزمایش", digest.EDITORIAL_PROMPT)
+
     def test_editorial_prompt_prioritizes_plain_persian_and_explains_jargon(self):
         self.assertIn("فارسی روان، طبیعی و قابل‌فهم", digest.EDITORIAL_PROMPT)
         self.assertIn("خبرهای استثنایی", digest.EDITORIAL_PROMPT)
@@ -279,6 +286,24 @@ class DigestTests(unittest.TestCase):
         self.assertIn("همان بار اول در یک عبارت کوتاه و ساده توضیح بده", digest.EDITORIAL_PROMPT)
         self.assertIn("ماجرا چیه؟", digest.EDITORIAL_PROMPT)
         self.assertIn("به درد چه کسی می‌خوره؟", digest.EDITORIAL_PROMPT)
+
+    def test_format_message_displays_benchmark_details(self):
+        message = digest.format_message([{
+            "title": "مدل جدید",
+            "source": "منبع اصلی",
+            "summary": "خلاصه",
+            "why_it_matters": "اهمیت",
+            "technical_note": "روش فنی",
+            "benchmark_details": "SWE-bench: 72% در برابر baseline برابر 65%، با شرایط آزمون یکسان.",
+            "developer_value": "کاربرد",
+            "importance_score": 9.5,
+            "confidence": 95,
+            "evidence_type": "verified_source",
+            "link": "https://example.com/story",
+        }])
+        self.assertIn("اعداد و شواهد فنی", message)
+        self.assertIn("SWE-bench", message)
+        self.assertIn("72%", message)
 
     def test_format_message_marks_exceptional_borderline_story(self):
         message = digest.format_message([{
