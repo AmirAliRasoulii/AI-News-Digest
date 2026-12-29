@@ -145,9 +145,9 @@ class DigestTests(unittest.TestCase):
             stories, processed = digest.summarize_with_llm(candidates)
 
         self.assertEqual([story["title"] for story in stories], ["خبر استاندارد", "خبر استثنایی"])
-        self.assertTrue(stories[0]["exceptional_selection"])
-        self.assertEqual(stories[0]["selection_reason"], "اثر عملی مشخص")
-        self.assertFalse(stories[1]["exceptional_selection"])
+        self.assertTrue(stories[1]["exceptional_selection"])
+        self.assertEqual(stories[1]["selection_reason"], "اثر عملی مشخص")
+        self.assertFalse(stories[0]["exceptional_selection"])
         self.assertEqual(len(processed), 5)
 
     def test_telegram_format_escapes_html_and_contains_persian_analysis(self):
