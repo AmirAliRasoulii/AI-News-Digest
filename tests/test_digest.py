@@ -125,6 +125,69 @@ class DigestTests(unittest.TestCase):
         self.assertIn(chr(36) + "{{ secrets.TELEGRAM_BOT_TOKEN }}", workflow)
         self.assertIn('cron: "17 0,8,16 * * *"', workflow)
 
+    def test_duplicate_and_malformed_gemini_items_are_ignored(self):
+        candidate = {
+            "title": "Original title",
+            "link": "https://example.com/story",
+            "source": "Test source",
+            "excerpt": "A short excerpt.",
+            "published": "",
+        }
+        response_data = {
+            "candidates": [{
+                "content": {"parts": [{
+                    "text": json.dumps([
+                        {
+                            "index": 0, "keep": True, "importance_score": 8.5,
+                            "title_fa": "اولین پاسخ", "summary_fa": "خلاصه",
+                            "why_it_matters_fa": "اهمیت", "technical_note_fa": "فنی",
+                            "developer_value_fa": "کاربرد", "confidence": 95,
+                        },
+                        {
+                            "index": 0, "keep": True, "importance_score": 9.9,
+                            "title_fa": "پاسخ تکراری",
+                        },
+                        "not-an-object",
+                    ], ensure_ascii=False)
+                }]}
+            }]
+        }
+        mock_response = Mock()
+        mock_response.json.return_value = response_data
+        mock_response.raise_for_status.return_value = None
+        with patch.object(digest, "GEMINI_API_KEY", "test-key"), \
+             patch.object(digest.requests, "post", return_value=mock_response), \
+             patch.object(digest.time, "sleep"):
+            stories, processed = digest.summarize_with_gemini([candidate])
+        self.assertEqual(len(stories), 1)
+        self.assertEqual(stories[0]["title"], "اولین پاسخ")
+        self.assertEqual(processed, ["https://example.com/story"])
+
+    def test_format_message_bounds_model_text_and_preserves_html(self):
+        message = digest.format_message([{
+            "title": "خبر",
+            "original_title": "عنوان اصلی",
+            "source": "منبع",
+            "summary": "x" * 5000,
+            "why_it_matters": "y" * 1000,
+            "technical_note": "z" * 1000,
+            "developer_value": "v" * 1000,
+            "category": "Models",
+            "importance_score": 8,
+            "confidence": 95,
+            "evidence_type": "verified_source",
+            "link": "https://example.com/story?a=1&b=2",
+        }])
+        self.assertLessEqual(len(message), 3900)
+        self.assertIn("x" * 700, message)
+        self.assertNotIn("x" * 701, message)
+        self.assertTrue(message.endswith("</a>"))
+
+    def test_chunk_message_refuses_to_cut_through_html(self):
+        oversized = "<b>" + ("x" * 200) + "</b>"
+        with self.assertRaises(ValueError):
+            digest._chunk_message(oversized, limit=100)
+
     def test_message_chunking_keeps_all_story_blocks_under_limit(self):
         message = "\n\n━━━━━━━━━━━━━━━━━━\n\n".join(
             f"<b>Story {i}</b>\n" + ("x" * 1200)
