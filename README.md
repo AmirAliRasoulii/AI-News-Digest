@@ -1,87 +1,96 @@
-# AI news digest
+# AI & Software News Digest (Persian Telegram)
 
-Fetches AI/tech news from a handful of RSS feeds, has a free-tier LLM
-(Gemini) pick and summarize the most significant stories, and sends
-you a digest twice a day — via Telegram or email. Runs entirely on
-GitHub Actions' free tier, so there's no server to host or pay for.
+A serverless personal news curator based on the original AI-News-Digest project.
+It runs on GitHub Actions every 8 hours, collects AI and software news, asks
+Gemini to select and explain high-signal items in Persian, and sends them to Telegram.
 
-## How it works
+## Behavior
 
-1. `digest.py` pulls recent articles from the feeds listed at the top
-   of the file (TechCrunch AI, The Verge, Ars Technica, MIT Tech
-   Review, VentureBeat AI, Hacker News, arXiv cs.AI, Wired AI).
-2. It drops anything you've already been sent (tracked in `seen.json`,
-   which the workflow commits back to the repo each run) and anything
-   older than ~14 hours.
-3. The remaining articles go to Gemini's free-tier API, which picks
-   the ~10 best stories and writes a short summary of each.
-4. The digest is sent to you via Telegram or email.
-5. `.github/workflows/news-digest.yml` runs this on a schedule — by
-   default 8am and 8pm UTC — for free.
+- Scheduled at 00:17, 08:17, and 16:17 UTC.
+- Every collected candidate is evaluated in batches.
+- No fixed output-story limit: every item that passes the editorial threshold is sent.
+- Default editorial threshold: 7/10.
+- Persian title, summary, why-it-matters, technical note, and developer value.
+- Model names, library names, Frameworks, APIs, and technical terms remain in English.
+- URL canonicalization and duplicate headline filtering.
+- 45-day sent/processed history to reduce repeated model and repository trend alerts.
+- No empty digest. If Gemini fails, raw headlines are not sent.
+- Selected stories are marked seen only after successful delivery to Telegram.
+
+## Sources
+
+The original technology feeds are retained:
+- TechCrunch AI
+- The Verge
+- Ars Technica
+- MIT Technology Review
+- VentureBeat AI
+- Hacker News
+- arXiv cs.AI
+- WIRED AI
+
+Additional sources:
+- AlphaSignal RSS: https://alphasignal.ai/feed.xml
+- Hugging Face Blog RSS
+- Hugging Face Trending Models API
+- Hugging Face Daily Papers API
+- Reddit r/LocalLLaMA RSS
+- Product Hunt AI RSS
+- GitHub Trending page (HTML; GitHub has no official Trending REST API)
+- The Decoder RSS
+- Simon Willison Atom feed
+- Google Research RSS
+- Google DeepMind RSS
+
+A source timeout, 403, or feed-format problem is logged and skipped without stopping other collectors.
 
 ## Setup
 
-### 1. Create the repo
+### Telegram
+1. Create a bot with @BotFather.
+2. Send /start to your bot.
+3. Get the chat ID from the Telegram Bot API getUpdates endpoint using your bot token.
 
-Create a new GitHub repository and add these files, keeping the
-folder structure intact (the workflow file must stay at
-`.github/workflows/news-digest.yml`). Public repos get unlimited free
-Actions minutes; private repos get a generous free monthly quota too.
+### Gemini
+Create an API key in https://aistudio.google.com/apikey.
+The default model is gemini-3.8-flash. The Gemini app subscription and Gemini API access are separate;
+check the API project's current free-tier quota or billing credits in AI Studio.
 
-### 2. Get a free Gemini API key
+### GitHub Actions secrets
+In Settings → Secrets and variables → Actions → New repository secret, add:
+- GEMINI_API_KEY
+- TELEGRAM_BOT_TOKEN
+- TELEGRAM_CHAT_ID
 
-Go to [Google AI Studio](https://aistudio.google.com/), sign in, and
-create an API key. No credit card required. Free-tier rate limits
-change from time to time — check the current numbers on the API key
-page if you're curious, but at two runs a day you'll never get close.
+Optional repository variable:
+- GEMINI_MODEL (default: gemini-3.8-flash)
 
-### 3. Set up delivery
+### Test
+Open Actions → Tests. The test workflow also runs on pushes and pull requests.
+After adding secrets, open Actions → AI News Digest and choose Run workflow for a live Telegram test.
 
-**Telegram (simplest):**
-1. Message [@BotFather](https://t.me/BotFather) on Telegram, send
-   `/newbot`, and follow the prompts. It'll give you a bot token.
-2. Send your new bot any message (so it can find your chat).
-3. Visit `https://api.telegram.org/bot<YOUR_TOKEN>/getUpdates` in a
-   browser and find the `"chat":{"id": ...}` value — that's your chat ID.
+## Tuning
+- MIN_IMPORTANCE_SCORE: default 7.0. Increase for fewer, higher-signal items.
+- LOOKBACK_HOURS: default 12, slightly longer than the 8-hour schedule to avoid gaps.
+- GEMINI_MODEL: set as a repository variable.
+- Editorial policy is in EDITORIAL_PROMPT in digest.py.
 
-**Email (alternative):**
-1. Turn on 2-factor authentication on the Gmail account you want to
-   send from.
-2. Generate an [app password](https://myaccount.google.com/apppasswords).
-3. In `.github/workflows/news-digest.yml`, change `DELIVERY_METHOD`
-   from `telegram` to `email`.
+## Cost
+- GitHub Actions runs without an always-on server.
+- Public RSS feeds, Hugging Face public APIs, and GitHub Trending do not require paid API keys.
+- Gemini API usage is separate from the Gemini app subscription. Free-tier eligibility and quotas vary by project and account; check AI Studio before relying on free usage.
+- Telegram Bot API is used for delivery.
 
-### 4. Add secrets
+## Development
+Install dependencies and run:
 
-In your repo: **Settings → Secrets and variables → Actions → New
-repository secret.** Add:
+    python -m pip install -r requirements.txt
+    python -m compileall -q .
+    python -m unittest discover -s tests -v
 
-- `GEMINI_API_KEY`
-- `TELEGRAM_BOT_TOKEN` and `TELEGRAM_CHAT_ID` (if using Telegram)
-- `EMAIL_FROM`, `EMAIL_TO`, `EMAIL_APP_PASSWORD` (if using email)
-
-### 5. Test it
-
-Go to the **Actions** tab → **AI News Digest** → **Run workflow** to
-trigger it manually before waiting for the schedule.
-
-## Adjusting things
-
-- **Schedule**: edit the two `cron` lines in the workflow file. GitHub
-  Actions schedules are always UTC — convert your preferred local
-  times manually, and expect runs to sometimes fire a few minutes late
-  during peak periods.
-- **Sources**: edit the `FEEDS` list in `digest.py` — add or remove
-  any RSS feed URL.
-- **How many stories**: change `MAX_STORIES` in `digest.py`.
-- **Lookback window**: change `LOOKBACK_HOURS` if you shift the
-  schedule times and need the window to match.
-
-## Notes
-
-- Google's free tier terms allow your prompts to be used to improve
-  their models, so don't route anything sensitive through this.
-- If the Gemini call fails for a run, the script falls back to sending
-  raw headlines instead of skipping delivery entirely.
-- Total cost: $0, as long as you stay within GitHub Actions' and
-  Gemini's free tiers.
+## Limitations
+- RSS/community endpoints can rate-limit or change; failed sources are logged and skipped.
+- GitHub Trending is a public HTML page, not a stable API; its markup may change.
+- Reddit and Hacker News are community sources, not independent verification.
+- The digest uses feed/API text available to it and does not bypass paywalls.
+- Gemini quota failures leave the affected batch for a later run; the system will not silently send unreviewed headlines.
