@@ -109,6 +109,47 @@ class DigestTests(unittest.TestCase):
             submitted_counts.append(len(submitted_items))
         self.assertEqual(submitted_counts, [5, 5, 2])
 
+    def test_borderline_scores_require_explicit_exceptional_approval(self):
+        candidates = [{
+            "title": f"Candidate {i}",
+            "link": f"https://example.com/{i}",
+            "source": "Test source",
+            "excerpt": "A sufficiently detailed test excerpt.",
+            "published": "",
+        } for i in range(5)]
+        results = [
+            {"index": 0, "keep": True, "exceptional": True, "importance_score": 6.8,
+             "title_fa": "خبر استثنایی", "summary_fa": "خلاصه",
+             "why_it_matters_fa": "اثر روشن", "selection_reason_fa": "اثر عملی مشخص",
+             "confidence": 90},
+            {"index": 1, "keep": True, "exceptional": False, "importance_score": 6.7,
+             "title_fa": "خبر معمولی", "summary_fa": "خلاصه", "confidence": 90},
+            {"index": 2, "keep": True, "exceptional": True, "importance_score": 5.9,
+             "title_fa": "زیر کف", "summary_fa": "خلاصه", "confidence": 90},
+            {"index": 3, "keep": True, "exceptional": False, "importance_score": 7.0,
+             "title_fa": "خبر استاندارد", "summary_fa": "خلاصه", "confidence": 90},
+            {"index": 4, "keep": False, "exceptional": True, "importance_score": 6.6,
+             "title_fa": "ردشده", "summary_fa": "خلاصه", "confidence": 90},
+        ]
+        response = Mock()
+        response.ok = True
+        response.json.return_value = {
+            "choices": [{"message": {"content": json.dumps(results, ensure_ascii=False)}}]
+        }
+        with patch.object(digest, "LLM_API_KEY", "test-key"), \
+             patch.object(digest, "LLM_BASE_URL", "https://api.example.com/v1"), \
+             patch.object(digest, "LLM_MODEL", "test-model"), \
+             patch.object(digest, "LLM_BATCH_SIZE", 5), \
+             patch.object(digest.requests, "post", return_value=response), \
+             patch.object(digest.time, "sleep"):
+            stories, processed = digest.summarize_with_llm(candidates)
+
+        self.assertEqual([story["title"] for story in stories], ["خبر استثنایی", "خبر استاندارد"])
+        self.assertTrue(stories[0]["exceptional_selection"])
+        self.assertEqual(stories[0]["selection_reason"], "اثر عملی مشخص")
+        self.assertFalse(stories[1]["exceptional_selection"])
+        self.assertEqual(len(processed), 5)
+
     def test_telegram_format_escapes_html_and_contains_persian_analysis(self):
         message = digest.format_message([{
             "title": "خبر مهم",
@@ -231,9 +272,31 @@ class DigestTests(unittest.TestCase):
 
     def test_editorial_prompt_prioritizes_plain_persian_and_explains_jargon(self):
         self.assertIn("فارسی روان، طبیعی و قابل‌فهم", digest.EDITORIAL_PROMPT)
+        self.assertIn("خبرهای استثنایی", digest.EDITORIAL_PROMPT)
+        self.assertIn("selection_reason_fa", digest.EDITORIAL_PROMPT)
+        self.assertEqual(digest.MIN_IMPORTANCE_SCORE, 7.0)
+        self.assertEqual(digest.REVIEW_FLOOR_SCORE, 6.0)
         self.assertIn("همان بار اول در یک عبارت کوتاه و ساده توضیح بده", digest.EDITORIAL_PROMPT)
         self.assertIn("ماجرا چیه؟", digest.EDITORIAL_PROMPT)
         self.assertIn("به درد چه کسی می‌خوره؟", digest.EDITORIAL_PROMPT)
+
+    def test_format_message_marks_exceptional_borderline_story(self):
+        message = digest.format_message([{
+            "title": "خبر استثنایی",
+            "source": "منبع",
+            "summary": "خلاصه",
+            "why_it_matters": "اهمیت",
+            "technical_note": "",
+            "developer_value": "کاربرد",
+            "importance_score": 6.8,
+            "confidence": 90,
+            "exceptional_selection": True,
+            "selection_reason": "اثر عملی مشخص",
+            "evidence_type": "verified_source",
+            "link": "https://example.com/story",
+        }])
+        self.assertIn("انتخاب ویژه", message)
+        self.assertIn("اثر عملی مشخص", message)
 
     def test_format_message_omits_empty_technical_note(self):
         message = digest.format_message([{
