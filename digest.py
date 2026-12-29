@@ -1,7 +1,7 @@
 """
 AI & software news digest. No fixed output-story limit.
 """
-import calendar, difflib, html, json, os, re, smtplib, time
+import calendar, difflib, html, json, math, os, re, smtplib, time
 from datetime import datetime, timezone, timedelta
 from email.mime.text import MIMEText
 from urllib.parse import urlsplit, urlunsplit, parse_qsl, urlencode
@@ -87,6 +87,15 @@ def fetch_articles():
                     "excerpt": excerpt, "published": published,
                 })
     return articles
+
+
+def _bounded_text(value, limit, fallback=""):
+    """Coerce model output to bounded text before it reaches HTML formatting."""
+    if value is None:
+        value = fallback
+    if not isinstance(value, str):
+        value = str(value)
+    return value.strip()[:limit]
 
 
 def _normalized_title(title):
@@ -190,7 +199,19 @@ evidence_type یکی از verified_source، research_preprint، community_unveri
 
 
 def _extract_gemini_json(response_data):
-    text = response_data["candidates"][0]["content"]["parts"][0]["text"].strip()
+    try:
+        candidates = response_data.get("candidates") or []
+        parts = candidates[0].get("content", {}).get("parts", [])
+        text = "".join(
+            part.get("text", "")
+            for part in parts
+            if isinstance(part, dict) and isinstance(part.get("text"), str)
+        ).strip()
+    except (AttributeError, IndexError, TypeError) as exc:
+        raise ValueError("Gemini response did not contain JSON text") from exc
+
+    if not text:
+        raise ValueError("Gemini response did not contain JSON text")
     fence = chr(96) * 3
     if text.startswith(fence):
         text = text.split("\n", 1)[-1]
@@ -247,31 +268,47 @@ def summarize_with_gemini(articles):
             print(f"Skipping failed Gemini batch starting at candidate {start}; retry next run.")
             continue
 
+        processed_indices = set()
         for result in batch_results:
+            if not isinstance(result, dict):
+                print("Skipping malformed Gemini item: result is not an object")
+                continue
             try:
                 index = int(result.get("index"))
-                if index < 0 or index >= len(batch):
+                if index < 0 or index >= len(batch) or index in processed_indices:
                     continue
-                article = batch[index]
-                processed_links.append(article["link"])
-                score = max(0.0, min(10.0, float(result.get("importance_score", 0))))
-                if result.get("keep") is not True or score < MIN_IMPORTANCE_SCORE:
+                score = float(result.get("importance_score", 0))
+                if not math.isfinite(score):
                     continue
-                selected_stories.append({
-                    "title": result.get("title_fa") or article["title"],
-                    "original_title": article["title"], "source": article["source"],
-                    "summary": result.get("summary_fa", ""),
-                    "why_it_matters": result.get("why_it_matters_fa", ""),
-                    "technical_note": result.get("technical_note_fa", ""),
-                    "developer_value": result.get("developer_value_fa", ""),
-                    "category": result.get("category", "AI / Software"),
-                    "importance_score": score,
-                    "confidence": int(result.get("confidence", 0)),
-                    "evidence_type": result.get("evidence_type", "verified_source"),
-                    "link": article["link"],
-                })
-            except (TypeError, ValueError, KeyError) as exc:
+                score = max(0.0, min(10.0, score))
+                confidence_value = float(result.get("confidence", 0))
+                if not math.isfinite(confidence_value):
+                    confidence_value = 0
+                confidence = max(0, min(100, int(confidence_value)))
+            except (TypeError, ValueError, OverflowError) as exc:
                 print(f"Skipping malformed Gemini item: {exc}")
+                continue
+
+            processed_indices.add(index)
+            article = batch[index]
+            processed_links.append(article["link"])
+            if result.get("keep") is not True or score < MIN_IMPORTANCE_SCORE:
+                continue
+
+            selected_stories.append({
+                "title": _bounded_text(result.get("title_fa"), 220, article["title"]),
+                "original_title": _bounded_text(article["title"], 250),
+                "source": _bounded_text(article["source"], 100),
+                "summary": _bounded_text(result.get("summary_fa"), 700),
+                "why_it_matters": _bounded_text(result.get("why_it_matters_fa"), 300),
+                "technical_note": _bounded_text(result.get("technical_note_fa"), 300),
+                "developer_value": _bounded_text(result.get("developer_value_fa"), 300),
+                "category": _bounded_text(result.get("category"), 60, "AI / Software"),
+                "importance_score": score,
+                "confidence": confidence,
+                "evidence_type": _bounded_text(result.get("evidence_type"), 40, "verified_source"),
+                "link": article["link"],
+            })
         time.sleep(1)
 
     selected_stories.sort(key=lambda story: story.get("importance_score", 0), reverse=True)
@@ -282,18 +319,35 @@ def format_message(stories):
     timestamp = datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC")
     blocks = [f"🤖 <b>گزارش هوشمند AI و Software</b>\n<i>{timestamp}</i>"]
     for number, story in enumerate(stories, start=1):
-        title = html.escape(story.get("title", "خبر جدید"))
-        original_title = html.escape(story.get("original_title", ""))
-        source = html.escape(story.get("source", ""))
-        category = html.escape(story.get("category", "AI / Software"))
-        summary = html.escape(story.get("summary", ""))
-        why = html.escape(story.get("why_it_matters", ""))
-        technical = html.escape(story.get("technical_note", ""))
-        value = html.escape(story.get("developer_value", ""))
-        link = html.escape(story.get("link", ""), quote=True)
-        score = story.get("importance_score", 0)
-        confidence = story.get("confidence", 0)
-        evidence = story.get("evidence_type", "")
+        title = html.escape(_bounded_text(story.get("title"), 220, "خبر جدید"))
+        original_title = html.escape(_bounded_text(story.get("original_title"), 250))
+        source = html.escape(_bounded_text(story.get("source"), 100))
+        category = html.escape(_bounded_text(story.get("category"), 60, "AI / Software"))
+        summary = html.escape(_bounded_text(story.get("summary"), 700))
+        why = html.escape(_bounded_text(story.get("why_it_matters"), 300))
+        technical = html.escape(_bounded_text(story.get("technical_note"), 300))
+        value = html.escape(_bounded_text(story.get("developer_value"), 300))
+        raw_link = canonicalize_link(_bounded_text(story.get("link"), 2000))
+        parsed_link = urlsplit(raw_link)
+        if (
+            len(raw_link) <= 1200
+            and parsed_link.scheme in {"http", "https"}
+            and bool(parsed_link.netloc)
+        ):
+            link_line = f'<a href="{html.escape(raw_link, quote=True)}">مشاهده منبع اصلی</a>'
+        else:
+            link_line = "🔗 لینک منبع در دسترس نیست."
+
+        try:
+            score = max(0.0, min(10.0, float(story.get("importance_score", 0))))
+        except (TypeError, ValueError):
+            score = 0.0
+        try:
+            confidence = max(0, min(100, int(story.get("confidence", 0))))
+        except (TypeError, ValueError):
+            confidence = 0
+        evidence = _bounded_text(story.get("evidence_type"), 40)
+
         lines = [
             f"<b>{number}. {title}</b>",
             f"<i>{original_title}</i>" if original_title else "",
@@ -307,20 +361,30 @@ def format_message(stories):
         ]
         if evidence == "community_unverified":
             lines.insert(4, "⚠️ <i>گزارش جامعه است و مستقلاً تأیید نشده.</i>")
-        lines.append(f'<a href="{link}">مشاهده منبع اصلی</a>')
+        lines.append(link_line)
         blocks.append("\n".join(line for line in lines if line is not None))
     return "\n\n━━━━━━━━━━━━━━━━━━\n\n".join(blocks)
 
 
+def _telegram_length(value):
+    """Telegram's message limit is counted conservatively in UTF-16 code units."""
+    return len(value.encode("utf-16-le")) // 2
+
+
 def _chunk_message(message, limit=3900):
-    if len(message) <= limit:
+    if _telegram_length(message) <= limit:
         return [message]
+
     chunks, current = [], ""
-    for block in message.split("\n\n━━━━━━━━━━━━━━━━━━\n\n"):
-        if len(block) > limit:
-            block = block[:limit - 30] + "\n… (متن کوتاه شد)"
-        candidate = block if not current else current + "\n\n━━━━━━━━━━━━━━━━━━\n\n" + block
-        if len(candidate) > limit and current:
+    separator = "\n\n━━━━━━━━━━━━━━━━━━\n\n"
+    for block in message.split(separator):
+        if _telegram_length(block) > limit:
+            raise ValueError(
+                "A single digest story exceeds the Telegram message limit; "
+                "refusing to truncate potentially invalid HTML."
+            )
+        candidate = block if not current else current + separator + block
+        if _telegram_length(candidate) > limit and current:
             chunks.append(current)
             current = block
         else:
@@ -328,7 +392,6 @@ def _chunk_message(message, limit=3900):
     if current:
         chunks.append(current)
     return chunks
-
 
 def send_telegram(message):
     token, chat_id = os.environ["TELEGRAM_BOT_TOKEN"], os.environ["TELEGRAM_CHAT_ID"]
