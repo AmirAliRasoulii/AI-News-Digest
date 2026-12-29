@@ -1,4 +1,5 @@
 import unittest
+from datetime import datetime, timezone
 from unittest.mock import Mock, patch
 
 import extra_sources
@@ -21,7 +22,8 @@ class ExtraSourceTests(unittest.TestCase):
             items = extra_sources.fetch_github_trending()
         self.assertEqual(len(items), 1)
         self.assertEqual(items[0]["link"], "https://github.com/owner/project")
-        self.assertEqual(items[0]["source"], "GitHub Trending")
+        self.assertEqual(items[0]["source"], "GitHub Trending (Daily)")
+        self.assertEqual(items[0]["item_kind"], "daily_trend")
         self.assertIn("Python", items[0]["excerpt"])
 
     def test_huggingface_trending_uses_stable_model_url(self):
@@ -47,14 +49,15 @@ class ExtraSourceTests(unittest.TestCase):
                 "id": "2601.12345",
                 "title": "A new paper",
                 "summary": "Paper abstract",
-                "publishedAt": "2026-12-29T00:00:00Z",
+                "publishedAt": datetime.now(timezone.utc).isoformat(),
             }
         }]
         response.raise_for_status.return_value = None
         with patch.object(extra_sources.requests, "get", return_value=response) as get:
             items = extra_sources.fetch_huggingface_papers(limit=5)
         self.assertEqual(items[0]["link"], "https://huggingface.co/papers/2601.12345")
-        self.assertEqual(items[0]["source"], "Hugging Face Papers")
+        self.assertEqual(items[0]["source"], "Hugging Face Papers (Recent Research)")
+        self.assertEqual(items[0]["item_kind"], "research_paper")
         self.assertEqual(get.call_args.kwargs["params"]["sort"], "trending")
 
 
