@@ -8,7 +8,7 @@ from urllib.parse import urlsplit, urlunsplit, parse_qsl, urlencode
 
 import feedparser
 import requests
-from extra_sources import fetch_all_extra_articles
+from extra_sources import fetch_all_extra_articles, is_recent_timestamp
 
 FEEDS = [
     "https://techcrunch.com/category/artificial-intelligence/feed/",
@@ -76,9 +76,12 @@ def fetch_articles():
             print(f"Base feed unavailable {feed_url}: {exc}")
             continue
         source_name = parsed.feed.get("title", feed_url)
+        skipped = 0
         for entry in parsed.entries:
             published = _published_at(entry)
-            if published and datetime.fromisoformat(published) < cutoff:
+            # Strict freshness: missing publication dates are not treated as new.
+            if not is_recent_timestamp(published, LOOKBACK_HOURS):
+                skipped += 1
                 continue
             link = entry.get("link", "")
             title = (entry.get("title") or "").strip()
@@ -86,8 +89,10 @@ def fetch_articles():
             if title and link:
                 articles.append({
                     "title": title, "link": link, "source": source_name,
-                    "excerpt": excerpt, "published": published,
+                    "excerpt": excerpt, "published": published, "item_kind": "news",
                 })
+        if skipped:
+            print(f"Base feed {source_name}: skipped {skipped} stale or undated items")
     return articles
 
 
@@ -183,6 +188,12 @@ EDITORIAL_PROMPT = """
 برای تک‌تک آیتم‌ها تصمیم مستقل بگیر. هیچ سقف تعدادی برای انتخاب خبرها وجود ندارد.
 هر آیتمی که واقعاً ارزش دانستن دارد باید انتخاب شود؛ صرفاً برای کم کردن تعداد، خبر مهم را حذف نکن.
 معیارها: اهمیت فنی/علمی، تازگی، ارزش عملی برای Developer، اعتبار منبع و اثر احتمالی روی صنعت.
+هیچ سهمیه‌ای برای تعداد خروجی وجود ندارد، اما «بدون سقف» به معنی انتخاب همه آیتم‌ها نیست؛ فقط موارد واقعاً high-signal را نگه دار.
+امتیازدهی را سخت‌گیرانه و کالیبره انجام بده: 9-10 برای تحول/انتشار بسیار مهم، 8-8.9 برای خبر یا Research با اثر روشن، 7-7.9 فقط برای به‌روزرسانی niche اما با ارزش عملی مشخص؛ موارد روتین را زیر 7 نگه دار.
+تاریخ published را جدی بگیر. مقاله قدیمی را صرفاً به‌خاطر بالا آمدن دوباره در Trending به‌عنوان خبر جدید انتخاب نکن.
+منابعی با برچسب Daily Trending فقط نشان‌دهنده محبوبیت فعلی مدل/Repository هستند، نه انتشار یا لانچ جدید؛ آن‌ها را دقیقاً با همین معنا توصیف کن.
+برای Daily Trending، اگر تاریخ ساخت/انتشار قدیمی است، هرگز از واژه‌های «تازه منتشر شد» یا «لانچ جدید» استفاده نکن.
+اگر تاریخ انتشار نامشخص است، ادعای تازگی نکن و مورد را فقط در صورت داشتن سیگنال ترند صریح و ارزش بالا نگه دار.
 موضوعات مهم: مدل‌ها، Frameworkها، Agentها، Inference، RAG، MCP، Open Source، Developer Tools،
 Software Engineering، زیرساخت، Benchmark، امنیت AI و Research.
 خبرهای تکراری، تبلیغاتی، شایعه، تغییرات جزئی و Launchهای کم‌ارزش را رد کن.
@@ -283,7 +294,9 @@ def summarize_with_llm(articles):
             {
                 "index": index, "title": article["title"], "source": article["source"],
                 "excerpt": article.get("excerpt", "")[:1200],
-                "published": article.get("published", ""), "link": article["link"],
+                "published": article.get("published", ""),
+                "item_kind": article.get("item_kind", "news"),
+                "link": article["link"],
             }
             for index, article in enumerate(batch)
         ]
@@ -374,6 +387,8 @@ def summarize_with_llm(articles):
                 "title": _bounded_text(result.get("title_fa"), 220, article["title"]),
                 "original_title": _bounded_text(article["title"], 250),
                 "source": _bounded_text(article["source"], 100),
+                "published": _bounded_text(article.get("published", ""), 60),
+                "item_kind": _bounded_text(article.get("item_kind", "news"), 40, "news"),
                 "summary": _bounded_text(result.get("summary_fa"), 700),
                 "why_it_matters": _bounded_text(result.get("why_it_matters_fa"), 300),
                 "technical_note": _bounded_text(result.get("technical_note_fa"), 300),
@@ -433,12 +448,21 @@ def format_message(stories):
         except (TypeError, ValueError):
             confidence = 0
         evidence = _bounded_text(story.get("evidence_type"), 40)
+        item_kind = _bounded_text(story.get("item_kind"), 40, "news")
+        published = _bounded_text(story.get("published"), 60)
+        if item_kind == "daily_trend":
+            freshness_line = "📈 وضعیت: Daily Trending فعلی؛ لزوماً به معنی انتشار جدید نیست."
+        elif published:
+            freshness_line = f"📅 تاریخ انتشار: {html.escape(published[:10])}"
+        else:
+            freshness_line = "📅 تاریخ انتشار: نامشخص"
 
         lines = [
             f"<b>{number}. {title}</b>",
             f"<i>{original_title}</i>" if original_title else "",
             f"🏷 {category}  ·  ⭐ {score:.1f}/10",
             f"📰 منبع: {source}  ·  اطمینان: {confidence}/100",
+            freshness_line,
             "",
             f"<b>خلاصه خبر</b>\n{summary}",
             f"<b>چرا مهم است؟</b>\n{why}",

@@ -5,6 +5,46 @@ Each source is isolated and uses explicit request timeouts.
 import calendar
 from datetime import datetime, timezone, timedelta
 
+def _parse_timestamp(value):
+    """Parse common ISO timestamps into UTC; return None for missing/invalid dates."""
+    if value is None or value == "":
+        return None
+    if isinstance(value, (int, float)):
+        try:
+            return datetime.fromtimestamp(value, tz=timezone.utc)
+        except (OverflowError, OSError, ValueError):
+            return None
+    if isinstance(value, datetime):
+        parsed = value
+    else:
+        raw = str(value).strip()
+        if not raw:
+            return None
+        if raw.endswith("Z"):
+            raw = raw[:-1] + "+00:00"
+        try:
+            parsed = datetime.fromisoformat(raw)
+        except ValueError:
+            try:
+                parsed = datetime.strptime(raw[:10], "%Y-%m-%d")
+            except ValueError:
+                return None
+    if parsed.tzinfo is None:
+        parsed = parsed.replace(tzinfo=timezone.utc)
+    return parsed.astimezone(timezone.utc)
+
+
+def is_recent_timestamp(value, lookback_hours=12, now=None):
+    """Return True only for a valid timestamp inside the lookback window."""
+    published = _parse_timestamp(value)
+    current = _parse_timestamp(now) if now is not None else datetime.now(timezone.utc)
+    if published is None or current is None:
+        return False
+    cutoff = current - timedelta(hours=max(0, float(lookback_hours)))
+    # Small tolerance accommodates clock skew without admitting genuinely old items.
+    return cutoff <= published <= current + timedelta(minutes=5)
+
+
 import feedparser
 import requests
 from bs4 import BeautifulSoup
@@ -47,17 +87,21 @@ def _fetch_feed(feed_url, lookback_hours):
         raise ValueError(f"Invalid or empty feed: {parsed.bozo_exception}")
     source_name = parsed.feed.get("title", feed_url)
     articles = []
+    skipped = 0
     for entry in parsed.entries:
         published = _published_at(entry)
-        if published and datetime.fromisoformat(published) < cutoff:
+        if not is_recent_timestamp(published, lookback_hours):
+            skipped += 1
             continue
         title, link = (entry.get("title") or "").strip(), entry.get("link", "")
         excerpt = _clean_text(entry.get("summary", "") or entry.get("description", ""))
         if title and link:
             articles.append({
                 "title": title, "link": link, "source": source_name,
-                "excerpt": excerpt, "published": published,
+                "excerpt": excerpt, "published": published, "item_kind": "news",
             })
+    if skipped:
+        print(f"Feed {source_name}: skipped {skipped} stale or undated items")
     return articles
 
 
@@ -103,16 +147,23 @@ def fetch_huggingface_trending(limit=30):
             )
             articles.append({
                 "title": f"Hugging Face trending model: {model_id}",
-                "link": link, "source": "Hugging Face Models", "excerpt": excerpt,
-                "published": model.get("lastModified") or model.get("createdAt") or "",
+                "link": link, "source": "Hugging Face Models (Daily Trending)",
+                "excerpt": (
+                    excerpt + " Daily trending snapshot: this is a current popularity signal, "
+                    "not proof that the model was newly released."
+                ),
+                "published": model.get("createdAt") or "",
+                "item_kind": "daily_trend",
             })
     except Exception as exc:
         print(f"Hugging Face models API unavailable: {exc}")
     return articles
 
 
-def fetch_huggingface_papers(limit=30):
+def fetch_huggingface_papers(limit=30, lookback_hours=12):
+    """Collect only genuinely recent papers; trending rank alone is not freshness."""
     articles = []
+    skipped = 0
     try:
         response = requests.get(
             "https://huggingface.co/api/daily_papers",
@@ -121,21 +172,38 @@ def fetch_huggingface_papers(limit=30):
         )
         response.raise_for_status()
         for row in response.json():
-            paper = row.get("paper", row) if isinstance(row, dict) else {}
+            if not isinstance(row, dict):
+                skipped += 1
+                continue
+            paper = row.get("paper", row)
+            if not isinstance(paper, dict):
+                skipped += 1
+                continue
             paper_id = paper.get("id") or paper.get("paper_id")
             title = paper.get("title") or row.get("title")
-            if not paper_id or not title:
+            published = (
+                paper.get("publishedAt") or row.get("publishedAt")
+                or paper.get("published_at") or row.get("published_at")
+            )
+            # Fail closed: an undated paper or an old paper resurfacing in Trending
+            # must not be presented as a new research update.
+            if not paper_id or not title or not is_recent_timestamp(published, lookback_hours):
+                skipped += 1
                 continue
             abstract = paper.get("summary") or paper.get("abstract") or row.get("summary") or ""
             articles.append({
                 "title": title, "link": f"https://huggingface.co/papers/{paper_id}",
-                "source": "Hugging Face Papers", "excerpt": _clean_text(abstract),
-                "published": paper.get("publishedAt") or row.get("publishedAt") or "",
+                "source": "Hugging Face Papers (Recent Research)",
+                "excerpt": _clean_text(abstract), "published": published,
+                "item_kind": "research_paper",
             })
     except Exception as exc:
         print(f"Hugging Face papers API unavailable: {exc}")
+    print(
+        f"Hugging Face Papers: {len(articles)} recent papers; "
+        f"skipped {skipped} stale, undated, or malformed items"
+    )
     return articles
-
 
 def fetch_github_trending():
     """Scrape GitHub's public Trending page; GitHub has no official Trending REST API."""
@@ -170,8 +238,12 @@ def fetch_github_trending():
                 excerpt += f" Stars: {stars}."
             articles.append({
                 "title": f"GitHub Trending: {repo_name}",
-                "link": f"https://github.com{path}", "source": "GitHub Trending",
-                "excerpt": excerpt, "published": "",
+                "link": f"https://github.com{path}", "source": "GitHub Trending (Daily)",
+                "excerpt": (
+                    excerpt + " Daily trending snapshot: currently popular on GitHub; "
+                    "this does not mean the repository was newly created."
+                ),
+                "published": "", "item_kind": "daily_trend",
             })
     except Exception as exc:
         print(f"GitHub Trending unavailable: {exc}")
@@ -181,6 +253,6 @@ def fetch_github_trending():
 def fetch_all_extra_articles(lookback_hours=12):
     articles = fetch_extra_articles(lookback_hours)
     articles.extend(fetch_huggingface_trending())
-    articles.extend(fetch_huggingface_papers())
+    articles.extend(fetch_huggingface_papers(lookback_hours=lookback_hours))
     articles.extend(fetch_github_trending())
     return articles

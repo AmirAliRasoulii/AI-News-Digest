@@ -5,6 +5,7 @@ import unittest
 from unittest.mock import Mock, patch
 
 import digest
+import extra_sources
 
 
 class DigestTests(unittest.TestCase):
@@ -335,6 +336,134 @@ class DigestTests(unittest.TestCase):
             self.assertEqual(len(submitted_items), 1)
         self.assertEqual(post.call_args_list[0].kwargs["json"]["model"], "deepseek-v4.1-flash")
 
+
+
+    def test_recent_timestamp_requires_a_valid_date_inside_the_window(self):
+        now = "2026-12-29T12:00:00+00:00"
+        self.assertTrue(extra_sources.is_recent_timestamp(
+            "2026-12-29T11:30:00Z", lookback_hours=12, now=now
+        ))
+        self.assertFalse(extra_sources.is_recent_timestamp(
+            "2023-09-12T12:50:04Z", lookback_hours=12, now=now
+        ))
+        self.assertFalse(extra_sources.is_recent_timestamp(
+            "", lookback_hours=12, now=now
+        ))
+        self.assertFalse(extra_sources.is_recent_timestamp(
+            "2026-12-29T13:00:00Z", lookback_hours=12, now=now
+        ))
+
+    def test_huggingface_papers_drops_old_pagedattention_and_undated_papers(self):
+        recent = datetime.now(timezone.utc).isoformat()
+        response = Mock()
+        response.raise_for_status.return_value = None
+        response.json.return_value = [
+            {"paper": {
+                "id": "2309.06180",
+                "title": "Efficient Memory Management with PagedAttention",
+                "publishedAt": "2023-09-12T12:50:04Z",
+                "summary": "Old foundational vLLM paper",
+            }},
+            {"paper": {
+                "id": "recent-paper",
+                "title": "A genuinely recent paper",
+                "publishedAt": recent,
+                "summary": "Recent research abstract",
+            }},
+            {"paper": {
+                "id": "unknown-date",
+                "title": "Paper without a publication date",
+                "summary": "No reliable date",
+            }},
+        ]
+        with patch.object(extra_sources.requests, "get", return_value=response):
+            papers = extra_sources.fetch_huggingface_papers(lookback_hours=12)
+        self.assertEqual(len(papers), 1)
+        self.assertEqual(papers[0]["title"], "A genuinely recent paper")
+        self.assertEqual(papers[0]["item_kind"], "research_paper")
+
+    def test_huggingface_model_trending_is_not_mislabeled_as_new_release(self):
+        response = Mock()
+        response.raise_for_status.return_value = None
+        response.json.return_value = [{
+            "id": "org/old-but-trending-model",
+            "createdAt": "2022-01-01T00:00:00Z",
+            "lastModified": "2026-12-29T11:00:00Z",
+            "trendingScore": 123,
+            "downloads": 1000,
+            "likes": 50,
+            "pipeline_tag": "text-generation",
+        }]
+        with patch.object(extra_sources.requests, "get", return_value=response):
+            models = extra_sources.fetch_huggingface_trending(limit=1)
+        self.assertEqual(len(models), 1)
+        self.assertEqual(models[0]["item_kind"], "daily_trend")
+        self.assertIn("Daily Trending", models[0]["source"])
+        self.assertIn("not proof that the model was newly released", models[0]["excerpt"])
+
+    def test_base_rss_feed_drops_stale_and_undated_entries(self):
+        import time as time_module
+        from types import SimpleNamespace
+
+        now = datetime.now(timezone.utc)
+        recent_tuple = time_module.gmtime(now.timestamp())
+        stale_tuple = time_module.gmtime(datetime(2023, 9, 12, tzinfo=timezone.utc).timestamp())
+        parsed = SimpleNamespace(
+            feed={"title": "Test Feed"},
+            entries=[
+                {"title": "Recent story", "link": "https://example.com/recent",
+                 "published_parsed": recent_tuple, "summary": "Fresh"},
+                {"title": "Old story", "link": "https://example.com/old",
+                 "published_parsed": stale_tuple, "summary": "Old"},
+                {"title": "Undated story", "link": "https://example.com/unknown",
+                 "summary": "No date"},
+            ],
+        )
+        response = Mock()
+        response.raise_for_status.return_value = None
+        response.content = b"<rss/>"
+        with patch.object(digest.requests, "get", return_value=response), \
+             patch.object(digest.feedparser, "parse", return_value=parsed):
+            articles = digest.fetch_articles()
+        self.assertEqual(len(articles), len(digest.FEEDS))
+        self.assertTrue(all(item["title"] == "Recent story" for item in articles))
+        self.assertTrue(all(item["item_kind"] == "news" for item in articles))
+
+    def test_telegram_marks_daily_trends_and_displays_publication_date(self):
+        message = digest.format_message([
+            {
+                "title": "Trending model",
+                "source": "Hugging Face Models (Daily Trending)",
+                "published": "2022-01-01T00:00:00Z",
+                "item_kind": "daily_trend",
+                "summary": "Summary",
+                "why_it_matters": "Why",
+                "technical_note": "Technical",
+                "developer_value": "Value",
+                "category": "Models",
+                "importance_score": 8,
+                "confidence": 95,
+                "evidence_type": "verified_source",
+                "link": "https://huggingface.co/org/model",
+            },
+            {
+                "title": "Recent paper",
+                "source": "Hugging Face Papers (Recent Research)",
+                "published": "2026-12-29T11:00:00Z",
+                "item_kind": "research_paper",
+                "summary": "Summary",
+                "why_it_matters": "Why",
+                "technical_note": "Technical",
+                "developer_value": "Value",
+                "category": "Research",
+                "importance_score": 8,
+                "confidence": 95,
+                "evidence_type": "research_preprint",
+                "link": "https://huggingface.co/papers/new",
+            },
+        ])
+        self.assertIn("Daily Trending فعلی", message)
+        self.assertIn("2026-12-29", message)
 
 
 if __name__ == "__main__":

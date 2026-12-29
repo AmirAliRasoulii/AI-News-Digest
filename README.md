@@ -8,11 +8,12 @@ a configurable OpenAI-compatible LLM to select and explain high-signal items in 
 
 - Scheduled at 00:17, 08:17, and 16:17 UTC.
 - Every collected candidate is evaluated individually (one API request per candidate).
-- No fixed output-story limit: every item that passes the editorial threshold is sent.
+- No fixed output-story limit: only items passing the strict editorial threshold are sent.
 - Default editorial threshold: 7/10.
 - Persian title, summary, why-it-matters, technical note, and developer value.
 - Model names, library names, Frameworks, APIs, and technical terms remain in English.
 - URL canonicalization and duplicate headline filtering.
+- Strict publication-date filtering: stale or undated news and papers are rejected; HF Models and GitHub daily trends are explicitly labeled as current popularity signals, not new releases.
 - 45-day sent/processed history to reduce repeated model and repository trend alerts.
 - No empty digest. If the LLM provider fails, raw headlines are not sent and the workflow fails visibly.
 - Selected stories are marked seen only after successful delivery to Telegram.
@@ -33,10 +34,10 @@ Additional sources:
 - AlphaSignal RSS: https://alphasignal.ai/feed.xml
 - Hugging Face Blog RSS
 - Hugging Face Trending Models API
-- Hugging Face Daily Papers API
+- Hugging Face Daily Papers API (only papers published within LOOKBACK_HOURS are eligible)
 - Reddit r/LocalLLaMA RSS
 - Product Hunt AI RSS
-- GitHub Trending page (HTML; GitHub has no official Trending REST API)
+- GitHub Trending page (daily popularity snapshot; not a new-release feed; HTML, no official Trending REST API)
 - The Decoder RSS
 - Simon Willison Atom feed
 - Google Research RSS
@@ -83,11 +84,11 @@ After adding secrets, open Actions → AI News Digest and choose Run workflow fo
 
 ## Tuning
 - MIN_IMPORTANCE_SCORE: default 7.0. Increase for fewer, higher-signal items.
-- LOOKBACK_HOURS: default 12, slightly longer than the 8-hour schedule to avoid gaps.
+- LOOKBACK_HOURS: default 12, slightly longer than the 8-hour schedule to avoid gaps. RSS news and Hugging Face Papers without a valid date inside this window are discarded.
 - LLM_BASE_URL: set the OpenAI-compatible API base URL as a repository variable.
 - LLM_MODEL: set the exact model ID as a repository variable (default: `deepseek-v4.1-flash`).
 - LLM_BATCH_SIZE: default `1`; keep it at `1` for one-by-one processing.
-- Editorial policy is in EDITORIAL_PROMPT in digest.py.
+- Editorial policy is in EDITORIAL_PROMPT in digest.py. Daily Trending items are distinguished from newly published news.
 
 ## Cost
 - GitHub Actions runs without an always-on server.
