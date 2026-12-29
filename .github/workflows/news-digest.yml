@@ -23,12 +23,12 @@ jobs:
       - name: Validate required repository secrets
         shell: bash
         env:
-          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          LLM_API_KEY: ${{ secrets.LLM_API_KEY }}
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
         run: |
           missing=()
-          for name in GEMINI_API_KEY TELEGRAM_BOT_TOKEN TELEGRAM_CHAT_ID; do
+          for name in LLM_API_KEY TELEGRAM_BOT_TOKEN TELEGRAM_CHAT_ID; do
             value="${!name:-}"
             if [[ -z "${value//[[:space:]]/}" ]]; then
               missing+=("$name")
@@ -52,11 +52,12 @@ jobs:
       - name: Install dependencies
         run: python -m pip install --upgrade pip && pip install -r requirements.txt
 
-      - name: Run digest
+      - name: Run digest with OpenAI-compatible provider
         run: python digest.py
         env:
-          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-          GEMINI_MODEL: ${{ vars.GEMINI_MODEL || 'gemini-3.8-flash' }}
+          LLM_API_KEY: ${{ secrets.LLM_API_KEY }}
+          LLM_BASE_URL: ${{ vars.LLM_BASE_URL || 'https://api.gapgpt.app/v1' }}
+          LLM_MODEL: ${{ vars.LLM_MODEL || 'gapgpt-deepseek-v4.1-flash' }}
           MIN_IMPORTANCE_SCORE: "7.0"
           LOOKBACK_HOURS: "12"
           DELIVERY_METHOD: telegram

@@ -53,7 +53,7 @@ class DigestTests(unittest.TestCase):
         self.assertEqual(len(data), 1)
         self.assertEqual(data[0]["link"], "https://example.com/a")
 
-    def test_gemini_batch_has_no_fixed_output_story_cap_and_preserves_original_url(self):
+    def test_openai_compatible_batch_has_no_fixed_output_story_cap_and_preserves_original_url(self):
         candidates = [{
             "title": f"Original title {i}",
             "link": f"https://example.com/{i}",
@@ -63,36 +63,37 @@ class DigestTests(unittest.TestCase):
         } for i in range(12)]
 
         response_data = {
-            "candidates": [{
-                "content": {
-                    "parts": [{
-                        "text": json.dumps([
-                            {
-                                "index": i,
-                                "keep": True,
-                                "importance_score": 8.5,
-                                "category": "Developer Tools",
-                                "title_fa": f"خبر {i}",
-                                "summary_fa": "خلاصه فارسی",
-                                "why_it_matters_fa": "اهمیت فنی",
-                                "technical_note_fa": "نکته فنی",
-                                "developer_value_fa": "ارزش کاربردی",
-                                "confidence": 90,
-                                "evidence_type": "verified_source",
-                            } for i in range(12)
-                        ], ensure_ascii=False)
-                    }]
+            "choices": [{
+                "message": {
+                    "content": json.dumps([
+                        {
+                            "index": i,
+                            "keep": True,
+                            "importance_score": 8.5,
+                            "category": "Developer Tools",
+                            "title_fa": f"خبر {i}",
+                            "summary_fa": "خلاصه فارسی",
+                            "why_it_matters_fa": "اهمیت فنی",
+                            "technical_note_fa": "نکته فنی",
+                            "developer_value_fa": "ارزش کاربردی",
+                            "confidence": 90,
+                            "evidence_type": "verified_source",
+                        } for i in range(12)
+                    ], ensure_ascii=False)
                 }
             }]
         }
         mock_response = Mock()
+        mock_response.ok = True
         mock_response.json.return_value = response_data
-        mock_response.raise_for_status.return_value = None
 
-        with patch.object(digest, "GEMINI_API_KEY", "test-key"), \
-             patch.object(digest, "GEMINI_BATCH_SIZE", 25), \
-             patch.object(digest.requests, "post", return_value=mock_response):
-            stories, processed = digest.summarize_with_gemini(candidates)
+        with patch.object(digest, "LLM_API_KEY", "test-key"), \
+             patch.object(digest, "LLM_BASE_URL", "https://api.example.com/v1"), \
+             patch.object(digest, "LLM_MODEL", "test-model"), \
+             patch.object(digest, "LLM_BATCH_SIZE", 25), \
+             patch.object(digest.requests, "post", return_value=mock_response), \
+             patch.object(digest.time, "sleep"):
+            stories, processed = digest.summarize_with_llm(candidates)
 
         self.assertEqual(len(stories), 12)
         self.assertEqual(len(processed), 12)
@@ -119,7 +120,7 @@ class DigestTests(unittest.TestCase):
 
     def test_validate_configuration_accepts_all_required_telegram_settings(self):
         env = {
-            "GEMINI_API_KEY": "test-key",
+            "LLM_API_KEY": "test-key",
             "TELEGRAM_BOT_TOKEN": "test-token",
             "TELEGRAM_CHAT_ID": "123456",
         }
@@ -129,7 +130,7 @@ class DigestTests(unittest.TestCase):
 
     def test_validate_configuration_names_missing_settings_without_values(self):
         env = {
-            "GEMINI_API_KEY": "test-key",
+            "LLM_API_KEY": "test-key",
             "TELEGRAM_BOT_TOKEN": "   ",
             "TELEGRAM_CHAT_ID": "",
         }
@@ -145,13 +146,16 @@ class DigestTests(unittest.TestCase):
         with open(".github/workflows/news-digest.yml", "r", encoding="utf-8") as file:
             workflow = file.read()
         self.assertNotIn(chr(92) + chr(36) + "{{", workflow)
-        self.assertIn(chr(36) + "{{ secrets.GEMINI_API_KEY }}", workflow)
+        self.assertIn(chr(36) + "{{ secrets.LLM_API_KEY }}", workflow)
         self.assertIn(chr(36) + "{{ secrets.TELEGRAM_BOT_TOKEN }}", workflow)
+        self.assertIn("vars.LLM_BASE_URL", workflow)
+        self.assertIn("vars.LLM_MODEL", workflow)
+        self.assertIn("https://api.gapgpt.app/v1", workflow)
         self.assertIn("Validate required repository secrets", workflow)
         self.assertIn("TELEGRAM_CHAT_ID", workflow)
         self.assertIn('cron: "17 0,8,16 * * *"', workflow)
 
-    def test_duplicate_and_malformed_gemini_items_are_ignored(self):
+    def test_duplicate_and_malformed_llm_items_are_ignored(self):
         candidate = {
             "title": "Original title",
             "link": "https://example.com/story",
@@ -160,9 +164,9 @@ class DigestTests(unittest.TestCase):
             "published": "",
         }
         response_data = {
-            "candidates": [{
-                "content": {"parts": [{
-                    "text": json.dumps([
+            "choices": [{
+                "message": {
+                    "content": json.dumps([
                         {
                             "index": 0, "keep": True, "importance_score": 8.5,
                             "title_fa": "اولین پاسخ", "summary_fa": "خلاصه",
@@ -175,16 +179,16 @@ class DigestTests(unittest.TestCase):
                         },
                         "not-an-object",
                     ], ensure_ascii=False)
-                }]}
+                }
             }]
         }
         mock_response = Mock()
+        mock_response.ok = True
         mock_response.json.return_value = response_data
-        mock_response.raise_for_status.return_value = None
-        with patch.object(digest, "GEMINI_API_KEY", "test-key"), \
+        with patch.object(digest, "LLM_API_KEY", "test-key"), \
              patch.object(digest.requests, "post", return_value=mock_response), \
              patch.object(digest.time, "sleep"):
-            stories, processed = digest.summarize_with_gemini([candidate])
+            stories, processed = digest.summarize_with_llm([candidate])
         self.assertEqual(len(stories), 1)
         self.assertEqual(stories[0]["title"], "اولین پاسخ")
         self.assertEqual(processed, ["https://example.com/story"])
@@ -225,6 +229,64 @@ class DigestTests(unittest.TestCase):
         joined = "\n".join(chunks)
         for i in range(10):
             self.assertIn(f"Story {i}", joined)
+
+
+    def test_llm_403_fails_fast_instead_of_being_reported_as_success(self):
+        candidate = {
+            "title": "Test story",
+            "link": "https://example.com/story",
+            "source": "Test source",
+            "excerpt": "A short excerpt.",
+            "published": "",
+        }
+        mock_response = Mock()
+        mock_response.ok = False
+        mock_response.status_code = 403
+        mock_response.text = '{"error":"model access denied"}'
+        post = Mock(return_value=mock_response)
+        with patch.object(digest, "LLM_API_KEY", "test-key"), \
+             patch.object(digest, "LLM_BASE_URL", "https://api.example.com/v1"), \
+             patch.object(digest, "LLM_MODEL", "test-model"), \
+             patch.object(digest.requests, "post", post):
+            with self.assertRaisesRegex(RuntimeError, "HTTP 403"):
+                digest.summarize_with_llm([candidate])
+        self.assertEqual(post.call_count, 1)
+
+    def test_llm_request_uses_configurable_base_url_model_and_bearer_auth(self):
+        candidate = {
+            "title": "Test story",
+            "link": "https://example.com/story",
+            "source": "Test source",
+            "excerpt": "A short excerpt.",
+            "published": "",
+        }
+        response_data = {
+            "choices": [{
+                "message": {
+                    "content": json.dumps([{
+                        "index": 0, "keep": False, "importance_score": 2,
+                        "confidence": 90,
+                    }])
+                }
+            }]
+        }
+        mock_response = Mock()
+        mock_response.ok = True
+        mock_response.json.return_value = response_data
+        post = Mock(return_value=mock_response)
+        with patch.object(digest, "LLM_API_KEY", "test-key"), \
+             patch.object(digest, "LLM_BASE_URL", "https://custom.example/v1"), \
+             patch.object(digest, "LLM_MODEL", "custom-model"), \
+             patch.object(digest.requests, "post", post), \
+             patch.object(digest.time, "sleep"):
+            stories, processed = digest.summarize_with_llm([candidate])
+        self.assertEqual(stories, [])
+        self.assertEqual(processed, ["https://example.com/story"])
+        args, kwargs = post.call_args
+        self.assertEqual(args[0], "https://custom.example/v1/chat/completions")
+        self.assertEqual(kwargs["headers"]["Authorization"], "Bearer test-key")
+        self.assertEqual(kwargs["json"]["model"], "custom-model")
+
 
 
 if __name__ == "__main__":

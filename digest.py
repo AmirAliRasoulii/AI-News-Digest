@@ -21,12 +21,14 @@ FEEDS = [
     "https://www.wired.com/feed/tag/ai/latest/rss",
 ]
 LOOKBACK_HOURS = int(os.environ.get("LOOKBACK_HOURS", "12"))
-GEMINI_BATCH_SIZE = 25
+LLM_BATCH_SIZE = int(os.environ.get("LLM_BATCH_SIZE", "25"))
 MIN_IMPORTANCE_SCORE = float(os.environ.get("MIN_IMPORTANCE_SCORE", "7.0"))
 SEEN_FILE = "seen.json"
 SEEN_RETENTION_DAYS = 45
-GEMINI_MODEL = os.environ.get("GEMINI_MODEL", "gemini-3.8-flash")
-GEMINI_API_KEY = os.environ.get("GEMINI_API_KEY", "")
+LLM_BASE_URL = os.environ.get("LLM_BASE_URL", "https://api.gapgpt.app/v1").strip().rstrip("/")
+LLM_MODEL = os.environ.get("LLM_MODEL", "gapgpt-deepseek-v4.1-flash").strip()
+LLM_API_KEY = os.environ.get("LLM_API_KEY", "").strip()
+LLM_TIMEOUT_SECONDS = int(os.environ.get("LLM_TIMEOUT_SECONDS", "120"))
 DELIVERY_METHOD = os.environ.get("DELIVERY_METHOD", "telegram").lower()
 USER_AGENT = "AI-News-Digest/1.0 (+https://github.com/AmirAliRasoulii/AI-News-Digest)"
 
@@ -208,20 +210,27 @@ evidence_type یکی از verified_source، research_preprint، community_unveri
 """
 
 
-def _extract_gemini_json(response_data):
+def _extract_openai_json(response_data):
+    """Extract a JSON array from an OpenAI-compatible chat completion."""
     try:
-        candidates = response_data.get("candidates") or []
-        parts = candidates[0].get("content", {}).get("parts", [])
-        text = "".join(
-            part.get("text", "")
-            for part in parts
-            if isinstance(part, dict) and isinstance(part.get("text"), str)
-        ).strip()
+        choices = response_data.get("choices") or []
+        message = choices[0].get("message") or {}
+        content = message.get("content")
+        if isinstance(content, str):
+            text = content.strip()
+        elif isinstance(content, list):
+            text = "".join(
+                part.get("text", "")
+                for part in content
+                if isinstance(part, dict) and isinstance(part.get("text"), str)
+            ).strip()
+        else:
+            text = ""
     except (AttributeError, IndexError, TypeError) as exc:
-        raise ValueError("Gemini response did not contain JSON text") from exc
+        raise ValueError("OpenAI-compatible response did not contain JSON text") from exc
 
     if not text:
-        raise ValueError("Gemini response did not contain JSON text")
+        raise ValueError("OpenAI-compatible response did not contain JSON text")
     fence = chr(96) * 3
     if text.startswith(fence):
         text = text.split("\n", 1)[-1]
@@ -231,19 +240,45 @@ def _extract_gemini_json(response_data):
     if isinstance(parsed, dict):
         parsed = parsed.get("items", [])
     if not isinstance(parsed, list):
-        raise ValueError("Gemini response was not a JSON array")
+        raise ValueError("OpenAI-compatible response was not a JSON array")
     return parsed
 
 
-def summarize_with_gemini(articles):
-    if not GEMINI_API_KEY:
-        raise RuntimeError("GEMINI_API_KEY is not set")
-    selected_stories, processed_links = [], []
-    endpoint = f"https://generativelanguage.googleapis.com/v1beta/models/{GEMINI_MODEL}:generateContent"
-    headers = {"x-goog-api-key": GEMINI_API_KEY, "Content-Type": "application/json"}
+def _api_error_detail(response):
+    """Return a short provider error without ever exposing the API key."""
+    detail = (getattr(response, "text", "") or "").strip()
+    if not detail:
+        try:
+            detail = json.dumps(response.json(), ensure_ascii=False)
+        except Exception:
+            detail = "No error details returned"
+    if LLM_API_KEY:
+        detail = detail.replace(LLM_API_KEY, "[REDACTED]")
+    return detail[:1000]
 
-    for start in range(0, len(articles), GEMINI_BATCH_SIZE):
-        batch = articles[start:start + GEMINI_BATCH_SIZE]
+
+def summarize_with_llm(articles):
+    if not LLM_API_KEY:
+        raise RuntimeError("LLM_API_KEY is not set")
+    if not LLM_BASE_URL or not LLM_MODEL:
+        raise RuntimeError("LLM_BASE_URL and LLM_MODEL must both be configured")
+
+    parsed_base = urlsplit(LLM_BASE_URL)
+    if parsed_base.scheme not in {"http", "https"} or not parsed_base.netloc:
+        raise RuntimeError("LLM_BASE_URL must be a valid http(s) base URL")
+    endpoint = (
+        LLM_BASE_URL
+        if LLM_BASE_URL.endswith("/chat/completions")
+        else f"{LLM_BASE_URL}/chat/completions"
+    )
+    headers = {
+        "Authorization": f"Bearer {LLM_API_KEY}",
+        "Content-Type": "application/json",
+    }
+    selected_stories, processed_links = [], []
+
+    for start in range(0, len(articles), LLM_BATCH_SIZE):
+        batch = articles[start:start + LLM_BATCH_SIZE]
         input_items = [
             {
                 "index": index, "title": article["title"], "source": article["source"],
@@ -252,36 +287,66 @@ def summarize_with_gemini(articles):
             }
             for index, article in enumerate(batch)
         ]
-        prompt = (
+        system_prompt = (
             EDITORIAL_PROMPT
             + f"\nآستانه انتخاب: {MIN_IMPORTANCE_SCORE} از 10.\n"
-            + "تمام آیتم‌های زیر را جداگانه ارزیابی کن:\n"
+            + "تمام آیتم‌های زیر را جداگانه ارزیابی کن و فقط JSON array برگردان."
+        )
+        user_prompt = (
+            "خبرها برای ارزیابی:\n"
             + json.dumps(input_items, ensure_ascii=False)
         )
         payload = {
-            "contents": [{"parts": [{"text": prompt}]}],
-            "generationConfig": {"responseMimeType": "application/json", "temperature": 0.2},
+            "model": LLM_MODEL,
+            "messages": [
+                {"role": "system", "content": system_prompt},
+                {"role": "user", "content": user_prompt},
+            ],
+            "temperature": 0.2,
         }
+
         batch_results = None
+        last_error = None
         for attempt in range(3):
             try:
-                response = requests.post(endpoint, headers=headers, json=payload, timeout=90)
-                response.raise_for_status()
-                batch_results = _extract_gemini_json(response.json())
+                response = requests.post(
+                    endpoint,
+                    headers=headers,
+                    json=payload,
+                    timeout=LLM_TIMEOUT_SECONDS,
+                )
+                if not response.ok:
+                    status = response.status_code
+                    detail = _api_error_detail(response)
+                    if status in {400, 401, 403, 404, 422}:
+                        raise RuntimeError(
+                            f"LLM API rejected the request (HTTP {status}): {detail}"
+                        )
+                    response.raise_for_status()
+                batch_results = _extract_openai_json(response.json())
                 break
+            except RuntimeError:
+                raise
             except Exception as exc:
+                last_error = exc
                 wait_seconds = min(5 * (2 ** attempt), 30)
-                print(f"Gemini batch {start // GEMINI_BATCH_SIZE + 1} attempt {attempt + 1} failed: {exc}")
+                print(
+                    f"LLM batch {start // LLM_BATCH_SIZE + 1} "
+                    f"attempt {attempt + 1} failed: {exc}"
+                )
                 if attempt < 2:
                     time.sleep(wait_seconds)
+
         if batch_results is None:
-            print(f"Skipping failed Gemini batch starting at candidate {start}; retry next run.")
-            continue
+            raise RuntimeError(
+                f"LLM API failed for batch starting at candidate {start} "
+                f"after 3 attempts: {last_error}"
+            ) from last_error
 
         processed_indices = set()
         for result in batch_results:
             if not isinstance(result, dict):
-                print("Skipping malformed Gemini item: result is not an object")
+                print("Skipping malformed LLM item: result is not an object")
                 continue
             try:
                 index = int(result.get("index"))
@@ -296,7 +361,7 @@ def summarize_with_gemini(articles):
                     confidence_value = 0
                 confidence = max(0, min(100, int(confidence_value)))
             except (TypeError, ValueError, OverflowError) as exc:
-                print(f"Skipping malformed Gemini item: {exc}")
+                print(f"Skipping malformed LLM item: {exc}")
                 continue
 
             processed_indices.add(index)
@@ -319,11 +384,21 @@ def summarize_with_gemini(articles):
                 "evidence_type": _bounded_text(result.get("evidence_type"), 40, "verified_source"),
                 "link": article["link"],
             })
+
+        if not processed_indices:
+            raise RuntimeError(
+                f"LLM returned no valid indexed results for batch starting at candidate {start}"
+            )
+        missing_indices = set(range(len(batch))) - processed_indices
+        if missing_indices:
+            print(
+                f"LLM omitted {len(missing_indices)} items in batch "
+                f"starting at candidate {start}; they will be retried next run."
+            )
         time.sleep(1)
 
     selected_stories.sort(key=lambda story: story.get("importance_score", 0), reverse=True)
     return selected_stories, list(dict.fromkeys(processed_links))
-
 
 def format_message(stories):
     timestamp = datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC")
@@ -432,7 +507,7 @@ def send_email(message):
 
 def validate_configuration():
     """Fail early with the names of missing settings, never their values."""
-    required = ["GEMINI_API_KEY"]
+    required = ["LLM_API_KEY"]
     if DELIVERY_METHOD == "telegram":
         required.extend(["TELEGRAM_BOT_TOKEN", "TELEGRAM_CHAT_ID"])
     elif DELIVERY_METHOD == "email":
@@ -449,6 +524,11 @@ def validate_configuration():
             "Missing or empty required environment variables: "
             + ", ".join(missing)
         )
+    parsed_base = urlsplit(LLM_BASE_URL)
+    if parsed_base.scheme not in {"http", "https"} or not parsed_base.netloc:
+        raise RuntimeError("LLM_BASE_URL must be a valid http(s) base URL")
+    if not LLM_MODEL:
+        raise RuntimeError("LLM_MODEL must not be empty")
 
 
 def main():
@@ -463,7 +543,7 @@ def main():
         print("No new candidates this run.")
         return
 
-    stories, processed_links = summarize_with_gemini(fresh)
+    stories, processed_links = summarize_with_llm(fresh)
     selected_links = {canonicalize_link(story["link"]) for story in stories}
     rejected_links = [
         link for link in processed_links
