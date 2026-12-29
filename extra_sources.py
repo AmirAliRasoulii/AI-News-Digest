@@ -1,170 +1,186 @@
 """
-Additional AI-focused RSS sources for AI News Digest.
-Keep this module isolated so individual source failures never stop the digest.
+AI-focused sources for AI News Digest.
+Each source is isolated and uses explicit request timeouts.
 """
 import calendar
 from datetime import datetime, timezone, timedelta
 
 import feedparser
+import requests
+from bs4 import BeautifulSoup
+
+USER_AGENT = "AI-News-Digest/1.0 (+https://github.com/AmirAliRasoulii/AI-News-Digest)"
+REQUEST_TIMEOUT = 20
 
 EXTRA_FEEDS = [
+    "https://alphasignal.ai/feed.xml",
     "https://huggingface.co/blog/feed.xml",
-    "https://www.reddit.com/r/LocalLLaMA/.rss",
+    "https://www.reddit.com/r/LocalLLaMA/.rss?limit=50",
+    "https://www.producthunt.com/feed?category=artificial-intelligence",
     "https://the-decoder.com/feed/",
     "https://simonwillison.net/atom/everything/",
-    "https://alphasignal.substack.com/feed",
-    "https://www.producthunt.com/feed?category=artificial-intelligence",
     "https://research.google/blog/rss/",
     "https://deepmind.google/blog/rss.xml",
 ]
 
-def fetch_extra_articles(lookback_hours=36):
+
+def _clean_text(value, limit=1200):
+    return BeautifulSoup(str(value or ""), "html.parser").get_text(" ", strip=True)[:limit]
+
+
+def _published_at(entry):
+    parsed = entry.get("published_parsed") or entry.get("updated_parsed")
+    if not parsed:
+        return ""
+    try:
+        return datetime.fromtimestamp(calendar.timegm(parsed), tz=timezone.utc).isoformat()
+    except (TypeError, ValueError, OverflowError):
+        return ""
+
+
+def _fetch_feed(feed_url, lookback_hours):
     cutoff = datetime.now(timezone.utc) - timedelta(hours=lookback_hours)
+    response = requests.get(feed_url, headers={"User-Agent": USER_AGENT}, timeout=REQUEST_TIMEOUT)
+    response.raise_for_status()
+    parsed = feedparser.parse(response.content)
+    if getattr(parsed, "bozo", False) and not parsed.entries:
+        raise ValueError(f"Invalid or empty feed: {parsed.bozo_exception}")
+    source_name = parsed.feed.get("title", feed_url)
+    articles = []
+    for entry in parsed.entries:
+        published = _published_at(entry)
+        if published and datetime.fromisoformat(published) < cutoff:
+            continue
+        title, link = (entry.get("title") or "").strip(), entry.get("link", "")
+        excerpt = _clean_text(entry.get("summary", "") or entry.get("description", ""))
+        if title and link:
+            articles.append({
+                "title": title, "link": link, "source": source_name,
+                "excerpt": excerpt, "published": published,
+            })
+    return articles
+
+
+def fetch_extra_articles(lookback_hours=12):
     articles = []
     for feed_url in EXTRA_FEEDS:
         try:
-            parsed = feedparser.parse(
-                feed_url,
-                request_headers={"User-Agent": "AI-News-Digest/1.0 (+https://github.com/AmirAliRasoulii/AI-News-Digest)"}
-            )
-            if getattr(parsed, "bozo", False) and not parsed.entries:
-                print(f"Extra feed unavailable: {feed_url}: {parsed.bozo_exception}")
-                continue
-            source_name = parsed.feed.get("title", feed_url)
-            for entry in parsed.entries:
-                published = entry.get("published_parsed") or entry.get("updated_parsed")
-                if published:
-                    published_dt = datetime.fromtimestamp(
-                        calendar.timegm(published), tz=timezone.utc
-                    )
-                    if published_dt < cutoff:
-                        continue
-                title = (entry.get("title") or "").strip()
-                link = entry.get("link", "")
-                summary = entry.get("summary", "") or entry.get("description", "")
-                if not title or not link:
-                    continue
-                # Preserve the same lightweight, plain-text excerpt format as digest.py.
-                import re
-                from html import unescape
-                summary = unescape(re.sub(r"<[^>]+>", " ", summary))[:300]
-                articles.append({
-                    "title": title,
-                    "link": link,
-                    "source": source_name,
-                    "excerpt": summary,
-                })
+            found = _fetch_feed(feed_url, lookback_hours)
+            print(f"Extra feed {feed_url}: {len(found)} items")
+            articles.extend(found)
         except Exception as exc:
-            print(f"Failed to fetch extra feed {feed_url}: {exc}")
+            print(f"Extra feed unavailable {feed_url}: {exc}")
     return articles
 
-def fetch_huggingface_trending(limit=12):
-    """Fetch currently trending public models from the Hugging Face Hub API."""
-    import requests
-    from html import unescape
+
+def fetch_huggingface_trending(limit=30):
     articles = []
     try:
         response = requests.get(
             "https://huggingface.co/api/models",
-            params={"sort":"trendingScore","direction":"-1","limit":limit},
-            headers={"User-Agent":"AI-News-Digest/1.0"},
-            timeout=20,
+            params=[
+                ("sort", "trendingScore"), ("direction", "-1"), ("limit", str(limit)),
+                ("expand[]", "downloads"), ("expand[]", "likes"),
+                ("expand[]", "createdAt"), ("expand[]", "lastModified"),
+                ("expand[]", "trendingScore"), ("expand[]", "pipeline_tag"), ("expand[]", "sha"),
+            ],
+            headers={"User-Agent": USER_AGENT}, timeout=REQUEST_TIMEOUT,
         )
         response.raise_for_status()
         for model in response.json():
             model_id = model.get("modelId") or model.get("id")
             if not model_id:
                 continue
+            revision = model.get("sha")
+            link = f"https://huggingface.co/{model_id}/tree/{revision}" if revision else f"https://huggingface.co/{model_id}"
+            task = model.get("pipeline_tag") or "unknown"
+            excerpt = (
+                f"Trending score: {model.get('trendingScore', 'unknown')}; "
+                f"downloads: {model.get('downloads', 'unknown')}; "
+                f"likes: {model.get('likes', 'unknown')}; task: {task}; "
+                f"created: {model.get('createdAt', 'unknown')}; "
+                f"last modified: {model.get('lastModified', 'unknown')}."
+            )
             articles.append({
                 "title": f"Hugging Face trending model: {model_id}",
-                "link": f"https://huggingface.co/{model_id}",
-                "source": "Hugging Face Models",
-                "excerpt": "Trending public model on Hugging Face Hub. "
-                           f"Downloads: {model.get('downloads','unknown')}; "
-                           f"likes: {model.get('likes','unknown')}.",
+                "link": link, "source": "Hugging Face Models", "excerpt": excerpt,
+                "published": model.get("lastModified") or model.get("createdAt") or "",
             })
     except Exception as exc:
         print(f"Hugging Face models API unavailable: {exc}")
     return articles
 
 
-def fetch_huggingface_papers(limit=12):
-    """Fetch recent daily papers from Hugging Face's public papers API."""
-    import requests
+def fetch_huggingface_papers(limit=30):
     articles = []
     try:
         response = requests.get(
             "https://huggingface.co/api/daily_papers",
-            params={"limit":limit},
-            headers={"User-Agent":"AI-News-Digest/1.0"},
-            timeout=20,
+            params={"p": 0, "limit": limit, "sort": "trending"},
+            headers={"User-Agent": USER_AGENT}, timeout=REQUEST_TIMEOUT,
         )
         response.raise_for_status()
-        for paper in response.json():
-            paper_data = paper.get("paper", paper)
-            paper_id = paper_data.get("id") or paper_data.get("paper_id")
-            title = paper_data.get("title")
+        for row in response.json():
+            paper = row.get("paper", row) if isinstance(row, dict) else {}
+            paper_id = paper.get("id") or paper.get("paper_id")
+            title = paper.get("title") or row.get("title")
             if not paper_id or not title:
                 continue
-            abstract = paper_data.get("summary") or paper_data.get("abstract") or ""
+            abstract = paper.get("summary") or paper.get("abstract") or row.get("summary") or ""
             articles.append({
-                "title": title,
-                "link": f"https://huggingface.co/papers/{paper_id}",
-                "source": "Hugging Face Papers",
-                "excerpt": abstract[:300],
+                "title": title, "link": f"https://huggingface.co/papers/{paper_id}",
+                "source": "Hugging Face Papers", "excerpt": _clean_text(abstract),
+                "published": paper.get("publishedAt") or row.get("publishedAt") or "",
             })
     except Exception as exc:
         print(f"Hugging Face papers API unavailable: {exc}")
     return articles
 
 
-def fetch_github_trending_ai(limit=12):
-    """Approximate GitHub Trending using the public repository search API."""
-    import requests
-    from datetime import date, timedelta
+def fetch_github_trending():
+    """Scrape GitHub's public Trending page; GitHub has no official Trending REST API."""
     articles = []
-    since = (date.today() - timedelta(days=7)).isoformat()
-    queries = [
-        f'topic:llm created:>={since}',
-        f'topic:generative-ai created:>={since}',
-        f'topic:machine-learning created:>={since}',
-    ]
-    seen = set()
+    url = "https://github.com/trending?since=daily"
     try:
-        for query in queries:
-            response = requests.get(
-                "https://api.github.com/search/repositories",
-                params={"q":query,"sort":"stars","order":"desc","per_page":limit},
-                headers={"Accept":"application/vnd.github+json",
-                         "User-Agent":"AI-News-Digest/1.0"},
-                timeout=20,
-            )
-            response.raise_for_status()
-            for repo in response.json().get("items", []):
-                url = repo.get("html_url")
-                if not url or url in seen:
-                    continue
-                seen.add(url)
-                articles.append({
-                    "title": f"GitHub project: {repo.get('full_name','')}",
-                    "link": url,
-                    "source": "GitHub AI Trending",
-                    "excerpt": (repo.get("description") or "New AI-related open-source repository.")
-                               + f" Stars: {repo.get('stargazers_count',0)}.",
-                })
-        articles.sort(
-            key=lambda item: int(item["excerpt"].rsplit("Stars: ",1)[-1].rstrip("."))
-            if "Stars: " in item["excerpt"] else 0,
-            reverse=True,
+        response = requests.get(
+            url,
+            headers={"User-Agent": "Mozilla/5.0 (compatible; AI-News-Digest/1.0)", "Accept": "text/html"},
+            timeout=REQUEST_TIMEOUT,
         )
+        response.raise_for_status()
+        soup = BeautifulSoup(response.text, "html.parser")
+        for card in soup.select("article.Box-row"):
+            heading = card.select_one("h2 a")
+            if not heading:
+                continue
+            path = heading.get("href", "").strip()
+            if not path.startswith("/"):
+                continue
+            repo_name = _clean_text(heading.get_text(" ", strip=True), 200)
+            description_node = card.select_one("p")
+            description = _clean_text(description_node.get_text(" ", strip=True) if description_node else "")
+            language_node = card.select_one('[itemprop="programmingLanguage"]')
+            language = _clean_text(language_node.get_text(" ", strip=True) if language_node else "")
+            stars_node = card.select_one('a[href$="/stargazers"]')
+            stars = _clean_text(stars_node.get_text(" ", strip=True) if stars_node else "")
+            excerpt = description or "Repository is currently trending on GitHub."
+            if language:
+                excerpt += f" Language: {language}."
+            if stars:
+                excerpt += f" Stars: {stars}."
+            articles.append({
+                "title": f"GitHub Trending: {repo_name}",
+                "link": f"https://github.com{path}", "source": "GitHub Trending",
+                "excerpt": excerpt, "published": "",
+            })
     except Exception as exc:
-        print(f"GitHub repository search unavailable: {exc}")
-    return articles[:limit]
+        print(f"GitHub Trending unavailable: {exc}")
+    return articles
 
 
-def fetch_all_extra_articles(lookback_hours=36):
+def fetch_all_extra_articles(lookback_hours=12):
     articles = fetch_extra_articles(lookback_hours)
     articles.extend(fetch_huggingface_trending())
     articles.extend(fetch_huggingface_papers())
-    articles.extend(fetch_github_trending_ai())
+    articles.extend(fetch_github_trending())
     return articles
