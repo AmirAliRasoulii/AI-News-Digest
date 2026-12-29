@@ -63,7 +63,7 @@ In Settings → Secrets and variables → Actions → New repository secret, add
 - TELEGRAM_CHAT_ID
 
 Optional repository variable:
-- GEMINI_MODEL (default: gemini-2.5-flash)
+- GEMINI_MODEL (default: gemini-3.8-flash)
 
 ### 4. Test
 Open Actions → Tests and run the workflow. Then open AI News Digest and use
