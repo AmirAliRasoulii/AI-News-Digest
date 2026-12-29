@@ -7,7 +7,7 @@ a configurable OpenAI-compatible LLM to select and explain high-signal items in 
 ## Behavior
 
 - Scheduled at 00:17, 08:17, and 16:17 UTC.
-- Every collected candidate is evaluated individually (one API request per candidate).
+- Candidates are evaluated in batches of 5 per API request; the model still returns an independent decision and explanation for every candidate. No fixed output-story limit.
 - No fixed output-story limit: only items passing the strict editorial threshold are sent.
 - Default editorial threshold: 7/10.
 - Human-friendly Persian explanations: what happened, why it matters, a simple explanation of any essential technical detail, and who can use it. Jargon is explained on first use while model and framework names remain in English.
@@ -57,7 +57,7 @@ Keep your existing GapGPT API key and base URL: `https://api.gapgpt.app/v1`. The
 
 API usage is charged by the selected model; an ordinary chat subscription does not necessarily include API credit. Check GapGPT's current [model catalogue and pricing](https://aigap.app/platform-v2/pricing) before running repeated digests. The client uses the OpenAI-compatible `POST /chat/completions` interface.
 
-The digest currently sends one candidate per request (`LLM_BATCH_SIZE=1`) to avoid large-payload timeouts. This increases the number of API requests, but does not impose a cap on selected stories.
+The digest sends up to five candidates per request (`LLM_BATCH_SIZE=5`). This reduces repeated prompt/API overhead while preserving a separate editorial decision for each candidate. If you see provider context or timeout errors, lower this setting to `3` or `1`; increasing it raises the size of each request. The batch size does not impose a cap on selected stories.
 
 ### GitHub Actions secrets
 In Settings → Secrets and variables → Actions → New repository secret, add:
@@ -87,7 +87,7 @@ After adding secrets, open Actions → AI News Digest and choose Run workflow fo
 - LOOKBACK_HOURS: default 12, slightly longer than the 8-hour schedule to avoid gaps. All RSS/Atom news, AlphaSignal Latest stories, Reddit posts, and Hugging Face Papers without a valid date inside this window are discarded. Hugging Face Models and GitHub Trending are explicitly daily popularity snapshots, not dated releases.
 - LLM_BASE_URL: set the OpenAI-compatible API base URL as a repository variable.
 - LLM_MODEL: set the exact model ID as a repository variable (default: `deepseek-v4.1-flash`).
-- LLM_BATCH_SIZE: default `1`; keep it at `1` for one-by-one processing.
+- LLM_BATCH_SIZE: default `5`; recommended starting point. Use `3` for extra reliability with long excerpts, or `1` to troubleshoot provider limits.
 - Editorial policy is in EDITORIAL_PROMPT in digest.py. Daily Trending items are distinguished from newly published news.
 
 ## Cost

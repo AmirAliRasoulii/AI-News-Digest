@@ -23,7 +23,7 @@ FEEDS = [
     "https://www.wired.com/feed/tag/ai/latest/rss",
 ]
 LOOKBACK_HOURS = int(os.environ.get("LOOKBACK_HOURS", "12"))
-LLM_BATCH_SIZE = int(os.environ.get("LLM_BATCH_SIZE", "1"))
+LLM_BATCH_SIZE = int(os.environ.get("LLM_BATCH_SIZE", "5"))
 MIN_IMPORTANCE_SCORE = float(os.environ.get("MIN_IMPORTANCE_SCORE", "7.0"))
 SEEN_FILE = "seen.json"
 SEEN_RETENTION_DAYS = 45
@@ -581,6 +581,8 @@ def validate_configuration():
         raise RuntimeError("LLM_BASE_URL must be a valid http(s) base URL")
     if not LLM_MODEL:
         raise RuntimeError("LLM_MODEL must not be empty")
+    if LLM_BATCH_SIZE < 1:
+        raise RuntimeError("LLM_BATCH_SIZE must be at least 1")
 
 
 def main():

@@ -89,17 +89,25 @@ class DigestTests(unittest.TestCase):
         mock_response.ok = True
         mock_response.json.return_value = response_data
 
+        post = Mock(return_value=mock_response)
         with patch.object(digest, "LLM_API_KEY", "test-key"), \
              patch.object(digest, "LLM_BASE_URL", "https://api.example.com/v1"), \
              patch.object(digest, "LLM_MODEL", "test-model"), \
-             patch.object(digest, "LLM_BATCH_SIZE", 25), \
-             patch.object(digest.requests, "post", return_value=mock_response), \
+             patch.object(digest, "LLM_BATCH_SIZE", 5), \
+             patch.object(digest.requests, "post", post), \
              patch.object(digest.time, "sleep"):
             stories, processed = digest.summarize_with_llm(candidates)
 
         self.assertEqual(len(stories), 12)
         self.assertEqual(len(processed), 12)
         self.assertEqual(stories[0]["link"], "https://example.com/0")
+        self.assertEqual(post.call_count, 3)
+        submitted_counts = []
+        for call in post.call_args_list:
+            user_content = call.kwargs["json"]["messages"][1]["content"]
+            submitted_items = json.loads(user_content.split("\\n", 1)[1])
+            submitted_counts.append(len(submitted_items))
+        self.assertEqual(submitted_counts, [5, 5, 2])
 
     def test_telegram_format_escapes_html_and_contains_persian_analysis(self):
         message = digest.format_message([{
@@ -154,7 +162,7 @@ class DigestTests(unittest.TestCase):
         self.assertIn("vars.LLM_MODEL", workflow)
         self.assertIn("https://api.gapgpt.app/v1", workflow)
         self.assertIn("deepseek-v4.1-flash", workflow)
-        self.assertIn('LLM_BATCH_SIZE: "1"', workflow)
+        self.assertIn('LLM_BATCH_SIZE: "5"', workflow)
         self.assertIn('timeout-minutes: 60', workflow)
         self.assertIn("Validate required repository secrets", workflow)
         self.assertIn("TELEGRAM_CHAT_ID", workflow)
