@@ -92,7 +92,7 @@ def fetch_huggingface_trending(limit=30):
             if not model_id:
                 continue
             revision = model.get("sha")
-            link = f"https://huggingface.co/{model_id}/tree/{revision}" if revision else f"https://huggingface.co/{model_id}"
+            link = f"https://huggingface.co/{model_id}"
             task = model.get("pipeline_tag") or "unknown"
             excerpt = (
                 f"Trending score: {model.get('trendingScore', 'unknown')}; "
