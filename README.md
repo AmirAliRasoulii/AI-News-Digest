@@ -9,8 +9,8 @@ a configurable OpenAI-compatible LLM to select and explain high-signal items in 
 - Scheduled at 00:17, 08:17, and 16:17 UTC.
 - Candidates are evaluated in batches of 5 per API request; the model still returns an independent decision and explanation for every candidate. No fixed output-story limit.
 - No fixed output-story limit: only items passing the strict editorial threshold are sent.
-- Default editorial threshold remains 7/10. Stories scoring 6.0–6.9 are considered only as exceptional cases, and are sent only when the model explicitly marks them exceptional and supplies a concrete, evidence-based reason; stories below 6 are never sent.
-- Human-friendly Persian explanations: what happened, why it matters, a simple explanation of any essential technical detail, and who can use it. Jargon is explained on first use while model and framework names remain in English.
+- Default editorial threshold remains 7/10, but the main score is now personalized to the reader: new AI models, developer tools, AI coding, agents, frameworks, APIs, strong papers, and technical benchmarks receive priority when they offer real learning or practical value. A separate industry-impact score provides general context without suppressing a highly relevant niche release. Stories scoring 6.0–6.9 on personal value are considered only as exceptional cases; stories below 6 are never sent.
+- Human-friendly Persian explanations: what happened, why it matters to the reader, and who can use it. Technical notes prioritize actual benchmark names and results, evaluation conditions, model specifications, tool integrations, paper methods, datasets, and limitations when source material provides them. Jargon is explained on first use while model and framework names remain in English.
 - Model names, library names, Frameworks, APIs, and technical terms remain in English.
 - URL canonicalization and duplicate headline filtering.
 - Strict publication-date filtering: stale or undated news and papers are rejected; HF Models and GitHub daily trends are explicitly labeled as current popularity signals, not new releases.
@@ -88,7 +88,7 @@ After adding secrets, open Actions → AI News Digest and choose Run workflow fo
 - LLM_BASE_URL: set the OpenAI-compatible API base URL as a repository variable.
 - LLM_MODEL: set the exact model ID as a repository variable (default: `deepseek-v4.1-flash`).
 - LLM_BATCH_SIZE: default `5`; recommended starting point. Use `3` for extra reliability with long excerpts, or `1` to troubleshoot provider limits.
-- Editorial policy is in EDITORIAL_PROMPT in digest.py. Daily Trending items are distinguished from newly published news.
+- Personalized editorial profile and scoring policy are in EDITORIAL_PROMPT in digest.py. The main 0–10 score measures value for the reader; industry impact is a separate contextual score. Daily Trending items are distinguished from newly published news.
 
 ## Cost
 - GitHub Actions runs without an always-on server.

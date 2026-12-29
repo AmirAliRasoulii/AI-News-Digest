@@ -150,6 +150,52 @@ class DigestTests(unittest.TestCase):
         self.assertFalse(stories[0]["exceptional_selection"])
         self.assertEqual(len(processed), 5)
 
+    def test_personalized_score_and_global_impact_are_preserved(self):
+        candidate = {
+            "title": "New coding model",
+            "link": "https://example.com/ling",
+            "source": "Test source",
+            "excerpt": "A new model with a meaningful coding capability and benchmark results.",
+            "published": "2026-12-29T10:00:00Z",
+        }
+        response = Mock()
+        response.ok = True
+        response.json.return_value = {
+            "choices": [{"message": {"content": json.dumps([{
+                "index": 0, "keep": True, "importance_score": 10,
+                "industry_impact_score": 7, "personal_reason_fa": "قابلیت تازه Coding مستقیماً به ابزارهای توسعه مربوط است.",
+                "title_fa": "مدل تازه برای Coding", "summary_fa": "خلاصه",
+                "why_it_matters_fa": "اهمیت", "technical_note_fa": "در آزمون SWE-bench نتیجه مشخصی گزارش شده است.",
+                "developer_value_fa": "برای توسعه‌دهندگان ابزارهای AI کاربرد دارد.",
+                "confidence": 95, "evidence_type": "verified_source"
+            }], ensure_ascii=False)}}]
+        }
+        with patch.object(digest, "LLM_API_KEY", "test-key"), \
+             patch.object(digest.requests, "post", return_value=response), \
+             patch.object(digest.time, "sleep"):
+            stories, processed = digest.summarize_with_llm([candidate])
+
+        self.assertEqual(len(stories), 1)
+        self.assertEqual(stories[0]["importance_score"], 10)
+        self.assertEqual(stories[0]["industry_impact_score"], 7)
+        self.assertIn("SWE-bench", stories[0]["technical_note"])
+        self.assertIn("Coding", stories[0]["personal_reason"])
+        self.assertEqual(len(processed), 1)
+
+    def test_format_message_shows_personal_score_and_industry_impact(self):
+        message = digest.format_message([{
+            "title": "مدل جدید Coding", "source": "منبع", "summary": "خلاصه",
+            "why_it_matters": "اهمیت", "technical_note": "نتیجه SWE-bench",
+            "developer_value": "کاربرد", "personal_reason": "به کار توسعه AI می‌آید.",
+            "importance_score": 10, "industry_impact_score": 7,
+            "confidence": 95, "evidence_type": "verified_source",
+            "link": "https://example.com/ling",
+        }])
+        self.assertIn("ارزش برای تو: 10.0/10", message)
+        self.assertIn("اثر عمومی: 7.0/10", message)
+        self.assertIn("چرا به کارت میاد؟", message)
+        self.assertIn("SWE-bench", message)
+
     def test_telegram_format_escapes_html_and_contains_persian_analysis(self):
         message = digest.format_message([{
             "title": "خبر مهم",
@@ -268,17 +314,23 @@ class DigestTests(unittest.TestCase):
         self.assertIn("📌 ماجرا چیه؟", message)
         self.assertIn("💡 چرا مهمه؟", message)
         self.assertIn("🧩 نکته فنی به زبان ساده", message)
+        self.assertIn("ارزش برای تو", message)
+        self.assertIn("اثر عمومی", message)
         self.assertTrue(message.endswith("</a>"))
 
     def test_editorial_prompt_prioritizes_plain_persian_and_explains_jargon(self):
         self.assertIn("فارسی روان، طبیعی و قابل‌فهم", digest.EDITORIAL_PROMPT)
-        self.assertIn("خبرهای استثنایی", digest.EDITORIAL_PROMPT)
+        self.assertIn("استثنایی بودن", digest.EDITORIAL_PROMPT)
         self.assertIn("selection_reason_fa", digest.EDITORIAL_PROMPT)
         self.assertEqual(digest.MIN_IMPORTANCE_SCORE, 7.0)
         self.assertEqual(digest.REVIEW_FLOOR_SCORE, 6.0)
         self.assertIn("همان بار اول در یک عبارت کوتاه و ساده توضیح بده", digest.EDITORIAL_PROMPT)
         self.assertIn("ماجرا چیه؟", digest.EDITORIAL_PROMPT)
         self.assertIn("به درد چه کسی می‌خوره؟", digest.EDITORIAL_PROMPT)
+        self.assertIn("importance_score امتیاز «ارزش این خبر برای این مخاطب» است", digest.EDITORIAL_PROMPT)
+        self.assertIn("AI Agents", digest.EDITORIAL_PROMPT)
+        self.assertIn("industry_impact_score", digest.EDITORIAL_PROMPT)
+        self.assertIn("Benchmark", digest.EDITORIAL_PROMPT)
 
     def test_format_message_marks_exceptional_borderline_story(self):
         message = digest.format_message([{
