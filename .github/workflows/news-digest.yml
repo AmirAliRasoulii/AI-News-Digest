@@ -44,8 +44,12 @@ jobs:
         run: |
           git config user.name "news-digest-bot"
           git config user.email "actions@users.noreply.github.com"
-          git add seen.json
-          if ! git diff --cached --quiet; then
-            git commit -m "Update seen articles [skip ci]"
-            git push
+          if [ -f seen.json ]; then
+            git add seen.json
+            if ! git diff --cached --quiet; then
+              git commit -m "Update seen articles [skip ci]"
+              git push
+            fi
+          else
+            echo "No seen.json file was created; nothing to persist."
           fi
