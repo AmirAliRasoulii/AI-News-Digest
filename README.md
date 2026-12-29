@@ -10,7 +10,8 @@ a configurable OpenAI-compatible LLM to select and explain high-signal items in 
 - Candidates are evaluated in batches of 5 per API request; the model still returns an independent decision and explanation for every candidate. No fixed output-story limit.
 - No fixed output-story limit: only items passing the strict editorial threshold are sent.
 - Default editorial threshold remains 7/10. Stories scoring 6.0–6.9 are considered only as exceptional cases, and are sent only when the model explicitly marks them exceptional and supplies a concrete, evidence-based reason; stories below 6 are never sent.
-- Human-friendly Persian explanations: what happened, why it matters, a simple explanation of any essential technical detail, and who can use it. Jargon is explained on first use while model and framework names remain in English.
+- Personalized editorial scoring prioritizes AI models, AI Coding and Developer Tools, AI Agents, MCP/frameworks, useful open-source projects, strong papers, and meaningful benchmarks according to their practical learning value for a developer.
+- Human-friendly Persian explanations: what happened, why it matters, a simple explanation of essential technical details, benchmark numbers and test conditions when available, and who can use it. Unsupported metrics are never invented.
 - Model names, library names, Frameworks, APIs, and technical terms remain in English.
 - URL canonicalization and duplicate headline filtering.
 - Strict publication-date filtering: stale or undated news and papers are rejected; HF Models and GitHub daily trends are explicitly labeled as current popularity signals, not new releases.
