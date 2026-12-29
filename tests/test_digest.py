@@ -163,7 +163,8 @@ class DigestTests(unittest.TestCase):
         response.json.return_value = {
             "choices": [{"message": {"content": json.dumps([{
                 "index": 0, "keep": True, "importance_score": 10,
-                "industry_impact_score": 7, "personal_reason_fa": "قابلیت تازه Coding مستقیماً به ابزارهای توسعه مربوط است.",
+                "industry_impact_score": 7, "technical_depth_score": 8.5,
+                "personal_reason_fa": "قابلیت تازه Coding مستقیماً به ابزارهای توسعه مربوط است.",
                 "title_fa": "مدل تازه برای Coding", "summary_fa": "خلاصه",
                 "why_it_matters_fa": "اهمیت", "technical_note_fa": "در آزمون SWE-bench نتیجه مشخصی گزارش شده است.",
                 "developer_value_fa": "برای توسعه‌دهندگان ابزارهای AI کاربرد دارد.",
@@ -178,6 +179,7 @@ class DigestTests(unittest.TestCase):
         self.assertEqual(len(stories), 1)
         self.assertEqual(stories[0]["importance_score"], 10)
         self.assertEqual(stories[0]["industry_impact_score"], 7)
+        self.assertEqual(stories[0]["technical_depth_score"], 8.5)
         self.assertIn("SWE-bench", stories[0]["technical_note"])
         self.assertIn("Coding", stories[0]["personal_reason"])
         self.assertEqual(len(processed), 1)
@@ -187,12 +189,13 @@ class DigestTests(unittest.TestCase):
             "title": "مدل جدید Coding", "source": "منبع", "summary": "خلاصه",
             "why_it_matters": "اهمیت", "technical_note": "نتیجه SWE-bench",
             "developer_value": "کاربرد", "personal_reason": "به کار توسعه AI می‌آید.",
-            "importance_score": 10, "industry_impact_score": 7,
+            "importance_score": 10, "industry_impact_score": 7, "technical_depth_score": 8.5,
             "confidence": 95, "evidence_type": "verified_source",
             "link": "https://example.com/ling",
         }])
         self.assertIn("ارزش برای تو: 10.0/10", message)
         self.assertIn("اثر عمومی: 7.0/10", message)
+        self.assertIn("عمق فنی: 8.5/10", message)
         self.assertIn("چرا به کارت میاد؟", message)
         self.assertIn("SWE-bench", message)
 
@@ -331,6 +334,9 @@ class DigestTests(unittest.TestCase):
         self.assertIn("AI Agents", digest.EDITORIAL_PROMPT)
         self.assertIn("industry_impact_score", digest.EDITORIAL_PROMPT)
         self.assertIn("Benchmark", digest.EDITORIAL_PROMPT)
+        self.assertIn("Core Software Engineering", digest.EDITORIAL_PROMPT)
+        self.assertIn("Backend, Databases & Distributed Systems", digest.EDITORIAL_PROMPT)
+        self.assertIn("technical_depth_score", digest.EDITORIAL_PROMPT)
 
     def test_format_message_marks_exceptional_borderline_story(self):
         message = digest.format_message([{
