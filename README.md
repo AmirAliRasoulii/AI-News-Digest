@@ -65,6 +65,15 @@ In Settings → Secrets and variables → Actions → New repository secret, add
 Optional repository variable:
 - GEMINI_MODEL (default: gemini-3.8-flash)
 
+### Troubleshooting missing secrets
+The workflow checks that all three repository secrets are present before installing dependencies or calling external APIs.
+Add them as **Repository secrets** (not Actions variables) in this exact repository:
+- \`GEMINI_API_KEY\`
+- \`TELEGRAM_BOT_TOKEN\`
+- \`TELEGRAM_CHAT_ID\`
+
+If a run reports a secret as missing, re-open each secret and confirm its **Name** exactly matches the spelling above. GitHub does not reveal saved secret values, so a blank value in the run log means the secret was not injected into that workflow run. Do not paste secret values into issues, commits, or chat.
+
 ### Test
 Open Actions → Tests. The test workflow also runs on pushes and pull requests.
 After adding secrets, open Actions → AI News Digest and choose Run workflow for a live Telegram test.
