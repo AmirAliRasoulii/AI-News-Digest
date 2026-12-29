@@ -674,5 +674,45 @@
   {
     "link": "https://github.com/NousResearch/hermes-agent",
     "seen_at": "2026-12-29T19:41:47.267001+00:00"
+  },
+  {
+    "link": "https://sbcl.org/news.html",
+    "seen_at": "2026-12-29T20:16:34.461406+00:00"
+  },
+  {
+    "link": "https://media.ccc.de/v/40c3-3134-we-have-forgotten-that-privacy-is-a-means-not-a-goal",
+    "seen_at": "2026-12-29T20:16:34.461406+00:00"
+  },
+  {
+    "link": "https://arxiv.org/abs/2609.16720",
+    "seen_at": "2026-12-29T20:16:34.461406+00:00"
+  },
+  {
+    "link": "https://www.groundlevel-ai.com/p/ai-cyberattacks-cybersecurity-burnout",
+    "seen_at": "2026-12-29T20:16:34.461406+00:00"
+  },
+  {
+    "link": "https://johncodes.com/archive/2026/12-29-im-angry",
+    "seen_at": "2026-12-29T20:16:34.461406+00:00"
+  },
+  {
+    "link": "https://github.com/niri-wm/niri/releases/tag/v26.12",
+    "seen_at": "2026-12-29T20:16:34.461406+00:00"
+  },
+  {
+    "link": "https://alphasignal.ai/repo/open-source-elemental-agent-skills-gives-claude-code-a-three-step-decision-loop",
+    "seen_at": "2026-12-29T20:16:34.461406+00:00"
+  },
+  {
+    "link": "https://alphasignal.ai/news/1x-ships-neo-humanoid-robots-with-fully-onboard-ai-dropping-remote-control",
+    "seen_at": "2026-12-29T20:16:34.461406+00:00"
+  },
+  {
+    "link": "https://huggingface.co/openbmb/MiniCPM-o-5_5",
+    "seen_at": "2026-12-29T20:16:34.461406+00:00"
+  },
+  {
+    "link": "https://huggingface.co/nvidia/NVIDIA-Nemotron-Labs-Dory2.0-4B-BF16",
+    "seen_at": "2026-12-29T20:16:34.461406+00:00"
   }
 ]
