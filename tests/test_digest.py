@@ -105,7 +105,7 @@ class DigestTests(unittest.TestCase):
         submitted_counts = []
         for call in post.call_args_list:
             user_content = call.kwargs["json"]["messages"][1]["content"]
-            submitted_items = json.loads(user_content.split("\\n", 1)[1])
+            submitted_items = json.loads(user_content.split("\n", 1)[1])
             submitted_counts.append(len(submitted_items))
         self.assertEqual(submitted_counts, [5, 5, 2])
 
