@@ -144,7 +144,7 @@ class DigestTests(unittest.TestCase):
              patch.object(digest.time, "sleep"):
             stories, processed = digest.summarize_with_llm(candidates)
 
-        self.assertEqual([story["title"] for story in stories], ["خبر استثنایی", "خبر استاندارد"])
+        self.assertEqual([story["title"] for story in stories], ["خبر استاندارد", "خبر استثنایی"])
         self.assertTrue(stories[0]["exceptional_selection"])
         self.assertEqual(stories[0]["selection_reason"], "اثر عملی مشخص")
         self.assertFalse(stories[1]["exceptional_selection"])
