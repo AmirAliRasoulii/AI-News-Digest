@@ -6,6 +6,28 @@ import extra_sources
 
 
 class ExtraSourceTests(unittest.TestCase):
+    def test_curated_feed_catalog_covers_ai_and_core_software_engineering(self):
+        expected = {
+            "https://latent.space/feeds/news.xml",
+            "https://charonhub.deeplearning.ai/rss/",
+            "https://importai.substack.com/feed",
+            "https://thegradient.pub/rss/",
+            "https://huyenchip.com/feed.xml",
+            "https://openai.com/news/engineering/rss.xml",
+            "https://vllm.ai/blog/rss.xml",
+            "https://ollama.com/blog/rss.xml",
+            "https://blog.langchain.dev/rss.xml",
+            "https://feed.infoq.com/",
+            "https://martinfowler.com/feed.atom",
+            "https://newsletter.pragmaticengineer.com/feed",
+            "https://thenewstack.io/feed/",
+            "https://blog.cloudflare.com/rss/",
+            "https://github.blog/changelog/feed/",
+        }
+        self.assertTrue(expected.issubset(set(extra_sources.EXTRA_FEEDS)))
+        self.assertEqual(len(extra_sources.EXTRA_FEEDS), len(set(extra_sources.EXTRA_FEEDS)))
+        self.assertTrue(all(url.startswith("https://") for url in extra_sources.EXTRA_FEEDS))
+
     def test_github_trending_parser_extracts_repositories(self):
         html = """
         <article class="Box-row">

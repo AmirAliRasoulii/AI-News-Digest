@@ -42,6 +42,21 @@ Additional sources:
 - Simon Willison Atom feed
 - Google Research RSS
 - Google DeepMind RSS
+- Latent Space AI News (AI engineering, agents, tools and models)
+- The Batch (weekly AI research and industry digest)
+- Import AI (independent research and AI ecosystem analysis)
+- The Gradient (research explainers and technical analysis)
+- Chip Huyen (production AI, inference and ML systems)
+- OpenAI Engineering (first-party engineering announcements)
+- vLLM Blog (LLM inference and serving)
+- Ollama Blog (local models and local inference)
+- LangChain Blog (agent frameworks, orchestration and RAG)
+- InfoQ (software architecture, engineering practices and systems)
+- Martin Fowler (software design, architecture and refactoring)
+- The Pragmatic Engineer (how engineering teams build and operate software)
+- The New Stack (cloud-native, platform engineering and DevOps)
+- Cloudflare Blog (networking, distributed systems, performance and security)
+- GitHub Changelog (developer platform, Copilot and tooling changes)
 
 Every RSS/Atom source is checked against its publication timestamp and the `LOOKBACK_HOURS` window; missing or stale dates are rejected. The run log prints fresh and skipped counts for each feed. AlphaSignal's Latest page is parsed separately using its visible relative publication age; the newsletter RSS remains as a complementary source. Reddit uses its JSON listing and `created_utc` instead of the previously failing RSS URL. Requests retry transient 429/5xx responses up to three times. A source timeout, 403, or feed-format problem is logged and skipped without stopping other collectors.
 
@@ -88,11 +103,18 @@ After adding secrets, open Actions → AI News Digest and choose Run workflow fo
 - LLM_BASE_URL: set the OpenAI-compatible API base URL as a repository variable.
 - LLM_MODEL: set the exact model ID as a repository variable (default: `deepseek-v4.1-flash`).
 - LLM_BATCH_SIZE: default `5`; recommended starting point. Use `3` for extra reliability with long excerpts, or `1` to troubleshoot provider limits.
-- Personalized editorial profile and scoring policy are in EDITORIAL_PROMPT in digest.py. The main 0–10 score measures value for the reader; industry impact is a separate contextual score. Daily Trending items are distinguished from newly published news.
+- Personalized editorial profile and scoring policy are in EDITORIAL_PROMPT in digest.py. The Telegram digest shows three independent scores: personal relevance, technical depth, and industry impact. AI engineering/research and core software engineering both receive high priority; source reliability affects confidence and how claims are framed, not just popularity.
+
+## Editorial scoring
+- **Personal relevance (0–10):** how useful the item is to a software engineer focused on AI and modern software systems.
+- **Technical depth (0–10):** how much reliable technical evidence, implementation detail, architecture, benchmark context, code, or reproducible research the source provides.
+- **Industry impact (0–10):** how broadly the development affects the software/AI ecosystem.
+- A strong AI tool or model can score 9–10 in personal relevance even if its overall industry impact is still modest. A detailed distributed-systems case study can also score 9–10 even when it is not about AI.
+- The standard send threshold remains 7/10; 6.0–6.9 items require explicit exceptional approval. No fixed number of stories is imposed.
 
 ## Cost
 - GitHub Actions runs without an always-on server.
-- Public RSS feeds, Hugging Face public APIs, and GitHub Trending do not require paid API keys.
+- Public RSS feeds, Hugging Face public APIs, and GitHub Trending do not require paid API keys. Adding feeds does not add a subscription cost, but a larger pool of fresh candidates can increase LLM API token usage; the 12-hour freshness window, batch size, and quality threshold remain in place.
 - LLM API usage is billed according to the selected provider and model; check the provider's current pricing and balance.
 - Telegram Bot API is used for delivery.
 

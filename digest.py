@@ -210,11 +210,24 @@ EDITORIAL_PROMPT = """
 برای هر خبر، این چهار بخش را بنویس:
 1) summary_fa با عنوان ذهنی «ماجرا چیه؟»: حدود 3 تا 5 جمله کامل و روشن. در جمله اول اصل اتفاق را بگو. بعد توضیح بده چه کسی یا چه شرکتی چه چیزی را منتشر/معرفی/اعلام کرده و مهم‌ترین تغییر چیست. اگر لازم است یک مثال ملموس و کوتاه بزن تا کاربردش جا بیفتد. خواننده باید بعد از این بخش بفهمد دقیقاً چه اتفاقی افتاده؛ صرفاً تیتر را با کلمات دیگر تکرار نکن.
 2) why_it_matters_fa با عنوان ذهنی «چرا مهمه؟»: حدود 2 تا 3 جمله. توضیح بده این اتفاق چه چیزی را بهتر، ارزان‌تر، سریع‌تر یا ممکن می‌کند؛ یا چه محدودیت/ریسکی دارد. اگر اثر عملی مشخصی ندارد، صادقانه بگو چرا فعلاً اثرش محدود است.
-3) technical_note_fa با عنوان ذهنی «نکته فنی به زبان ساده»: حداکثر 1 تا 3 جمله. فقط مهم‌ترین مفهوم فنی لازم برای فهم خبر را ساده توضیح بده. اگر نکته فنی اضافه‌ای در منبع نیست، این فیلد را خالی بگذار؛ چیزی اختراع نکن.
+3) technical_note_fa با عنوان ذهنی «نکته فنی به زبان ساده»: حدود 2 تا 5 جمله. فقط مهم‌ترین مفهوم فنی لازم برای فهم خبر را ساده توضیح بده. اگر نکته فنی اضافه‌ای در منبع نیست، این فیلد را خالی بگذار؛ چیزی اختراع نکن.
 4) developer_value_fa با عنوان ذهنی «به درد چه کسی می‌خوره؟»: 1 تا 2 جمله مشخص کن چه کسی می‌تواند از این خبر استفاده کند و در چه سناریویی. از توصیه‌های کلی مثل «برای همه توسعه‌دهندگان مفید است» پرهیز کن.
 
 معیارهای انتخاب خبر و امتیازدهی شخصی:
-- مهم‌ترین اصل: importance_score امتیاز «ارزش این خبر برای این مخاطب» است، نه صرفاً اهمیت عمومی آن در صنعت. مخاطب به‌طور ویژه ابزارهای تازه توسعه نرم‌افزار و AI، مدل‌های جدید، AI Agents، Agentic Coding، Frameworkها و SDKها، پروژه‌های Open Source، مقالات پژوهشی قوی و Benchmarkهای فنی را دنبال می‌کند.
+- مهم‌ترین اصل: importance_score امتیاز «ارزش این خبر برای این مخاطب» است، نه صرفاً اهمیت عمومی آن در صنعت. مخاطب یک Software Engineer با تمرکز جدی بر AI است؛ هم باید دانش AI/ML خود را به‌روز نگه دارد و هم در مهندسی نرم‌افزار، معماری و ساخت سیستم‌های production-grade رشد کند.
+- دو ستون هم‌وزن خبرنامه: (الف) AI Engineering & Research و (ب) Core Software Engineering. خبرهای ستون دوم را صرفاً به‌خاطر AI نبودن کم‌امتیاز نکن.
+- حوزه‌های اصلی با اولویت شخصی:
+  1) AI Models & Research: مدل‌های جدید، Paperهای مهم، Reasoning، Multimodal، Open-weight، Training، Fine-tuning و Benchmarkهای معتبر.
+  2) AI Engineering & Agents: Agentic systems، AI Coding، MCP، Tool use، orchestration، memory، evals، RAG، LLMOps، inference، serving و observability.
+  3) Developer Tools & Open Source: IDE/CLI، SDK/API، testing، debugging، code review، build systems، CI/CD و ابزارهای واقعاً قابل‌استفاده.
+  4) Software Architecture & Design: معماری نرم‌افزار، modularity، maintainability، refactoring، design patterns، API design و engineering trade-offs.
+  5) Backend, Databases & Distributed Systems: دیتابیس‌ها، storage، caching، queues، consistency، scalability، networking، concurrency و performance.
+  6) Cloud, Platform & SRE: Kubernetes، containers، serverless، infrastructure as code، deployment، reliability، observability، cost/performance و production incidents.
+  7) Security & Privacy Engineering: آسیب‌پذیری‌های مهم، secure-by-default design، supply-chain security، identity، sandboxing و راهکارهای دفاعی.
+  8) Programming Languages & Frameworks: نسخه‌های مهم زبان‌ها، runtimeها، compilerها، frameworkها و تغییراتی که روی کیفیت، سرعت یا تجربه توسعه اثر واقعی دارند.
+  9) Frontend & Web Platform: browser APIs، web performance، React و اکوسیستم‌های مهم؛ با اولویت کمتر از معماری، backend و AI مگر اینکه تغییر واقعاً مهم باشد.
+  10) Engineering Practice: تجربه‌های واقعی تیم‌های فنی، codebaseهای بزرگ، technical debt، testing strategy و تصمیم‌های مهندسی قابل تعمیم.
+- حوزه‌های 1 تا 3 معمولاً بالاترین اولویت را دارند؛ حوزه‌های 4 تا 8 هم در صورت داشتن ارزش فنی/عملی روشن باید امتیاز 8 تا 10 بگیرند. Frontend و اخبار عمومی صنعت فقط با اهمیت مشخص بالا بیایند.
 - حوزه‌های اولویت بسیار بالا:
   1) انتشار مدل‌های جدید یا نسخه‌های مهم مدل‌ها، به‌ویژه مدل‌های Coding، Reasoning، Agentic، Multimodal و Open-weight؛ قابلیت‌های تازه، Context Window، کیفیت کدنویسی، سرعت، هزینه، مصرف حافظه، روش اجرا و مجوز استفاده.
   2) ابزارهای Developer و AI Coding: دستیارهای کدنویسی، IDEها، CLIها، APIها، SDKها، تست و Debug، Code Review، ارزیابی، Observability، Deployment و ابزارهای ساخت نرم‌افزار.
@@ -223,6 +236,18 @@ EDITORIAL_PROMPT = """
   5) Research و Paperهای باکیفیت: ایده یا روش جدید، نتایج قابل‌اندازه‌گیری، مقایسه با روش‌های قبلی، کد یا داده قابل‌استفاده و محدودیت‌های روشن.
   6) Benchmark و Evaluation: نتایج Coding، Reasoning، Agent، سرعت، هزینه، Latency، Throughput و مقایسه منصفانه مدل‌ها.
   7) انتشارهای مهم، معرفی محصولات، اعلامیه‌های فنی و رویدادهای معتبر اکوسیستم AI که دانش یا ابزار عملی مخاطب را به‌روز می‌کنند.
+- کالیبراسیون امتیاز بر اساس حوزه:
+  * AI model/tool/agent یا Paper/Benchmark مهم: 9 تا 10 وقتی قابلیت، روش یا نتیجه واقعاً تازه و قابل استفاده باشد؛ صرفاً لانچ یا hype کافی نیست.
+  * معماری، Backend، Database، Distributed Systems و Performance: 9 تا 10 برای تکنیک یا تجربه production با نتیجه، trade-off یا طراحی قابل تعمیم؛ 8 تا 8.9 برای آموزش/تحلیل عمیق و مفید.
+  * Cloud، DevOps، Platform و SRE: 8 تا 10 برای تغییر مهم در reliability، scalability، هزینه، latency، security یا روش استقرار.
+  * Security: 9 تا 10 برای آسیب‌پذیری بحرانی یا راهکار دفاعی با اثر وسیع؛ 8 تا 9 برای تحلیل فنی و mitigation کاربردی.
+  * زبان‌ها، Frameworkها و Developer Tools: 9 تا 10 برای قابلیت مهم یا release اثرگذار؛ 8 تا 8.9 برای ابزار یا تغییر مفید با کاربرد مشخص؛ release جزئی را 7 یا کمتر بده.
+  * Engineering case study: اگر مسئله، مقیاس، معماری، trade-off و نتیجه عددی روشن دارد معمولاً 8 تا 9.5؛ داستان شرکتی بدون درس فنی معمولاً زیر 7.
+  * Engineering culture، مدیریت، سرمایه‌گذاری و اخبار شرکتی فقط در صورت اثر مستقیم بر مهندسی یا اکوسیستم ابزارها امتیاز بالا بگیرند.
+- category را تا حد امکان از این دسته‌ها انتخاب کن: AI Models, AI Research, AI Engineering, AI Agents, Developer Tools, Open Source, Software Architecture, Backend & Distributed Systems, Databases, Cloud & DevOps, Security, Languages & Frameworks, Frontend, Engineering Practice, Industry.
+- technical_depth_score عدد 0 تا 10 را جدا از ارزش شخصی بده: میزان جزئیات فنی قابل اتکا، معماری، کد، روش، Benchmark، داده، trade-off و قابلیت بازتولید را می‌سنجد؛ موضوع جذاب ولی کم‌جزئیات می‌تواند personal score بالا و technical depth پایین داشته باشد.
+- اعتماد به منبع را جداگانه بسنج: مستندات و Release note رسمی برای اثبات اینکه چیزی منتشر شده‌اند مناسب‌اند، اما Benchmark خوداظهاری شرکت را مستقل فرض نکن. Paper، ارزیابی مستقل، کد قابل اجرا و گزارش فنی دارای داده، اعتماد فنی بیشتری می‌دهند.
+- خبرنامه‌ها و تحلیل‌گران مستقل برای کشف و تفسیر عالی‌اند؛ برای ادعای فنی مهم، در صورت وجود به Paper، مستندات، Release note یا گزارش اولیه لینک‌شده رجوع کن. Aggregatorها به‌تنهایی مدرک کافی نیستند.
 - مقیاس importance_score (ارزش شخصی، از 0 تا 10):
   10: انتشار یا کشف واقعاً مهم در یکی از حوزه‌های اولویت اصلی؛ مدل/ابزار/Agent با قابلیت تازه و اثر عملی جدی، Paper بسیار قوی یا Benchmark معنادار که دانش یا توانایی فنی مخاطب را به‌طور محسوس جلو می‌برد.
   9 تا 9.9: انتشار مهم و معتبر با قابلیت یا نتیجه فنی روشن و کاربرد مستقیم برای توسعه‌دهنده.
@@ -250,7 +275,7 @@ EDITORIAL_PROMPT = """
 
 خروجی فارسی روان باشد؛ نام مدل‌ها، کتابخانه‌ها، Frameworkها و اصطلاحات فنی انگلیسی حفظ شوند.
 عنوان فارسی دقیق، روشن و بدون اغراق باشد.
-importance_score عدد 0 تا 10 و نشان‌دهنده ارزش شخصی خبر برای مخاطب باشد؛ industry_impact_score عدد 0 تا 10 و نشان‌دهنده اثر عمومی در صنعت باشد؛ confidence عدد 0 تا 100 باشد.
+importance_score عدد 0 تا 10 و نشان‌دهنده ارزش شخصی خبر برای مخاطب باشد؛ industry_impact_score عدد 0 تا 10 و نشان‌دهنده اثر عمومی در صنعت باشد؛ technical_depth_score عدد 0 تا 10 و نشان‌دهنده عمق شواهد و جزئیات فنی باشد؛ confidence عدد 0 تا 100 باشد.
 برای همه آیتم‌ها exceptional را به‌صورت boolean و selection_reason_fa را به‌صورت یک دلیل کوتاه و مشخص برگردان؛ برای موارد عادی و ردشده exceptional=false و selection_reason_fa رشته خالی باشد.
 keep=true فقط برای خبرهای واجد شرایط بالاتر از آستانه استاندارد یا خبرهای استثنایی در بازه 6.0 تا کمتر از 7 مجاز است؛ زیر 6 همیشه keep=false باشد.
 برای هر index ورودی دقیقاً یک شیء خروجی بده، حتی اگر keep=false باشد؛ index را دقیقاً کپی کن.
@@ -258,7 +283,7 @@ evidence_type یکی از verified_source، research_preprint، community_unveri
 فقط JSON array برگردان؛ بدون Markdown و توضیح بیرون JSON.
 
 ساختار هر عضو:
-{"index":0,"keep":true,"exceptional":false,"selection_reason_fa":"","importance_score":9.2,"industry_impact_score":7.0,"personal_reason_fa":"دلیل مشخص ارتباط خبر با علایق فنی مخاطب","category":"Models",
+{"index":0,"keep":true,"exceptional":false,"selection_reason_fa":"","importance_score":9.2,"industry_impact_score":7.0,"technical_depth_score":8.5,"personal_reason_fa":"دلیل مشخص ارتباط خبر با علایق فنی مخاطب","category":"AI Models",
 "title_fa":"عنوان فارسی روشن","summary_fa":"توضیح 3 تا 5 جمله‌ای و قابل‌فهم",
 "why_it_matters_fa":"اهمیت خبر با زبان ساده","technical_note_fa":"جزئیات فنی، Benchmark و نتایج واقعی یا رشته خالی",
 "developer_value_fa":"کاربرد مشخص برای مخاطب","confidence":90,
@@ -432,6 +457,13 @@ def summarize_with_llm(articles):
             except (TypeError, ValueError, OverflowError):
                 industry_impact_value = score
             industry_impact_score = max(0.0, min(10.0, industry_impact_value))
+            try:
+                technical_depth_value = float(result.get("technical_depth_score", 0))
+                if not math.isfinite(technical_depth_value):
+                    technical_depth_value = 0
+            except (TypeError, ValueError, OverflowError):
+                technical_depth_value = 0
+            technical_depth_score = max(0.0, min(10.0, technical_depth_value))
 
             processed_indices.add(index)
             article = batch[index]
@@ -471,6 +503,7 @@ def summarize_with_llm(articles):
                 "category": _bounded_text(result.get("category"), 60, "AI / Software"),
                 "importance_score": score,
                 "industry_impact_score": industry_impact_score,
+                "technical_depth_score": technical_depth_score,
                 "confidence": confidence,
                 "exceptional_selection": exceptional_eligible,
                 "selection_reason": _bounded_text(result.get("selection_reason_fa"), 300),
@@ -538,6 +571,11 @@ def format_message(stories):
         except (TypeError, ValueError):
             industry_score = score
         personal_reason = html.escape(_bounded_text(story.get("personal_reason"), 250))
+        try:
+            technical_depth_score = float(story.get("technical_depth_score", 0))
+            technical_depth_score = max(0.0, min(10.0, technical_depth_score)) if math.isfinite(technical_depth_score) else 0.0
+        except (TypeError, ValueError):
+            technical_depth_score = 0.0
         evidence = _bounded_text(story.get("evidence_type"), 40)
         exceptional_selection = story.get("exceptional_selection") is True
         selection_reason = html.escape(_bounded_text(story.get("selection_reason"), 300))
@@ -553,7 +591,7 @@ def format_message(stories):
         lines = [
             f"<b>{number}. {title}</b>",
             f"<i>{original_title}</i>" if original_title else "",
-            f"🏷 {category}  ·  🎯 ارزش برای تو: {score:.1f}/10  ·  🌍 اثر عمومی: {industry_score:.1f}/10",
+            f"🏷 {category}  ·  🎯 ارزش برای تو: {score:.1f}/10  ·  🧪 عمق فنی: {technical_depth_score:.1f}/10  ·  🌍 اثر عمومی: {industry_score:.1f}/10",
             f"📰 منبع: {source}  ·  اطمینان: {confidence}/100",
             freshness_line,
             "",
