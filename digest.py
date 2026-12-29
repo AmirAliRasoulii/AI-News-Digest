@@ -25,6 +25,7 @@ FEEDS = [
 LOOKBACK_HOURS = int(os.environ.get("LOOKBACK_HOURS", "12"))
 LLM_BATCH_SIZE = int(os.environ.get("LLM_BATCH_SIZE", "5"))
 MIN_IMPORTANCE_SCORE = float(os.environ.get("MIN_IMPORTANCE_SCORE", "7.0"))
+REVIEW_FLOOR_SCORE = 6.0
 SEEN_FILE = "seen.json"
 SEEN_RETENTION_DAYS = 45
 LLM_BASE_URL = os.environ.get("LLM_BASE_URL", "https://api.gapgpt.app/v1").strip().rstrip("/")
@@ -218,6 +219,9 @@ EDITORIAL_PROMPT = """
 - معیارها: اهمیت فنی/علمی، تازگی، ارزش عملی برای Developer، اعتبار منبع و اثر احتمالی روی صنعت.
 - «بدون سقف» به معنی انتخاب همه آیتم‌ها نیست؛ فقط موارد واقعاً high-signal را نگه دار.
 - امتیازدهی سخت‌گیرانه: 9-10 برای تحول/انتشار بسیار مهم، 8-8.9 برای خبر یا Research با اثر روشن، 7-7.9 فقط برای به‌روزرسانی niche اما با ارزش عملی مشخص؛ موارد روتین را زیر 7 نگه دار.
+- بازه 6.0 تا کمتر از 7 فقط برای خبرهای استثنایی است: خبر باید تازه و قابل‌اتکا باشد و اثر عملی، فنی یا صنعتی مشخص و غیرمعمولی داشته باشد. صرفاً جالب بودن، محبوبیت، ترند بودن، تبلیغاتی بودن یا کمبود اطلاعات کافی، دلیل استثنایی بودن نیست.
+- برای هر خبر با امتیاز 6.0 تا کمتر از 7، فقط وقتی exceptional=true و keep=true بده که یک دلیل مشخص و مستند در selection_reason_fa داشته باشی؛ اگر دلیل روشن نداری، exceptional=false و keep=false باشد.
+- خبرهای زیر 6 هرگز انتخاب نشوند. خبرهای 7 به بالا همچنان باید معیارهای سخت‌گیرانه عادی را پاس کنند.
 - تاریخ published را جدی بگیر. مقاله قدیمی را صرفاً به‌خاطر بالا آمدن دوباره در Trending به‌عنوان خبر جدید انتخاب نکن.
 - منابع Daily Trending فقط محبوبیت فعلی مدل/Repository را نشان می‌دهند، نه انتشار یا لانچ جدید.
 - اگر تاریخ انتشار نامشخص است، ادعای تازگی نکن.
@@ -233,13 +237,14 @@ EDITORIAL_PROMPT = """
 خروجی فارسی روان باشد؛ نام مدل‌ها، کتابخانه‌ها، Frameworkها و اصطلاحات فنی انگلیسی حفظ شوند.
 عنوان فارسی دقیق، روشن و بدون اغراق باشد.
 importance_score عدد 0 تا 10 و confidence عدد 0 تا 100 باشد.
-keep=true فقط برای امتیاز مساوی یا بالاتر از آستانه اعلام‌شده.
+برای همه آیتم‌ها exceptional را به‌صورت boolean و selection_reason_fa را به‌صورت یک دلیل کوتاه و مشخص برگردان؛ برای موارد عادی و ردشده exceptional=false و selection_reason_fa رشته خالی باشد.
+keep=true فقط برای خبرهای واجد شرایط بالاتر از آستانه استاندارد یا خبرهای استثنایی در بازه 6.0 تا کمتر از 7 مجاز است؛ زیر 6 همیشه keep=false باشد.
 برای هر index ورودی دقیقاً یک شیء خروجی بده، حتی اگر keep=false باشد؛ index را دقیقاً کپی کن.
 evidence_type یکی از verified_source، research_preprint، community_unverified، product_launch باشد.
 فقط JSON array برگردان؛ بدون Markdown و توضیح بیرون JSON.
 
 ساختار هر عضو:
-{"index":0,"keep":true,"importance_score":8.2,"category":"Models",
+{"index":0,"keep":true,"exceptional":false,"selection_reason_fa":"","importance_score":8.2,"category":"Models",
 "title_fa":"عنوان فارسی روشن","summary_fa":"توضیح 3 تا 5 جمله‌ای و قابل‌فهم",
 "why_it_matters_fa":"اهمیت خبر با زبان ساده","technical_note_fa":"نکته فنی ساده یا رشته خالی",
 "developer_value_fa":"کاربرد مشخص برای مخاطب","confidence":90,
@@ -328,7 +333,9 @@ def summarize_with_llm(articles):
         ]
         system_prompt = (
             EDITORIAL_PROMPT
-            + f"\nآستانه انتخاب: {MIN_IMPORTANCE_SCORE} از 10.\n"
+            + f"\nآستانه استاندارد انتخاب: {MIN_IMPORTANCE_SCORE} از 10.\n"
+            + f"کف بررسی استثنایی: {REVIEW_FLOOR_SCORE} از 10.\n"
+            + "امتیازهای 6 تا کمتر از آستانه استاندارد فقط با exceptional=true، keep=true و دلیل مشخص در selection_reason_fa انتخاب شوند؛ در غیر این صورت رد شوند. زیر 6 هرگز انتخاب نشود.\n"
             + "تمام آیتم‌های زیر را جداگانه ارزیابی کن و فقط JSON array برگردان."
         )
         user_prompt = (
@@ -406,8 +413,26 @@ def summarize_with_llm(articles):
             processed_indices.add(index)
             article = batch[index]
             processed_links.append(article["link"])
-            if result.get("keep") is not True or score < MIN_IMPORTANCE_SCORE:
+            exceptional = result.get("exceptional") is True
+            standard_eligible = score >= MIN_IMPORTANCE_SCORE
+            exceptional_eligible = (
+                REVIEW_FLOOR_SCORE <= score < MIN_IMPORTANCE_SCORE and exceptional
+            )
+            keep = result.get("keep") is True
+            if not keep or not (standard_eligible or exceptional_eligible):
+                if REVIEW_FLOOR_SCORE <= score < MIN_IMPORTANCE_SCORE:
+                    print(
+                        f"Borderline candidate not selected: score={score:.1f}, "
+                        f"exceptional={exceptional}, keep={keep}, "
+                        f"title={_bounded_text(article.get('title'), 180)}"
+                    )
                 continue
+
+            if exceptional_eligible:
+                print(
+                    f"Selected exceptional borderline candidate: score={score:.1f}, "
+                    f"title={_bounded_text(article.get('title'), 180)}"
+                )
 
             selected_stories.append({
                 "title": _bounded_text(result.get("title_fa"), 220, article["title"]),
@@ -422,6 +447,8 @@ def summarize_with_llm(articles):
                 "category": _bounded_text(result.get("category"), 60, "AI / Software"),
                 "importance_score": score,
                 "confidence": confidence,
+                "exceptional_selection": exceptional_eligible,
+                "selection_reason": _bounded_text(result.get("selection_reason_fa"), 300),
                 "evidence_type": _bounded_text(result.get("evidence_type"), 40, "verified_source"),
                 "link": article["link"],
             })
@@ -439,6 +466,13 @@ def summarize_with_llm(articles):
         time.sleep(1)
 
     selected_stories.sort(key=lambda story: story.get("importance_score", 0), reverse=True)
+    standard_count = sum(not story.get("exceptional_selection", False) for story in selected_stories)
+    exceptional_count = len(selected_stories) - standard_count
+    print(
+        f"Editorial selection: {standard_count} standard stories "
+        f"(>={MIN_IMPORTANCE_SCORE:.1f}) and {exceptional_count} exceptional "
+        f"borderline stories ({REVIEW_FLOOR_SCORE:.1f}–<{MIN_IMPORTANCE_SCORE:.1f})."
+    )
     return selected_stories, list(dict.fromkeys(processed_links))
 
 def format_message(stories):
@@ -474,6 +508,8 @@ def format_message(stories):
         except (TypeError, ValueError):
             confidence = 0
         evidence = _bounded_text(story.get("evidence_type"), 40)
+        exceptional_selection = story.get("exceptional_selection") is True
+        selection_reason = html.escape(_bounded_text(story.get("selection_reason"), 300))
         item_kind = _bounded_text(story.get("item_kind"), 40, "news")
         published = _bounded_text(story.get("published"), 60)
         if item_kind == "daily_trend":
@@ -497,6 +533,10 @@ def format_message(stories):
             lines.append(f"<b>🧩 نکته فنی به زبان ساده</b>\n{technical}")
         if value:
             lines.append(f"<b>👨‍💻 به درد چه کسی می‌خوره؟</b>\n{value}")
+        if exceptional_selection:
+            lines.insert(4, "⭐ <i>انتخاب ویژه پس از بررسی دقیق خبرهای امتیاز ۶ تا ۶.۹</i>")
+            if selection_reason:
+                lines.insert(5, f"📝 دلیل انتخاب ویژه: {selection_reason}")
         if evidence == "community_unverified":
             lines.insert(4, "⚠️ <i>گزارش جامعه است و مستقلاً تأیید نشده.</i>")
         lines.append(link_line)

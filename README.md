@@ -9,7 +9,7 @@ a configurable OpenAI-compatible LLM to select and explain high-signal items in 
 - Scheduled at 00:17, 08:17, and 16:17 UTC.
 - Candidates are evaluated in batches of 5 per API request; the model still returns an independent decision and explanation for every candidate. No fixed output-story limit.
 - No fixed output-story limit: only items passing the strict editorial threshold are sent.
-- Default editorial threshold: 7/10.
+- Default editorial threshold remains 7/10. Stories scoring 6.0–6.9 are considered only as exceptional cases, and are sent only when the model explicitly marks them exceptional and supplies a concrete, evidence-based reason; stories below 6 are never sent.
 - Human-friendly Persian explanations: what happened, why it matters, a simple explanation of any essential technical detail, and who can use it. Jargon is explained on first use while model and framework names remain in English.
 - Model names, library names, Frameworks, APIs, and technical terms remain in English.
 - URL canonicalization and duplicate headline filtering.
