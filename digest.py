@@ -25,7 +25,7 @@ GEMINI_BATCH_SIZE = 25
 MIN_IMPORTANCE_SCORE = float(os.environ.get("MIN_IMPORTANCE_SCORE", "7.0"))
 SEEN_FILE = "seen.json"
 SEEN_RETENTION_DAYS = 45
-GEMINI_MODEL = os.environ.get("GEMINI_MODEL", "gemini-2.5-flash")
+GEMINI_MODEL = os.environ.get("GEMINI_MODEL", "gemini-3.8-flash")
 GEMINI_API_KEY = os.environ.get("GEMINI_API_KEY", "")
 DELIVERY_METHOD = os.environ.get("DELIVERY_METHOD", "telegram").lower()
 USER_AGENT = "AI-News-Digest/1.0 (+https://github.com/AmirAliRasoulii/AI-News-Digest)"
@@ -254,8 +254,8 @@ def summarize_with_gemini(articles):
                     continue
                 article = batch[index]
                 processed_links.append(article["link"])
-                score = float(result.get("importance_score", 0))
-                if not bool(result.get("keep")) or score < MIN_IMPORTANCE_SCORE:
+                score = max(0.0, min(10.0, float(result.get("importance_score", 0))))
+                if result.get("keep") is not True or score < MIN_IMPORTANCE_SCORE:
                     continue
                 selected_stories.append({
                     "title": result.get("title_fa") or article["title"],
