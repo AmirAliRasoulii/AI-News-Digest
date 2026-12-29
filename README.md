@@ -10,7 +10,7 @@ a configurable OpenAI-compatible LLM to select and explain high-signal items in 
 - Every collected candidate is evaluated individually (one API request per candidate).
 - No fixed output-story limit: only items passing the strict editorial threshold are sent.
 - Default editorial threshold: 7/10.
-- Persian title, summary, why-it-matters, technical note, and developer value.
+- Human-friendly Persian explanations: what happened, why it matters, a simple explanation of any essential technical detail, and who can use it. Jargon is explained on first use while model and framework names remain in English.
 - Model names, library names, Frameworks, APIs, and technical terms remain in English.
 - URL canonicalization and duplicate headline filtering.
 - Strict publication-date filtering: stale or undated news and papers are rejected; HF Models and GitHub daily trends are explicitly labeled as current popularity signals, not new releases.

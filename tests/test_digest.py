@@ -214,9 +214,35 @@ class DigestTests(unittest.TestCase):
             "link": "https://example.com/story?a=1&b=2",
         }])
         self.assertLessEqual(len(message), 3900)
-        self.assertIn("x" * 700, message)
-        self.assertNotIn("x" * 701, message)
+        self.assertIn("x" * 1100, message)
+        self.assertNotIn("x" * 1101, message)
+        self.assertIn("📌 ماجرا چیه؟", message)
+        self.assertIn("💡 چرا مهمه؟", message)
+        self.assertIn("🧩 نکته فنی به زبان ساده", message)
         self.assertTrue(message.endswith("</a>"))
+
+    def test_editorial_prompt_prioritizes_plain_persian_and_explains_jargon(self):
+        self.assertIn("فارسی روان، طبیعی و قابل‌فهم", digest.EDITORIAL_PROMPT)
+        self.assertIn("همان بار اول در یک عبارت کوتاه و ساده توضیح بده", digest.EDITORIAL_PROMPT)
+        self.assertIn("ماجرا چیه؟", digest.EDITORIAL_PROMPT)
+        self.assertIn("به درد چه کسی می‌خوره؟", digest.EDITORIAL_PROMPT)
+
+    def test_format_message_omits_empty_technical_note(self):
+        message = digest.format_message([{
+            "title": "خبر",
+            "source": "منبع",
+            "summary": "توضیح روشن خبر",
+            "why_it_matters": "اهمیت کاربردی",
+            "technical_note": "",
+            "developer_value": "مناسب برای توسعه‌دهندگان ابزارهای AI",
+            "importance_score": 8,
+            "confidence": 90,
+            "evidence_type": "verified_source",
+            "link": "https://example.com/story",
+        }])
+        self.assertIn("ماجرا چیه؟", message)
+        self.assertIn("چرا مهمه؟", message)
+        self.assertNotIn("نکته فنی به زبان ساده", message)
 
     def test_chunk_message_refuses_to_cut_through_html(self):
         oversized = "<b>" + ("x" * 200) + "</b>"
