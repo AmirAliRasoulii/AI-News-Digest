@@ -1,12 +1,84 @@
 """
 AI-focused sources for AI News Digest.
-Each source is isolated and uses explicit request timeouts.
+Each source is isolated, date-checked and uses explicit request timeouts.
 """
 import calendar
+import email.utils
+import re
+import time
 from datetime import datetime, timezone, timedelta
+from urllib.parse import urljoin
+
+import feedparser
+import requests
+from bs4 import BeautifulSoup
+
+USER_AGENT = "AI-News-Digest/1.0 (+https://github.com/AmirAliRasoulii/AI-News-Digest)"
+BROWSER_USER_AGENT = (
+    "Mozilla/5.0 (compatible; AI-News-Digest/1.0; "
+    "+https://github.com/AmirAliRasoulii/AI-News-Digest)"
+)
+REQUEST_TIMEOUT = 20
+ALPHASIGNAL_LATEST_URL = "https://alphasignal.ai/?sort=latest"
+REDDIT_NEW_URL = "https://www.reddit.com/r/LocalLLaMA/new.json?limit=50&raw_json=1"
+
+EXTRA_FEEDS = [
+    "https://alphasignal.ai/feed.xml",
+    "https://huggingface.co/blog/feed.xml",
+    "https://www.producthunt.com/feed?category=artificial-intelligence",
+    "https://the-decoder.com/feed/",
+    "https://simonwillison.net/atom/everything/",
+    "https://research.google/blog/rss/",
+    "https://deepmind.google/blog/rss.xml",
+]
+
+_RETRYABLE_STATUS = {429, 500, 502, 503, 504}
+_RELATIVE_AGE_RE = re.compile(
+    r"\b(?:(?:just now|a moment ago)|"
+    r"\d+\s*(?:m|min|mins|minute|minutes|h|hr|hrs|hour|hours|d|day|days|w|wk|wks|week|weeks)"
+    r"\s+ago)\b",
+    re.IGNORECASE,
+)
+
+
+def request_with_retry(url, headers=None, params=None, timeout=REQUEST_TIMEOUT, attempts=3):
+    """GET with small bounded retries for rate limits and transient server errors."""
+    last_error = None
+    for attempt in range(max(1, attempts)):
+        try:
+            response = requests.get(
+                url, headers=headers or {"User-Agent": USER_AGENT},
+                params=params, timeout=timeout,
+            )
+            if response.status_code in _RETRYABLE_STATUS:
+                if attempt + 1 < attempts:
+                    retry_after = response.headers.get("Retry-After", "")
+                    try:
+                        delay = min(8, max(1, int(float(retry_after))))
+                    except (TypeError, ValueError):
+                        delay = min(8, 2 ** attempt)
+                    print(
+                        f"HTTP {response.status_code} from {url}; "
+                        f"retrying in {delay}s ({attempt + 1}/{attempts})"
+                    )
+                    time.sleep(delay)
+                    continue
+            response.raise_for_status()
+            return response
+        except requests.RequestException as exc:
+            last_error = exc
+            if attempt + 1 >= attempts:
+                raise
+            delay = min(8, 2 ** attempt)
+            print(f"Request failed for {url}: {exc}; retrying in {delay}s")
+            time.sleep(delay)
+    if last_error:
+        raise last_error
+    raise RuntimeError(f"Could not fetch {url}")
+
 
 def _parse_timestamp(value):
-    """Parse common ISO timestamps into UTC; return None for missing/invalid dates."""
+    """Parse ISO, RFC-2822, date-only and Unix timestamps into UTC."""
     if value is None or value == "":
         return None
     if isinstance(value, (int, float)):
@@ -26,9 +98,12 @@ def _parse_timestamp(value):
             parsed = datetime.fromisoformat(raw)
         except ValueError:
             try:
-                parsed = datetime.strptime(raw[:10], "%Y-%m-%d")
-            except ValueError:
-                return None
+                parsed = email.utils.parsedate_to_datetime(raw)
+            except (TypeError, ValueError, OverflowError):
+                try:
+                    parsed = datetime.strptime(raw[:10], "%Y-%m-%d")
+                except ValueError:
+                    return None
     if parsed.tzinfo is None:
         parsed = parsed.replace(tzinfo=timezone.utc)
     return parsed.astimezone(timezone.utc)
@@ -41,67 +116,64 @@ def is_recent_timestamp(value, lookback_hours=12, now=None):
     if published is None or current is None:
         return False
     cutoff = current - timedelta(hours=max(0, float(lookback_hours)))
-    # Small tolerance accommodates clock skew without admitting genuinely old items.
     return cutoff <= published <= current + timedelta(minutes=5)
 
 
-import feedparser
-import requests
-from bs4 import BeautifulSoup
-
-USER_AGENT = "AI-News-Digest/1.0 (+https://github.com/AmirAliRasoulii/AI-News-Digest)"
-REQUEST_TIMEOUT = 20
-
-EXTRA_FEEDS = [
-    "https://alphasignal.ai/feed.xml",
-    "https://huggingface.co/blog/feed.xml",
-    "https://www.reddit.com/r/LocalLLaMA/.rss?limit=50",
-    "https://www.producthunt.com/feed?category=artificial-intelligence",
-    "https://the-decoder.com/feed/",
-    "https://simonwillison.net/atom/everything/",
-    "https://research.google/blog/rss/",
-    "https://deepmind.google/blog/rss.xml",
-]
+def feed_published_at(entry):
+    """Read the best publication/update date available in a parsed RSS/Atom entry."""
+    for key in ("published_parsed", "updated_parsed", "created_parsed"):
+        parsed = entry.get(key)
+        if parsed:
+            try:
+                return datetime.fromtimestamp(
+                    calendar.timegm(parsed), tz=timezone.utc
+                ).isoformat()
+            except (TypeError, ValueError, OverflowError, OSError):
+                pass
+    for key in ("published", "updated", "created", "date", "dc:date"):
+        parsed = _parse_timestamp(entry.get(key))
+        if parsed:
+            return parsed.isoformat()
+    return ""
 
 
 def _clean_text(value, limit=1200):
     return BeautifulSoup(str(value or ""), "html.parser").get_text(" ", strip=True)[:limit]
 
 
-def _published_at(entry):
-    parsed = entry.get("published_parsed") or entry.get("updated_parsed")
-    if not parsed:
-        return ""
-    try:
-        return datetime.fromtimestamp(calendar.timegm(parsed), tz=timezone.utc).isoformat()
-    except (TypeError, ValueError, OverflowError):
-        return ""
-
-
 def _fetch_feed(feed_url, lookback_hours):
-    cutoff = datetime.now(timezone.utc) - timedelta(hours=lookback_hours)
-    response = requests.get(feed_url, headers={"User-Agent": USER_AGENT}, timeout=REQUEST_TIMEOUT)
-    response.raise_for_status()
+    response = request_with_retry(
+        feed_url,
+        headers={
+            "User-Agent": USER_AGENT,
+            "Accept": "application/rss+xml, application/atom+xml, application/xml, text/xml, */*",
+        },
+        timeout=REQUEST_TIMEOUT,
+    )
     parsed = feedparser.parse(response.content)
     if getattr(parsed, "bozo", False) and not parsed.entries:
         raise ValueError(f"Invalid or empty feed: {parsed.bozo_exception}")
     source_name = parsed.feed.get("title", feed_url)
-    articles = []
-    skipped = 0
+    articles, skipped = [], 0
     for entry in parsed.entries:
-        published = _published_at(entry)
+        published = feed_published_at(entry)
         if not is_recent_timestamp(published, lookback_hours):
             skipped += 1
             continue
-        title, link = (entry.get("title") or "").strip(), entry.get("link", "")
+        title = (entry.get("title") or "").strip()
+        link = entry.get("link", "")
         excerpt = _clean_text(entry.get("summary", "") or entry.get("description", ""))
         if title and link:
             articles.append({
                 "title": title, "link": link, "source": source_name,
                 "excerpt": excerpt, "published": published, "item_kind": "news",
             })
-    if skipped:
-        print(f"Feed {source_name}: skipped {skipped} stale or undated items")
+        else:
+            skipped += 1
+    print(
+        f"Extra feed {feed_url}: {len(articles)} fresh items; "
+        f"skipped {skipped} stale, undated, or malformed items"
+    )
     return articles
 
 
@@ -109,18 +181,189 @@ def fetch_extra_articles(lookback_hours=12):
     articles = []
     for feed_url in EXTRA_FEEDS:
         try:
-            found = _fetch_feed(feed_url, lookback_hours)
-            print(f"Extra feed {feed_url}: {len(found)} items")
-            articles.extend(found)
+            articles.extend(_fetch_feed(feed_url, lookback_hours))
         except Exception as exc:
             print(f"Extra feed unavailable {feed_url}: {exc}")
+    return articles
+
+
+def _relative_age_to_timestamp(text, now=None):
+    """Convert AlphaSignal's visible 'N hr ago' label into an approximate UTC date."""
+    current = now or datetime.now(timezone.utc)
+    if current.tzinfo is None:
+        current = current.replace(tzinfo=timezone.utc)
+    current = current.astimezone(timezone.utc)
+    match = _RELATIVE_AGE_RE.search(text or "")
+    if not match:
+        return "", ""
+    label = match.group(0)
+    lowered = label.lower()
+    if "just now" in lowered or "moment" in lowered:
+        delta = timedelta(seconds=0)
+    else:
+        amount_match = re.search(r"\d+", lowered)
+        if not amount_match:
+            return "", ""
+        amount = int(amount_match.group(0))
+        unit = lowered[amount_match.end():].strip().split()[0]
+        if unit in {"m", "min", "mins", "minute", "minutes"}:
+            delta = timedelta(minutes=amount)
+        elif unit in {"h", "hr", "hrs", "hour", "hours"}:
+            delta = timedelta(hours=amount)
+        elif unit in {"d", "day", "days"}:
+            delta = timedelta(days=amount)
+        elif unit in {"w", "wk", "wks", "week", "weeks"}:
+            delta = timedelta(weeks=amount)
+        else:
+            return "", ""
+    return (current - delta).isoformat(), label
+
+
+def _find_alphasignal_card(heading):
+    for parent in heading.parents:
+        if getattr(parent, "name", "") in {"body", "html"}:
+            break
+        text = parent.get_text(" ", strip=True)
+        if len(text) > 2500:
+            continue
+        if _RELATIVE_AGE_RE.search(text) and parent.find("p"):
+            return parent
+    return None
+
+
+def fetch_alphasignal_latest(lookback_hours=12, limit=20):
+    """
+    Parse AlphaSignal's live Latest page, not its default/top-ranked landing page.
+    The page exposes relative ages; these are converted to approximate UTC timestamps.
+    """
+    articles, skipped, seen_titles = [], 0, set()
+    try:
+        response = request_with_retry(
+            ALPHASIGNAL_LATEST_URL,
+            headers={
+                "User-Agent": BROWSER_USER_AGENT,
+                "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
+                "Accept-Language": "en-US,en;q=0.9",
+            },
+            timeout=REQUEST_TIMEOUT,
+        )
+        soup = BeautifulSoup(response.text, "html.parser")
+        headings = soup.find_all(["h2", "h3"])
+        now = datetime.now(timezone.utc)
+        for heading in headings:
+            title = _clean_text(heading.get_text(" ", strip=True), 300)
+            if not title or title.casefold() in seen_titles:
+                continue
+            card = _find_alphasignal_card(heading)
+            if card is None:
+                skipped += 1
+                continue
+            card_text = card.get_text(" ", strip=True)
+            published, age_label = _relative_age_to_timestamp(card_text, now=now)
+            if not published or not is_recent_timestamp(published, lookback_hours, now=now):
+                skipped += 1
+                continue
+            anchor = heading.find("a", href=True)
+            if anchor is None:
+                anchor = card.find("a", href=True)
+            if anchor is None:
+                skipped += 1
+                continue
+            link = urljoin("https://alphasignal.ai/", anchor.get("href", "").strip())
+            paragraphs = [
+                _clean_text(node.get_text(" ", strip=True), 1200)
+                for node in card.find_all("p")
+            ]
+            summary = next(
+                (paragraph for paragraph in paragraphs
+                 if paragraph and paragraph.casefold() != title.casefold()),
+                "",
+            )
+            if not link or not title:
+                skipped += 1
+                continue
+            excerpt = summary or "AlphaSignal latest story; no separate summary was exposed."
+            excerpt += (
+                f" AlphaSignal page age: {age_label}. "
+                "This is a curated secondary source; verify important claims against the linked source."
+            )
+            articles.append({
+                "title": title, "link": link, "source": "AlphaSignal Latest",
+                "excerpt": excerpt, "published": published, "item_kind": "news",
+            })
+            seen_titles.add(title.casefold())
+            if len(articles) >= limit:
+                break
+        print(
+            f"AlphaSignal latest parser: {len(articles)} fresh stories; "
+            f"skipped {skipped} stale, undated, or unparseable cards "
+            f"(scanned {len(headings)} headings)"
+        )
+    except Exception as exc:
+        print(f"AlphaSignal latest parser unavailable: {exc}")
+    return articles
+
+
+def fetch_reddit_locallama(lookback_hours=12, limit=50):
+    """Read recent LocalLLaMA posts from Reddit JSON and use created_utc for freshness."""
+    articles, skipped = [], 0
+    try:
+        response = request_with_retry(
+            REDDIT_NEW_URL,
+            headers={"User-Agent": USER_AGENT, "Accept": "application/json"},
+            timeout=REQUEST_TIMEOUT,
+        )
+        payload = response.json()
+        children = (payload.get("data") or {}).get("children") or []
+        for child in children[:limit]:
+            post = child.get("data") or {}
+            published_value = post.get("created_utc")
+            published = (
+                datetime.fromtimestamp(float(published_value), tz=timezone.utc).isoformat()
+                if published_value is not None else ""
+            )
+            if not is_recent_timestamp(published, lookback_hours):
+                skipped += 1
+                continue
+            title = (post.get("title") or "").strip()
+            permalink = post.get("permalink") or ""
+            if not permalink:
+                post_id = post.get("id")
+                permalink = f"/r/LocalLLaMA/comments/{post_id}/" if post_id else ""
+            if not title or not permalink:
+                skipped += 1
+                continue
+            excerpt = _clean_text(post.get("selftext") or "", 1000)
+            if post.get("url_overridden_by_dest"):
+                excerpt = (excerpt + " " if excerpt else "") + (
+                    f"Linked URL: {post['url_overridden_by_dest']}"
+                )
+            excerpt += (
+                f" Reddit score: {post.get('score', 'unknown')}; "
+                f"comments: {post.get('num_comments', 'unknown')}. "
+                "Community discussion; not independently verified."
+            )
+            articles.append({
+                "title": title,
+                "link": urljoin("https://www.reddit.com", permalink),
+                "source": "Reddit r/LocalLLaMA",
+                "excerpt": excerpt[:1200],
+                "published": published,
+                "item_kind": "community_post",
+            })
+        print(
+            f"Reddit LocalLLaMA: {len(articles)} fresh posts; "
+            f"skipped {skipped} stale, undated, or malformed posts"
+        )
+    except Exception as exc:
+        print(f"Reddit LocalLLaMA JSON unavailable: {exc}")
     return articles
 
 
 def fetch_huggingface_trending(limit=30):
     articles = []
     try:
-        response = requests.get(
+        response = request_with_retry(
             "https://huggingface.co/api/models",
             params=[
                 ("sort", "trendingScore"), ("direction", "-1"), ("limit", str(limit)),
@@ -130,31 +373,28 @@ def fetch_huggingface_trending(limit=30):
             ],
             headers={"User-Agent": USER_AGENT}, timeout=REQUEST_TIMEOUT,
         )
-        response.raise_for_status()
         for model in response.json():
             model_id = model.get("modelId") or model.get("id")
             if not model_id:
                 continue
-            revision = model.get("sha")
-            link = f"https://huggingface.co/{model_id}"
             task = model.get("pipeline_tag") or "unknown"
             excerpt = (
                 f"Trending score: {model.get('trendingScore', 'unknown')}; "
                 f"downloads: {model.get('downloads', 'unknown')}; "
                 f"likes: {model.get('likes', 'unknown')}; task: {task}; "
                 f"created: {model.get('createdAt', 'unknown')}; "
-                f"last modified: {model.get('lastModified', 'unknown')}."
+                f"last modified: {model.get('lastModified', 'unknown')}. "
+                "Daily trending snapshot: current popularity signal, not proof of a new release."
             )
             articles.append({
                 "title": f"Hugging Face trending model: {model_id}",
-                "link": link, "source": "Hugging Face Models (Daily Trending)",
-                "excerpt": (
-                    excerpt + " Daily trending snapshot: this is a current popularity signal, "
-                    "not proof that the model was newly released."
-                ),
-                "published": model.get("createdAt") or "",
+                "link": f"https://huggingface.co/{model_id}",
+                "source": "Hugging Face Models (Daily Trending)",
+                "excerpt": excerpt,
+                "published": "",
                 "item_kind": "daily_trend",
             })
+        print(f"Hugging Face Models: {len(articles)} current trending models")
     except Exception as exc:
         print(f"Hugging Face models API unavailable: {exc}")
     return articles
@@ -162,15 +402,13 @@ def fetch_huggingface_trending(limit=30):
 
 def fetch_huggingface_papers(limit=30, lookback_hours=12):
     """Collect only genuinely recent papers; trending rank alone is not freshness."""
-    articles = []
-    skipped = 0
+    articles, skipped = [], 0
     try:
-        response = requests.get(
+        response = request_with_retry(
             "https://huggingface.co/api/daily_papers",
             params={"p": 0, "limit": limit, "sort": "trending"},
             headers={"User-Agent": USER_AGENT}, timeout=REQUEST_TIMEOUT,
         )
-        response.raise_for_status()
         for row in response.json():
             if not isinstance(row, dict):
                 skipped += 1
@@ -185,8 +423,6 @@ def fetch_huggingface_papers(limit=30, lookback_hours=12):
                 paper.get("publishedAt") or row.get("publishedAt")
                 or paper.get("published_at") or row.get("published_at")
             )
-            # Fail closed: an undated paper or an old paper resurfacing in Trending
-            # must not be presented as a new research update.
             if not paper_id or not title or not is_recent_timestamp(published, lookback_hours):
                 skipped += 1
                 continue
@@ -194,7 +430,7 @@ def fetch_huggingface_papers(limit=30, lookback_hours=12):
             articles.append({
                 "title": title, "link": f"https://huggingface.co/papers/{paper_id}",
                 "source": "Hugging Face Papers (Recent Research)",
-                "excerpt": _clean_text(abstract), "published": published,
+                "excerpt": _clean_text(abstract), "published": _parse_timestamp(published).isoformat(),
                 "item_kind": "research_paper",
             })
     except Exception as exc:
@@ -205,17 +441,17 @@ def fetch_huggingface_papers(limit=30, lookback_hours=12):
     )
     return articles
 
+
 def fetch_github_trending():
-    """Scrape GitHub's public Trending page; GitHub has no official Trending REST API."""
+    """Scrape GitHub's public Trending page; this is a daily popularity snapshot."""
     articles = []
     url = "https://github.com/trending?since=daily"
     try:
-        response = requests.get(
+        response = request_with_retry(
             url,
-            headers={"User-Agent": "Mozilla/5.0 (compatible; AI-News-Digest/1.0)", "Accept": "text/html"},
+            headers={"User-Agent": BROWSER_USER_AGENT, "Accept": "text/html"},
             timeout=REQUEST_TIMEOUT,
         )
-        response.raise_for_status()
         soup = BeautifulSoup(response.text, "html.parser")
         for card in soup.select("article.Box-row"):
             heading = card.select_one("h2 a")
@@ -226,11 +462,17 @@ def fetch_github_trending():
                 continue
             repo_name = _clean_text(heading.get_text(" ", strip=True), 200)
             description_node = card.select_one("p")
-            description = _clean_text(description_node.get_text(" ", strip=True) if description_node else "")
+            description = _clean_text(
+                description_node.get_text(" ", strip=True) if description_node else ""
+            )
             language_node = card.select_one('[itemprop="programmingLanguage"]')
-            language = _clean_text(language_node.get_text(" ", strip=True) if language_node else "")
+            language = _clean_text(
+                language_node.get_text(" ", strip=True) if language_node else ""
+            )
             stars_node = card.select_one('a[href$="/stargazers"]')
-            stars = _clean_text(stars_node.get_text(" ", strip=True) if stars_node else "")
+            stars = _clean_text(
+                stars_node.get_text(" ", strip=True) if stars_node else ""
+            )
             excerpt = description or "Repository is currently trending on GitHub."
             if language:
                 excerpt += f" Language: {language}."
@@ -238,20 +480,25 @@ def fetch_github_trending():
                 excerpt += f" Stars: {stars}."
             articles.append({
                 "title": f"GitHub Trending: {repo_name}",
-                "link": f"https://github.com{path}", "source": "GitHub Trending (Daily)",
+                "link": f"https://github.com{path}",
+                "source": "GitHub Trending (Daily)",
                 "excerpt": (
                     excerpt + " Daily trending snapshot: currently popular on GitHub; "
                     "this does not mean the repository was newly created."
                 ),
-                "published": "", "item_kind": "daily_trend",
+                "published": "",
+                "item_kind": "daily_trend",
             })
+        print(f"GitHub Trending: {len(articles)} repositories in daily snapshot")
     except Exception as exc:
         print(f"GitHub Trending unavailable: {exc}")
     return articles
 
 
 def fetch_all_extra_articles(lookback_hours=12):
-    articles = fetch_extra_articles(lookback_hours)
+    articles = fetch_alphasignal_latest(lookback_hours=lookback_hours)
+    articles.extend(fetch_extra_articles(lookback_hours))
+    articles.extend(fetch_reddit_locallama(lookback_hours=lookback_hours))
     articles.extend(fetch_huggingface_trending())
     articles.extend(fetch_huggingface_papers(lookback_hours=lookback_hours))
     articles.extend(fetch_github_trending())

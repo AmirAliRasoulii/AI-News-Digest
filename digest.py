@@ -8,16 +8,18 @@ from urllib.parse import urlsplit, urlunsplit, parse_qsl, urlencode
 
 import feedparser
 import requests
-from extra_sources import fetch_all_extra_articles, is_recent_timestamp
+from extra_sources import fetch_all_extra_articles, is_recent_timestamp, feed_published_at, request_with_retry
 
 FEEDS = [
     "https://techcrunch.com/category/artificial-intelligence/feed/",
-    "https://www.theverge.com/rss/index.xml",
-    "https://feeds.arstechnica.com/arstechnica/technology-lab",
-    "https://www.technologyreview.com/feed/",
+    "https://www.theverge.com/rss/ai-artificial-intelligence/index.xml",
+    "https://arstechnica.com/ai/feed/",
+    "https://www.technologyreview.com/topic/artificial-intelligence/feed/",
     "https://venturebeat.com/category/ai/feed/",
     "https://hnrss.org/frontpage",
-    "http://export.arxiv.org/rss/cs.AI",
+    "https://export.arxiv.org/rss/cs.AI",
+    "https://export.arxiv.org/rss/cs.CL",
+    "https://export.arxiv.org/rss/cs.LG",
     "https://www.wired.com/feed/tag/ai/latest/rss",
 ]
 LOOKBACK_HOURS = int(os.environ.get("LOOKBACK_HOURS", "12"))
@@ -55,31 +57,32 @@ def canonicalize_link(link):
 
 
 def _published_at(entry):
-    parsed = entry.get("published_parsed") or entry.get("updated_parsed")
-    if not parsed:
-        return ""
-    try:
-        return datetime.fromtimestamp(calendar.timegm(parsed), tz=timezone.utc).isoformat()
-    except (TypeError, ValueError, OverflowError):
-        return ""
+    return feed_published_at(entry)
 
 
 def fetch_articles():
-    cutoff = datetime.now(timezone.utc) - timedelta(hours=LOOKBACK_HOURS)
     articles = []
     for feed_url in FEEDS:
         try:
-            response = requests.get(feed_url, headers={"User-Agent": USER_AGENT}, timeout=20)
-            response.raise_for_status()
+            response = request_with_retry(
+                feed_url,
+                headers={
+                    "User-Agent": USER_AGENT,
+                    "Accept": "application/rss+xml, application/atom+xml, application/xml, text/xml, */*",
+                },
+                timeout=20,
+            )
             parsed = feedparser.parse(response.content)
+            if getattr(parsed, "bozo", False) and not parsed.entries:
+                raise ValueError(f"Invalid or empty feed: {parsed.bozo_exception}")
         except Exception as exc:
             print(f"Base feed unavailable {feed_url}: {exc}")
             continue
         source_name = parsed.feed.get("title", feed_url)
-        skipped = 0
+        fresh_count, skipped = 0, 0
         for entry in parsed.entries:
             published = _published_at(entry)
-            # Strict freshness: missing publication dates are not treated as new.
+            # Strict freshness: missing, malformed, or old publication dates are rejected.
             if not is_recent_timestamp(published, LOOKBACK_HOURS):
                 skipped += 1
                 continue
@@ -91,8 +94,14 @@ def fetch_articles():
                     "title": title, "link": link, "source": source_name,
                     "excerpt": excerpt, "published": published, "item_kind": "news",
                 })
-        if skipped:
-            print(f"Base feed {source_name}: skipped {skipped} stale or undated items")
+                fresh_count += 1
+            else:
+                skipped += 1
+        print(
+            f"Base feed {source_name}: {fresh_count} fresh items; "
+            f"skipped {skipped} stale, undated, or malformed items "
+            f"(window={LOOKBACK_HOURS}h)"
+        )
     return articles
 
 
@@ -199,6 +208,8 @@ Software Engineering، زیرساخت، Benchmark، امنیت AI و Research.
 خبرهای تکراری، تبلیغاتی، شایعه، تغییرات جزئی و Launchهای کم‌ارزش را رد کن.
 Product Hunt فقط وقتی انتخاب شود که محصول کاربردی یا نوآورانه باشد.
 Reddit و Hacker News را بحث/گزارش جامعه بدان، نه حقیقت مستقل تأییدشده.
+AlphaSignal یک منبع گردآوری و خلاصه‌سازی ثانویه است؛ خلاصه آن را سند اولیه فرض نکن و برای ادعاهای مهم به لینک مقاله/منبع اصلی توجه کن.
+برای AlphaSignal، زمان نسبی صفحه Latest به تاریخ تقریبی تبدیل شده است؛ اگر زمان قابل استخراج نیست، آن آیتم نباید به‌عنوان خبر تازه وارد شود.
 نتیجه مقاله علمی را اثبات قطعی یا محصول آماده معرفی نکن.
 هیچ قابلیت، عدد، Benchmark، تاریخ یا ادعایی را که در ورودی نیست اختراع نکن.
 اگر ورودی فقط تیتر یا excerpt کوتاه دارد، محدودیت اطلاعات را شفاف بگو.

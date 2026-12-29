@@ -429,6 +429,10 @@ class DigestTests(unittest.TestCase):
         self.assertEqual(len(articles), len(digest.FEEDS))
         self.assertTrue(all(item["title"] == "Recent story" for item in articles))
         self.assertTrue(all(item["item_kind"] == "news" for item in articles))
+        self.assertIn("https://www.theverge.com/rss/ai-artificial-intelligence/index.xml", digest.FEEDS)
+        self.assertIn("https://arstechnica.com/ai/feed/", digest.FEEDS)
+        self.assertIn("https://www.technologyreview.com/topic/artificial-intelligence/feed/", digest.FEEDS)
+        self.assertTrue(all(url.startswith("https://") for url in digest.FEEDS))
 
     def test_telegram_marks_daily_trends_and_displays_publication_date(self):
         message = digest.format_message([

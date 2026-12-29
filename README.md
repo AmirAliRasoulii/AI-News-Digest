@@ -22,20 +22,20 @@ a configurable OpenAI-compatible LLM to select and explain high-signal items in 
 
 The original technology feeds are retained:
 - TechCrunch AI
-- The Verge
-- Ars Technica
-- MIT Technology Review
+- The Verge AI feed
+- Ars Technica AI feed
+- MIT Technology Review AI feed
 - VentureBeat AI
 - Hacker News
-- arXiv cs.AI
+- arXiv cs.AI, cs.CL, and cs.LG
 - WIRED AI
 
 Additional sources:
-- AlphaSignal RSS: https://alphasignal.ai/feed.xml
+- AlphaSignal Latest HTML parser (`https://alphasignal.ai/?sort=latest`) plus newsletter RSS: https://alphasignal.ai/feed.xml
 - Hugging Face Blog RSS
 - Hugging Face Trending Models API
 - Hugging Face Daily Papers API (only papers published within LOOKBACK_HOURS are eligible)
-- Reddit r/LocalLLaMA RSS
+- Reddit r/LocalLLaMA JSON API (new posts, filtered by `created_utc`)
 - Product Hunt AI RSS
 - GitHub Trending page (daily popularity snapshot; not a new-release feed; HTML, no official Trending REST API)
 - The Decoder RSS
@@ -43,7 +43,7 @@ Additional sources:
 - Google Research RSS
 - Google DeepMind RSS
 
-A source timeout, 403, or feed-format problem is logged and skipped without stopping other collectors.
+Every RSS/Atom source is checked against its publication timestamp and the `LOOKBACK_HOURS` window; missing or stale dates are rejected. The run log prints fresh and skipped counts for each feed. AlphaSignal's Latest page is parsed separately using its visible relative publication age; the newsletter RSS remains as a complementary source. Reddit uses its JSON listing and `created_utc` instead of the previously failing RSS URL. Requests retry transient 429/5xx responses up to three times. A source timeout, 403, or feed-format problem is logged and skipped without stopping other collectors.
 
 ## Setup
 
@@ -84,7 +84,7 @@ After adding secrets, open Actions → AI News Digest and choose Run workflow fo
 
 ## Tuning
 - MIN_IMPORTANCE_SCORE: default 7.0. Increase for fewer, higher-signal items.
-- LOOKBACK_HOURS: default 12, slightly longer than the 8-hour schedule to avoid gaps. RSS news and Hugging Face Papers without a valid date inside this window are discarded.
+- LOOKBACK_HOURS: default 12, slightly longer than the 8-hour schedule to avoid gaps. All RSS/Atom news, AlphaSignal Latest stories, Reddit posts, and Hugging Face Papers without a valid date inside this window are discarded. Hugging Face Models and GitHub Trending are explicitly daily popularity snapshots, not dated releases.
 - LLM_BASE_URL: set the OpenAI-compatible API base URL as a repository variable.
 - LLM_MODEL: set the exact model ID as a repository variable (default: `deepseek-v4.1-flash`).
 - LLM_BATCH_SIZE: default `1`; keep it at `1` for one-by-one processing.

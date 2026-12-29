@@ -61,5 +61,86 @@ class ExtraSourceTests(unittest.TestCase):
         self.assertEqual(get.call_args.kwargs["params"]["sort"], "trending")
 
 
+    def test_alphasignal_latest_parser_extracts_fresh_story_and_uses_latest_sort(self):
+        html = """
+        <div class="story-card">
+          <div>AlphaSignal · 1 hr ago</div>
+          <h2><a href="/paper/fresh-ai-paper">Fresh AI research update</a></h2>
+          <p>A concise description of a new AI research result.</p>
+          <span>Upvote 120</span>
+        </div>
+        <div class="story-card">
+          <div>AlphaSignal · 20 hr ago</div>
+          <h2><a href="/news/old-story">Old story outside the window</a></h2>
+          <p>This story is too old for the current digest.</p>
+        </div>
+        <div class="story-card">
+          <div>AlphaSignal</div>
+          <h2><a href="/news/undated-story">Story without a date</a></h2>
+          <p>This story has no visible publication age.</p>
+        </div>
+        """
+        response = Mock()
+        response.text = html
+        response.raise_for_status.return_value = None
+        with patch.object(extra_sources, "request_with_retry", return_value=response) as get:
+            items = extra_sources.fetch_alphasignal_latest(lookback_hours=12)
+        self.assertEqual(len(items), 1)
+        self.assertEqual(items[0]["title"], "Fresh AI research update")
+        self.assertEqual(items[0]["link"], "https://alphasignal.ai/paper/fresh-ai-paper")
+        self.assertEqual(items[0]["source"], "AlphaSignal Latest")
+        self.assertEqual(items[0]["item_kind"], "news")
+        self.assertIn("1 hr ago", items[0]["excerpt"])
+        self.assertEqual(get.call_args.args[0], "https://alphasignal.ai/?sort=latest")
+
+    def test_relative_age_parser_handles_minutes_hours_and_days(self):
+        now = datetime(2026, 12, 29, 12, 0, tzinfo=timezone.utc)
+        minutes, _ = extra_sources._relative_age_to_timestamp("AlphaSignal · 15 min ago", now)
+        hours, _ = extra_sources._relative_age_to_timestamp("AlphaSignal · 2 hr ago", now)
+        days, _ = extra_sources._relative_age_to_timestamp("AlphaSignal · 1 day ago", now)
+        self.assertEqual(extra_sources._parse_timestamp(minutes), datetime(2026, 12, 29, 11, 45, tzinfo=timezone.utc))
+        self.assertEqual(extra_sources._parse_timestamp(hours), datetime(2026, 12, 29, 10, 0, tzinfo=timezone.utc))
+        self.assertEqual(extra_sources._parse_timestamp(days), datetime(2026, 12, 28, 12, 0, tzinfo=timezone.utc))
+
+    def test_reddit_locallama_json_filters_old_posts_and_uses_created_utc(self):
+        recent_time = datetime.now(timezone.utc).timestamp() - 1800
+        old_time = datetime(2023, 9, 12, tzinfo=timezone.utc).timestamp()
+        response = Mock()
+        response.raise_for_status.return_value = None
+        response.json.return_value = {
+            "data": {"children": [
+                {"data": {
+                    "title": "New vLLM discussion",
+                    "created_utc": recent_time,
+                    "permalink": "/r/LocalLLaMA/comments/new1/post/",
+                    "selftext": "Useful implementation discussion",
+                    "score": 42,
+                    "num_comments": 8,
+                }},
+                {"data": {
+                    "title": "Old LocalLLaMA post",
+                    "created_utc": old_time,
+                    "permalink": "/r/LocalLLaMA/comments/old1/post/",
+                }},
+            ]}
+        }
+        with patch.object(extra_sources, "request_with_retry", return_value=response):
+            items = extra_sources.fetch_reddit_locallama(lookback_hours=12)
+        self.assertEqual(len(items), 1)
+        self.assertEqual(items[0]["title"], "New vLLM discussion")
+        self.assertEqual(items[0]["link"], "https://www.reddit.com/r/LocalLLaMA/comments/new1/post/")
+        self.assertEqual(items[0]["item_kind"], "community_post")
+
+    def test_feed_published_at_supports_rfc2822_fallback(self):
+        published = extra_sources.feed_published_at({
+            "published": "Tue, 29 Dec 2026 10:00:00 GMT"
+        })
+        self.assertEqual(published, "2026-12-29T10:00:00+00:00")
+
+    def test_reddit_old_rss_endpoint_is_not_in_generic_feed_list(self):
+        self.assertFalse(any("reddit.com" in url for url in extra_sources.EXTRA_FEEDS))
+        self.assertIn("new.json", extra_sources.REDDIT_NEW_URL)
+
+
 if __name__ == "__main__":
     unittest.main()
