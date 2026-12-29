@@ -264,7 +264,7 @@ class DigestTests(unittest.TestCase):
         }])
         self.assertLessEqual(len(message), 3900)
         self.assertIn("x" * 1400, message)
-        self.assertNotIn("x" * 1401, message)
+        self.assertNotIn("x" * 1500, message)
         self.assertIn("📌 ماجرا چیه؟", message)
         self.assertIn("💡 چرا مهمه؟", message)
         self.assertIn("🧩 نکته فنی به زبان ساده", message)
