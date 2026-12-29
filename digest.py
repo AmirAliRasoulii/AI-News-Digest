@@ -21,12 +21,12 @@ FEEDS = [
     "https://www.wired.com/feed/tag/ai/latest/rss",
 ]
 LOOKBACK_HOURS = int(os.environ.get("LOOKBACK_HOURS", "12"))
-LLM_BATCH_SIZE = int(os.environ.get("LLM_BATCH_SIZE", "25"))
+LLM_BATCH_SIZE = int(os.environ.get("LLM_BATCH_SIZE", "1"))
 MIN_IMPORTANCE_SCORE = float(os.environ.get("MIN_IMPORTANCE_SCORE", "7.0"))
 SEEN_FILE = "seen.json"
 SEEN_RETENTION_DAYS = 45
 LLM_BASE_URL = os.environ.get("LLM_BASE_URL", "https://api.gapgpt.app/v1").strip().rstrip("/")
-LLM_MODEL = os.environ.get("LLM_MODEL", "gapgpt-deepseek-v4.1-flash").strip()
+LLM_MODEL = os.environ.get("LLM_MODEL", "deepseek-v4.1-flash").strip()
 LLM_API_KEY = os.environ.get("LLM_API_KEY", "").strip()
 LLM_TIMEOUT_SECONDS = int(os.environ.get("LLM_TIMEOUT_SECONDS", "120"))
 DELIVERY_METHOD = os.environ.get("DELIVERY_METHOD", "telegram").lower()

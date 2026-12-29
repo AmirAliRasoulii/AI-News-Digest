@@ -7,7 +7,7 @@ a configurable OpenAI-compatible LLM to select and explain high-signal items in 
 ## Behavior
 
 - Scheduled at 00:17, 08:17, and 16:17 UTC.
-- Every collected candidate is evaluated in batches.
+- Every collected candidate is evaluated individually (one API request per candidate).
 - No fixed output-story limit: every item that passes the editorial threshold is sent.
 - Default editorial threshold: 7/10.
 - Persian title, summary, why-it-matters, technical note, and developer value.
@@ -51,10 +51,12 @@ A source timeout, 403, or feed-format problem is logged and skipped without stop
 2. Send /start to your bot.
 3. Get the chat ID from the Telegram Bot API getUpdates endpoint using your bot token.
 
-### LLM provider (GapGPT by default)
-Create an API key in your GapGPT account's API section. The default OpenAI-compatible base URL is `https://api.gapgpt.app/v1`, and the default model is `gapgpt-deepseek-v4.1-flash`.
+### LLM provider (GapGPT API + DeepSeek model)
+Keep your existing GapGPT API key and base URL: `https://api.gapgpt.app/v1`. The default model is `deepseek-v4.1-flash`, the DeepSeek-provided route listed in GapGPT's API model catalogue. This is different from `gapgpt-deepseek-v4.1-flash`, which is listed as hosted by GapGPT.
 
-API usage is billed according to the selected API model; do not assume an ordinary chat subscription includes API credit. Check the current model price and API balance before running repeated digests. The client uses the standard `POST /chat/completions` interface, so other OpenAI-compatible providers can be used by changing the repository variables below.
+API usage is charged by the selected model; an ordinary chat subscription does not necessarily include API credit. Check GapGPT's current [model catalogue and pricing](https://aigap.app/platform-v2/pricing) before running repeated digests. The client uses the OpenAI-compatible `POST /chat/completions` interface.
+
+The digest currently sends one candidate per request (`LLM_BATCH_SIZE=1`) to avoid large-payload timeouts. This increases the number of API requests, but does not impose a cap on selected stories.
 
 ### GitHub Actions secrets
 In Settings → Secrets and variables → Actions → New repository secret, add:
@@ -64,7 +66,7 @@ In Settings → Secrets and variables → Actions → New repository secret, add
 
 Optional repository variables:
 - `LLM_BASE_URL` (default: `https://api.gapgpt.app/v1`)
-- `LLM_MODEL` (default: `gapgpt-deepseek-v4.1-flash`)
+- `LLM_MODEL` (default: `deepseek-v4.1-flash`)
 
 ### Troubleshooting missing secrets
 The workflow checks that all three repository secrets are present before installing dependencies or calling external APIs.
@@ -83,7 +85,8 @@ After adding secrets, open Actions → AI News Digest and choose Run workflow fo
 - MIN_IMPORTANCE_SCORE: default 7.0. Increase for fewer, higher-signal items.
 - LOOKBACK_HOURS: default 12, slightly longer than the 8-hour schedule to avoid gaps.
 - LLM_BASE_URL: set the OpenAI-compatible API base URL as a repository variable.
-- LLM_MODEL: set the exact model ID as a repository variable.
+- LLM_MODEL: set the exact model ID as a repository variable (default: `deepseek-v4.1-flash`).
+- LLM_BATCH_SIZE: default `1`; keep it at `1` for one-by-one processing.
 - Editorial policy is in EDITORIAL_PROMPT in digest.py.
 
 ## Cost

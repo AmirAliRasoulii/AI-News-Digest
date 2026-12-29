@@ -151,6 +151,9 @@ class DigestTests(unittest.TestCase):
         self.assertIn("vars.LLM_BASE_URL", workflow)
         self.assertIn("vars.LLM_MODEL", workflow)
         self.assertIn("https://api.gapgpt.app/v1", workflow)
+        self.assertIn("deepseek-v4.1-flash", workflow)
+        self.assertIn('LLM_BATCH_SIZE: "1"', workflow)
+        self.assertIn('timeout-minutes: 60', workflow)
         self.assertIn("Validate required repository secrets", workflow)
         self.assertIn("TELEGRAM_CHAT_ID", workflow)
         self.assertIn('cron: "17 0,8,16 * * *"', workflow)
@@ -286,6 +289,51 @@ class DigestTests(unittest.TestCase):
         self.assertEqual(args[0], "https://custom.example/v1/chat/completions")
         self.assertEqual(kwargs["headers"]["Authorization"], "Bearer test-key")
         self.assertEqual(kwargs["json"]["model"], "custom-model")
+
+
+
+    def test_single_article_mode_sends_one_candidate_per_api_request(self):
+        candidates = [{
+            "title": f"Original title {i}",
+            "link": f"https://example.com/{i}",
+            "source": "Test source",
+            "excerpt": "A short excerpt.",
+            "published": "",
+        } for i in range(3)]
+
+        responses = []
+        for _ in candidates:
+            response = Mock()
+            response.ok = True
+            response.json.return_value = {
+                "choices": [{
+                    "message": {
+                        "content": json.dumps([{
+                            "index": 0, "keep": False,
+                            "importance_score": 2, "confidence": 90,
+                        }])
+                    }
+                }]
+            }
+            responses.append(response)
+
+        post = Mock(side_effect=responses)
+        with patch.object(digest, "LLM_API_KEY", "test-key"), \
+             patch.object(digest, "LLM_BASE_URL", "https://api.gapgpt.app/v1"), \
+             patch.object(digest, "LLM_MODEL", "deepseek-v4.1-flash"), \
+             patch.object(digest, "LLM_BATCH_SIZE", 1), \
+             patch.object(digest.requests, "post", post), \
+             patch.object(digest.time, "sleep"):
+            stories, processed = digest.summarize_with_llm(candidates)
+
+        self.assertEqual(stories, [])
+        self.assertEqual(processed, [candidate["link"] for candidate in candidates])
+        self.assertEqual(post.call_count, 3)
+        for call in post.call_args_list:
+            user_content = call.kwargs["json"]["messages"][1]["content"]
+            submitted_items = json.loads(user_content.split("\n", 1)[1])
+            self.assertEqual(len(submitted_items), 1)
+        self.assertEqual(post.call_args_list[0].kwargs["json"]["model"], "deepseek-v4.1-flash")
 
 
 
