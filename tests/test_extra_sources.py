@@ -24,6 +24,22 @@ class ExtraSourceTests(unittest.TestCase):
         self.assertEqual(items[0]["source"], "GitHub Trending")
         self.assertIn("Python", items[0]["excerpt"])
 
+    def test_huggingface_trending_uses_stable_model_url(self):
+        response = Mock()
+        response.json.return_value = [{
+            "modelId": "org/example-model",
+            "sha": "abcdef123",
+            "trendingScore": 12.5,
+            "downloads": 1000,
+            "likes": 50,
+            "pipeline_tag": "text-generation",
+        }]
+        response.raise_for_status.return_value = None
+        with patch.object(extra_sources.requests, "get", return_value=response):
+            items = extra_sources.fetch_huggingface_trending(limit=1)
+        self.assertEqual(items[0]["link"], "https://huggingface.co/org/example-model")
+        self.assertIn("Trending score: 12.5", items[0]["excerpt"])
+
     def test_huggingface_papers_api_uses_trending_sort_and_maps_result(self):
         response = Mock()
         response.json.return_value = [{
