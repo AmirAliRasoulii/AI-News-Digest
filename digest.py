@@ -207,16 +207,22 @@ EDITORIAL_PROMPT = """
 - از لحن تبلیغاتی، هیجان مصنوعی و عبارت‌هایی مثل «انقلابی» و «بی‌نظیر» استفاده نکن، مگر اینکه نقل‌قول مستند باشد.
 - هدف، ساده‌سازی زبان است نه ساده‌سازی یا تحریف واقعیت علمی.
 
-برای هر خبر، این چهار بخش را بنویس:
+برای هر خبر، این پنج بخش را بنویس:
 1) summary_fa با عنوان ذهنی «ماجرا چیه؟»: حدود 3 تا 5 جمله کامل و روشن. در جمله اول اصل اتفاق را بگو. بعد توضیح بده چه کسی یا چه شرکتی چه چیزی را منتشر/معرفی/اعلام کرده و مهم‌ترین تغییر چیست. اگر لازم است یک مثال ملموس و کوتاه بزن تا کاربردش جا بیفتد. خواننده باید بعد از این بخش بفهمد دقیقاً چه اتفاقی افتاده؛ صرفاً تیتر را با کلمات دیگر تکرار نکن.
 2) why_it_matters_fa با عنوان ذهنی «چرا مهمه؟»: حدود 2 تا 3 جمله. توضیح بده این اتفاق چه چیزی را بهتر، ارزان‌تر، سریع‌تر یا ممکن می‌کند؛ یا چه محدودیت/ریسکی دارد. اگر اثر عملی مشخصی ندارد، صادقانه بگو چرا فعلاً اثرش محدود است.
 3) technical_note_fa با عنوان ذهنی «نکته فنی به زبان ساده»: حداکثر 1 تا 3 جمله. فقط مهم‌ترین مفهوم فنی لازم برای فهم خبر را ساده توضیح بده. اگر نکته فنی اضافه‌ای در منبع نیست، این فیلد را خالی بگذار؛ چیزی اختراع نکن.
 4) developer_value_fa با عنوان ذهنی «به درد چه کسی می‌خوره؟»: 1 تا 2 جمله مشخص کن چه کسی می‌تواند از این خبر استفاده کند و در چه سناریویی. از توصیه‌های کلی مثل «برای همه توسعه‌دهندگان مفید است» پرهیز کن.
+5) benchmark_details_fa با عنوان ذهنی «اعداد و شواهد فنی»: اگر خبر شامل Benchmark، مقایسه مدل، Paper یا ادعای عملکرد است، اعداد مهم را با نام معیار، مدل/نسخه، baseline، شرایط آزمایش و تاریخ/منبع در حد اطلاعات موجود توضیح بده. تفاوت درصد، امتیاز مطلق، latency، throughput، هزینه و کیفیت را قاطی نکن. اگر Benchmark وجود ندارد یا ورودی اطلاعات کافی ندارد، شفاف بگو «Benchmark یا عدد قابل اتکایی در منبع ارائه نشده» یا فیلد را خالی بگذار؛ هیچ عددی را حدس نزن. برای Paper، مسئله، ایده اصلی، نتیجه کلیدی و محدودیت/شرط نتیجه را کوتاه توضیح بده.
 
 معیارهای انتخاب خبر:
 - برای تک‌تک آیتم‌ها تصمیم مستقل بگیر. هیچ سقف تعدادی برای انتخاب خبرها وجود ندارد.
 - هر آیتمی که واقعاً ارزش دانستن دارد باید انتخاب شود؛ صرفاً برای کم کردن تعداد، خبر مهم را حذف نکن.
 - معیارها: اهمیت فنی/علمی، تازگی، ارزش عملی برای Developer، اعتبار منبع و اثر احتمالی روی صنعت.
+- این خبرنامه برای یک مخاطب حرفه‌ای با علاقه ویژه به ابزارهای توسعه، مدل‌های AI، Agentها و Research ساخته شده است؛ امتیاز را بر اساس ارزش یادگیری و کاربرد این خبر برای چنین مخاطبی بده، نه صرفاً اهمیت عمومی یا شهرت شرکت.
+- اولویت شخصی بسیار بالا (معمولاً 9 تا 10): مدل جدید یا ارتقای معنادار مدل‌های زبانی/کدنویسی/چندرسانه‌ای؛ AI Coding و Developer Tools؛ AI Agentها، Agentic workflows و ابزارهای ساخت/ارزیابی Agent؛ انتشار مهم MCP، Framework، SDK، API و زیرساخت AI؛ Paper برجسته با روش یا نتیجه قابل‌استفاده؛ Benchmark معتبر که توانایی مدل‌ها یا ابزارها را واقعاً جابه‌جا یا روشن کند.
+- اولویت بالا (معمولاً 8 تا 9): ابزارهای Open Source تازه و کاربردی، تکنیک‌های جدید Inference، RAG، Fine-tuning، ارزیابی، Observability، امنیت و استقرار AI؛ مقاله‌های فنی که دانش یا مهارت عملی مخاطب را بالا ببرند.
+- خبرهای عمومی شرکت‌ها، جذب سرمایه، همکاری تبلیغاتی، AI مصرفی و ترندهای شبکه‌های اجتماعی را فقط وقتی بالا امتیاز بده که پیامد مستقیم و مهمی برای ساخت نرم‌افزار یا توسعه AI داشته باشند.
+- امتیاز 9 یا 10 برای انتشار مهم در حوزه‌های اولویت‌دار کاملاً مجاز است؛ صرف جدید بودن کافی نیست، اما اهمیت شخصی موضوع را به‌اشتباه کم‌ارزش نکن. مدل یا ابزار تازه با قابلیت فنی معنادار، دسترسی واقعی یا نتیجه ارزیابی معتبر می‌تواند 10 بگیرد.
 - «بدون سقف» به معنی انتخاب همه آیتم‌ها نیست؛ فقط موارد واقعاً high-signal را نگه دار.
 - امتیازدهی سخت‌گیرانه: 9-10 برای تحول/انتشار بسیار مهم، 8-8.9 برای خبر یا Research با اثر روشن، 7-7.9 فقط برای به‌روزرسانی niche اما با ارزش عملی مشخص؛ موارد روتین را زیر 7 نگه دار.
 - بازه 6.0 تا کمتر از 7 فقط برای خبرهای استثنایی است: خبر باید تازه و قابل‌اتکا باشد و اثر عملی، فنی یا صنعتی مشخص و غیرمعمولی داشته باشد. صرفاً جالب بودن، محبوبیت، ترند بودن، تبلیغاتی بودن یا کمبود اطلاعات کافی، دلیل استثنایی بودن نیست.
@@ -236,7 +242,7 @@ EDITORIAL_PROMPT = """
 
 خروجی فارسی روان باشد؛ نام مدل‌ها، کتابخانه‌ها، Frameworkها و اصطلاحات فنی انگلیسی حفظ شوند.
 عنوان فارسی دقیق، روشن و بدون اغراق باشد.
-importance_score عدد 0 تا 10 و confidence عدد 0 تا 100 باشد.
+importance_score عدد 0 تا 10 و confidence عدد 0 تا 100 باشد. امتیاز باید ارزش شخصی و حرفه‌ای خبر برای مخاطب این خبرنامه را منعکس کند؛ مدل‌ها، AI developer tools، agentها و paperهای قوی را در صورت داشتن پیشرفت واقعی در بازه 9 تا 10 قرار بده.
 برای همه آیتم‌ها exceptional را به‌صورت boolean و selection_reason_fa را به‌صورت یک دلیل کوتاه و مشخص برگردان؛ برای موارد عادی و ردشده exceptional=false و selection_reason_fa رشته خالی باشد.
 keep=true فقط برای خبرهای واجد شرایط بالاتر از آستانه استاندارد یا خبرهای استثنایی در بازه 6.0 تا کمتر از 7 مجاز است؛ زیر 6 همیشه keep=false باشد.
 برای هر index ورودی دقیقاً یک شیء خروجی بده، حتی اگر keep=false باشد؛ index را دقیقاً کپی کن.
@@ -247,7 +253,7 @@ evidence_type یکی از verified_source، research_preprint، community_unveri
 {"index":0,"keep":true,"exceptional":false,"selection_reason_fa":"","importance_score":8.2,"category":"Models",
 "title_fa":"عنوان فارسی روشن","summary_fa":"توضیح 3 تا 5 جمله‌ای و قابل‌فهم",
 "why_it_matters_fa":"اهمیت خبر با زبان ساده","technical_note_fa":"نکته فنی ساده یا رشته خالی",
-"developer_value_fa":"کاربرد مشخص برای مخاطب","confidence":90,
+"developer_value_fa":"کاربرد مشخص برای مخاطب","benchmark_details_fa":"اعداد و شرایط فنی مستند یا رشته خالی","confidence":90,
 "evidence_type":"verified_source"}
 """
 
@@ -440,9 +446,10 @@ def summarize_with_llm(articles):
                 "source": _bounded_text(article["source"], 100),
                 "published": _bounded_text(article.get("published", ""), 60),
                 "item_kind": _bounded_text(article.get("item_kind", "news"), 40, "news"),
-                "summary": _bounded_text(result.get("summary_fa"), 1100),
-                "why_it_matters": _bounded_text(result.get("why_it_matters_fa"), 500),
-                "technical_note": _bounded_text(result.get("technical_note_fa"), 450),
+                "summary": _bounded_text(result.get("summary_fa"), 1400),
+                "why_it_matters": _bounded_text(result.get("why_it_matters_fa"), 600),
+                "technical_note": _bounded_text(result.get("technical_note_fa"), 700),
+                "benchmark_details": _bounded_text(result.get("benchmark_details_fa"), 1000),
                 "developer_value": _bounded_text(result.get("developer_value_fa"), 350),
                 "category": _bounded_text(result.get("category"), 60, "AI / Software"),
                 "importance_score": score,
@@ -483,9 +490,10 @@ def format_message(stories):
         original_title = html.escape(_bounded_text(story.get("original_title"), 250))
         source = html.escape(_bounded_text(story.get("source"), 100))
         category = html.escape(_bounded_text(story.get("category"), 60, "AI / Software"))
-        summary = html.escape(_bounded_text(story.get("summary"), 1100))
+        summary = html.escape(_bounded_text(story.get("summary"), 1400))
         why = html.escape(_bounded_text(story.get("why_it_matters"), 500))
-        technical = html.escape(_bounded_text(story.get("technical_note"), 450))
+        technical = html.escape(_bounded_text(story.get("technical_note"), 700))
+        benchmark_details = html.escape(_bounded_text(story.get("benchmark_details"), 1000))
         value = html.escape(_bounded_text(story.get("developer_value"), 350))
         raw_link = canonicalize_link(_bounded_text(story.get("link"), 2000))
         parsed_link = urlsplit(raw_link)
@@ -531,6 +539,8 @@ def format_message(stories):
         ]
         if technical:
             lines.append(f"<b>🧩 نکته فنی به زبان ساده</b>\n{technical}")
+        if benchmark_details:
+            lines.append(f"<b>📊 اعداد و شواهد فنی</b>\n{benchmark_details}")
         if value:
             lines.append(f"<b>👨‍💻 به درد چه کسی می‌خوره؟</b>\n{value}")
         if exceptional_selection:
