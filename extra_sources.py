@@ -226,6 +226,9 @@ def _find_alphasignal_card(heading):
         text = parent.get_text(" ", strip=True)
         if len(text) > 2500:
             continue
+        # Do not let an undated card inherit another card's timestamp from a shared wrapper.
+        if len(parent.find_all(["h2", "h3"])) > 1:
+            continue
         if _RELATIVE_AGE_RE.search(text) and parent.find("p"):
             return parent
     return None

@@ -400,7 +400,7 @@ class DigestTests(unittest.TestCase):
         self.assertEqual(len(models), 1)
         self.assertEqual(models[0]["item_kind"], "daily_trend")
         self.assertIn("Daily Trending", models[0]["source"])
-        self.assertIn("not proof that the model was newly released", models[0]["excerpt"])
+        self.assertIn("not proof of a new release", models[0]["excerpt"])
 
     def test_base_rss_feed_drops_stale_and_undated_entries(self):
         import time as time_module
