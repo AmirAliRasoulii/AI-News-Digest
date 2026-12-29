@@ -430,9 +430,29 @@ def send_email(message):
         server.send_message(msg)
 
 
+def validate_configuration():
+    """Fail early with the names of missing settings, never their values."""
+    required = ["GEMINI_API_KEY"]
+    if DELIVERY_METHOD == "telegram":
+        required.extend(["TELEGRAM_BOT_TOKEN", "TELEGRAM_CHAT_ID"])
+    elif DELIVERY_METHOD == "email":
+        required.extend(["EMAIL_FROM", "EMAIL_TO", "EMAIL_APP_PASSWORD"])
+    else:
+        raise ValueError(f"Unknown DELIVERY_METHOD: {DELIVERY_METHOD}")
+
+    missing = [
+        name for name in required
+        if not os.environ.get(name, "").strip()
+    ]
+    if missing:
+        raise RuntimeError(
+            "Missing or empty required environment variables: "
+            + ", ".join(missing)
+        )
+
+
 def main():
-    if not GEMINI_API_KEY:
-        raise RuntimeError("GEMINI_API_KEY is not set")
+    validate_configuration()
     all_articles = fetch_articles()
     extra_articles = fetch_all_extra_articles(lookback_hours=LOOKBACK_HOURS)
     all_articles.extend(extra_articles)
