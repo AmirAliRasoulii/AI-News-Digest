@@ -655,6 +655,21 @@ class DigestTests(unittest.TestCase):
             self.assertLessEqual(sum(map(len,calls)),10)
             self.assertLessEqual(len(calls),2)
 
+            # The exception path must preserve the same actual temporary state
+            # files and must never enter the real chunk-delivery function.
+            import requests
+            with patch.object(digest,"SEEN_FILE",seen),patch.object(digest,"LLM_STATE_FILE",state), \\
+                 patch.object(digest,"LLM_API_KEY","unit-test-key"),patch.object(digest,"LLM_MODEL","unit-test-model"), \\
+                 patch.object(digest,"LLM_BASE_URL","https://api.openai.com/v1"),patch.object(digest,"LLM_BATCH_SIZE",1), \\
+                 patch.object(digest,"fetch_articles",return_value=[articles[0]]),patch.object(digest,"fetch_all_extra_articles",return_value=[]), \\
+                 patch.object(digest.requests,"post",side_effect=requests.ConnectionError("preview-only failure")), \\
+                 patch.object(digest,"send_telegram_chunks",side_effect=AssertionError("preview exception must not deliver")), \\
+                 patch.object(digest,"send_email",side_effect=AssertionError("preview exception must not email")):
+                with self.assertRaisesRegex(RuntimeError,"network error"):
+                    digest.main("preview")
+            after_exception=(open(seen,"rb").read(),open(state,"rb").read())
+            self.assertEqual(before,after_exception)
+
 
     def test_fingerprint_uses_same_bounded_normalized_input_for_persist_model_and_recovery(self):
         import digest_state
@@ -664,6 +679,14 @@ class DigestTests(unittest.TestCase):
                      "excerpt":"x"*1300,"published":datetime.now(timezone.utc).isoformat()}
             decision={"keep":True}
             story={"title":"Cached","link":article["link"]}
+            sent=[]
+            def fake_post(url,**kwargs):
+                sent.extend(json.loads(kwargs["json"]["messages"][1]["content"].split("\\n",1)[1]))
+                return make_response(make_completion([make_item(0,keep=True)]))
+            with patch.object(digest,"LLM_API_KEY","unit-test-key"),patch.object(digest,"LLM_MODEL","unit-test-model"), \\
+                 patch.object(digest,"LLM_BASE_URL","https://api.openai.com/v1"),patch.object(digest.requests,"post",side_effect=fake_post):
+                digest.summarize_with_llm([article])
+            self.assertEqual(sent,[{"index":0,**digest._state_snapshot(article)}])
             state=digest_state.empty_state()
             key,_=digest._article_state_key(article)
             with patch.object(digest,"LLM_STATE_FILE",path):
