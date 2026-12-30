@@ -22,6 +22,7 @@ def valid_item(index=0, **overrides):
         "personal_reason_fa": "",
         "category": "Industry",
         "title_fa": "",
+        "entity_context_fa": "",
         "summary_fa": "",
         "why_it_matters_fa": "",
         "technical_note_fa": "",
@@ -55,6 +56,7 @@ class LLMContractTests(unittest.TestCase):
         item_schema = schema["properties"]["items"]["items"]
         self.assertIs(item_schema["additionalProperties"], False)
         self.assertEqual(set(item_schema["required"]), set(item_schema["properties"]))
+        self.assertEqual(item_schema["properties"]["entity_context_fa"], {"type": "string"})
 
     def test_payload_omits_sampling_fields_and_optional_reasoning(self):
         payload = build_chat_payload("model-from-env", "system", "user", 8000, "")
@@ -107,8 +109,9 @@ class LLMContractTests(unittest.TestCase):
             extract_items(completion([valid_item(0)], refusal="not allowed"), 1)
 
     def test_rejected_items_cannot_carry_generated_explanations(self):
-        with self.assertRaisesRegex(ValueError, "rejected items"):
-            validate_items([valid_item(0, summary_fa="discarded text")], 1)
+        for field in ("summary_fa", "entity_context_fa"):
+            with self.subTest(field=field), self.assertRaisesRegex(ValueError, "rejected items"):
+                validate_items([valid_item(0, **{field: "discarded text"})], 1)
 
     def test_exceptional_score_policy_is_enforced(self):
         valid_exception = valid_item(
