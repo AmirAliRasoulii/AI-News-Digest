@@ -209,9 +209,11 @@ def _safe_request_id(response):
     value = headers.get("x-request-id", "") if hasattr(headers, "get") else ""
     if not isinstance(value, str):
         return ""
-    value = re.sub(r"[^A-Za-z0-9._:-]", "", value)[:80]
+    # Redact the complete known key before normalization/truncation; otherwise
+    # a long key can leave a sensitive prefix in the bounded identifier.
     if LLM_API_KEY:
         value = value.replace(LLM_API_KEY, "[REDACTED]")
+    value = re.sub(r"[^A-Za-z0-9._:-]", "", value)[:80]
     return value
 
 
@@ -555,14 +557,26 @@ def _article_state_key(article):
     return hashlib.sha256(canonical.encode("utf-8")).hexdigest(), canonical
 
 
+def _normalized_article_input(article):
+    """Single bounded representation used by the model and durable checkpoint."""
+    return {
+        "title": str(article.get("title") or ""),
+        # Preserve the source URL sent to the model; canonical identity is stored
+        # separately and never replaces the article's original link.
+        "link": str(article.get("link") or ""),
+        "source": str(article.get("source") or ""),
+        "excerpt": str(article.get("excerpt") or "")[:1200],
+        "published": str(article.get("published") or ""),
+        "item_kind": str(article.get("item_kind") or "news"),
+    }
+
+
 def _article_fingerprint(article):
     import hashlib
+    normalized = _normalized_article_input(article)
     snapshot = {
-        "canonical_link": canonicalize_link(article.get("link") or article.get("canonical_link") or ""),
-        "article": {
-            key: article.get(key, "")
-            for key in ("title", "source", "excerpt", "published", "item_kind")
-        },
+        "canonical_link": canonicalize_link(normalized["link"] or article.get("canonical_link") or ""),
+        "article": normalized,
         "model": LLM_MODEL,
         "system_prompt": _editorial_system_prompt(),
         "schema_version": 1,
@@ -577,14 +591,7 @@ def _article_fingerprint(article):
 
 
 def _state_snapshot(article):
-    return {
-        "title": str(article.get("title") or ""),
-        "link": canonicalize_link(article.get("link") or ""),
-        "source": str(article.get("source") or ""),
-        "excerpt": str(article.get("excerpt") or "")[:1200],
-        "published": str(article.get("published") or ""),
-        "item_kind": str(article.get("item_kind") or "news"),
-    }
+    return _normalized_article_input(article)
 
 
 def _state_entry_is_fresh(entry):
@@ -765,11 +772,7 @@ def _api_error_detail(response, batch_number=1):
             if LLM_API_KEY: clean=clean.replace(LLM_API_KEY,"[REDACTED]")
             clean=re.sub(r"\s+"," ",clean).strip()
             if clean: fields.append(f"{key}={clean[:160]}")
-    headers=getattr(response,"headers",{})
-    request_id=headers.get("x-request-id","") if hasattr(headers,"get") else ""
-    if not isinstance(request_id,str): request_id=""
-    request_id=re.sub(r"[^A-Za-z0-9._:-]","",request_id)[:80]
-    if LLM_API_KEY: request_id=request_id.replace(LLM_API_KEY,"[REDACTED]")
+    request_id = _safe_request_id(response)
     metadata=[f"HTTP {status}",f"batch={batch_number}"]
     if request_id: metadata.append(f"request_id={request_id}")
     metadata.extend(fields)
@@ -797,15 +800,7 @@ def summarize_with_llm(articles, on_batch=None):
     for batch_number, start in enumerate(range(0, len(articles), batch_size), start=1):
         batch = articles[start:start + batch_size]
         input_items = [
-            {
-                "index": index,
-                "title": article["title"],
-                "source": article.get("source") or "",
-                "excerpt": article.get("excerpt", "")[:1200],
-                "published": article.get("published", ""),
-                "item_kind": article.get("item_kind", "news"),
-                "link": article["link"],
-            }
+            {"index": index, **_normalized_article_input(article)}
             for index, article in enumerate(batch)
         ]
         system_prompt = _editorial_system_prompt()
@@ -852,6 +847,19 @@ def summarize_with_llm(articles, on_batch=None):
                 })
                 raise RuntimeError(
                     f"OpenAI read timeout is ambiguous; no automatic retry; "
+                    f"batch={batch_number}; usage=unknown"
+                ) from None
+            except requests.RequestException:
+                # The request may have reached the provider even though no valid
+                # response was received. Record unknown usage once and never retry
+                # an ambiguous network failure.
+                RUN_METRICS["usage_unknown_attempts"] += 1
+                RUN_METRICS["attempts"].append({
+                    "batch": batch_number, "attempt": attempt,
+                    "status": "network_error_ambiguous", "usage": "unknown",
+                })
+                raise RuntimeError(
+                    f"OpenAI network error; no automatic retry; "
                     f"batch={batch_number}; usage=unknown"
                 ) from None
             if getattr(response, "ok", False):
@@ -1264,12 +1272,15 @@ def check_openai_api():
     _validate_openai_base_url()
     if not LLM_API_KEY:
         raise RuntimeError("LLM_API_KEY is required")
-    response = requests.get(
-        f"{OPENAI_BASE_URL}/models",
-        headers={"Authorization": f"Bearer {LLM_API_KEY}"},
-        timeout=LLM_TIMEOUT_SECONDS,
-        allow_redirects=False,
-    )
+    try:
+        response = requests.get(
+            f"{OPENAI_BASE_URL}/models",
+            headers={"Authorization": f"Bearer {LLM_API_KEY}"},
+            timeout=LLM_TIMEOUT_SECONDS,
+            allow_redirects=False,
+        )
+    except requests.RequestException:
+        raise RuntimeError("OpenAI models request failed due to a network error") from None
     status = getattr(response, "status_code", None)
     if status is not None and 300 <= status < 400:
         raise RuntimeError(f"OpenAI models request redirected (HTTP {status})") from None
