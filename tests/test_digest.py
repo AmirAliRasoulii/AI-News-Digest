@@ -684,10 +684,11 @@ class DigestTests(unittest.TestCase):
             # Effective input, model, and prompt changes must still invalidate it.
             inside_changed=dict(article,excerpt="z"+"x"*1299)
             self.assertNotEqual(digest._article_fingerprint(article),digest._article_fingerprint(inside_changed))
+            baseline=digest._article_fingerprint(article)
             with patch.object(digest,"LLM_MODEL","different-model"):
-                self.assertNotEqual(digest._article_fingerprint(article),digest._article_fingerprint(article))
+                self.assertNotEqual(baseline,digest._article_fingerprint(article))
             with patch.object(digest,"EDITORIAL_PROMPT",digest.EDITORIAL_PROMPT+" changed"):
-                self.assertNotEqual(digest._article_fingerprint(article),digest._article_fingerprint(article))
+                self.assertNotEqual(baseline,digest._article_fingerprint(article))
             self.assertEqual(
                 digest._article_fingerprint({**article,"item_kind":"news"}),
                 digest._article_fingerprint({k:v for k,v in article.items() if k!="item_kind"}),
@@ -697,7 +698,7 @@ class DigestTests(unittest.TestCase):
         import requests
         candidate={"title":"Test","link":"https://example.com/a","source":"Test","excerpt":"","published":""}
         fake_key="FAKE_KEY_"+("K"*140)
-        for network_error in (requests.ConnectionError(fake_key+" disconnected"),requests.ChunkedEncodingError(fake_key+" truncated")):
+        for network_error in (requests.ConnectionError(fake_key+" disconnected"),requests.exceptions.ChunkedEncodingError(fake_key+" truncated")):
             metrics=digest._new_run_metrics()
             post=Mock(side_effect=network_error)
             with patch.object(digest,"LLM_API_KEY","unit-test-key"),patch.object(digest,"LLM_MODEL","unit-test-model"), \
