@@ -781,5 +781,111 @@ class DigestTests(unittest.TestCase):
             digest.main("invalid")
 
 
+    def test_deliver_checkpoint_recovers_successful_batch_without_reposting(self):
+        import digest_state
+        with tempfile.TemporaryDirectory() as directory:
+            seen=os.path.join(directory,"seen.json")
+            state_path=os.path.join(directory,"llm_state.json")
+            with open(seen,"w",encoding="utf-8") as file:json.dump([],file)
+            candidates=[
+                {"title":"First checkpointed story","link":"https://example.com/first","source":"Test",
+                 "excerpt":"First excerpt","published":datetime.now(timezone.utc).isoformat(),"item_kind":"news"},
+                {"title":"Second failing story","link":"https://example.com/second","source":"Test",
+                 "excerpt":"Second excerpt","published":datetime.now(timezone.utc).isoformat(),"item_kind":"news"},
+            ]
+            first=make_response(make_completion([make_item(0,keep=True)]))
+            second=make_response({"error":{"code":"model_not_found","message":"denied"}},status=403)
+            post=Mock(side_effect=[first,second])
+            env={"LLM_API_KEY":"unit-test-key","TELEGRAM_BOT_TOKEN":"unit-token","TELEGRAM_CHAT_ID":"123"}
+            with patch.dict(os.environ,env,clear=True),patch.object(digest,"SEEN_FILE",seen), \
+                 patch.object(digest,"LLM_STATE_FILE",state_path),patch.object(digest,"LLM_API_KEY","unit-test-key"), \
+                 patch.object(digest,"LLM_MODEL","unit-test-model"),patch.object(digest,"LLM_BASE_URL","https://api.openai.com/v1"), \
+                 patch.object(digest,"LLM_BATCH_SIZE",1),patch.object(digest,"DELIVERY_METHOD","telegram"), \
+                 patch.object(digest,"fetch_articles",return_value=candidates),patch.object(digest,"fetch_all_extra_articles",return_value=[]), \
+                 patch.object(digest.requests,"post",post):
+                with self.assertRaisesRegex(RuntimeError,"HTTP 403"):
+                    digest.main("deliver")
+            state=digest_state.load_state(state_path)
+            pending=[x for x in state["entries"].values() if x["status"]=="pending_delivery"]
+            self.assertEqual(len(pending),1)
+            with open(seen,"r",encoding="utf-8") as file:self.assertEqual(json.load(file),[])
+
+            no_post=Mock(side_effect=AssertionError("cached pending result must not POST again"))
+            def fake_send(stories,on_delivered):
+                on_delivered(stories)
+            with patch.dict(os.environ,env,clear=True),patch.object(digest,"SEEN_FILE",seen), \
+                 patch.object(digest,"LLM_STATE_FILE",state_path),patch.object(digest,"LLM_API_KEY","unit-test-key"), \
+                 patch.object(digest,"LLM_MODEL","unit-test-model"),patch.object(digest,"LLM_BASE_URL","https://api.openai.com/v1"), \
+                 patch.object(digest,"DELIVERY_METHOD","telegram"),patch.object(digest,"fetch_articles",return_value=[]), \
+                 patch.object(digest,"fetch_all_extra_articles",return_value=[]),patch.object(digest.requests,"post",no_post), \
+                 patch.object(digest,"send_telegram_chunks",side_effect=fake_send):
+                recovered=digest.main("deliver")
+            self.assertEqual(len(recovered),1)
+            no_post.assert_not_called()
+            state=digest_state.load_state(state_path)
+            self.assertEqual([x["status"] for x in state["entries"].values()],["delivered"])
+            with open(seen,"r",encoding="utf-8") as file:
+                self.assertEqual({x["link"] for x in json.load(file)},{"https://example.com/first"})
+
+    def test_telegram_partial_chunk_delivery_checkpoints_only_successful_stories(self):
+        import digest_state, requests
+        with tempfile.TemporaryDirectory() as directory:
+            seen=os.path.join(directory,"seen.json")
+            state_path=os.path.join(directory,"llm_state.json")
+            with open(seen,"w",encoding="utf-8") as file:json.dump([],file)
+            stories=[]
+            state=digest_state.empty_state()
+            now=datetime.now(timezone.utc).isoformat()
+            for index in range(2):
+                story={
+                    "title":f"Story {index}","original_title":f"Original {index}","source":"Test",
+                    "summary":"خلاصه کاربردی "+"x"*1100,"why_it_matters":"اهمیت "+"y"*200,
+                    "technical_note":"نکته فنی "+"z"*200,"developer_value":"کاربرد "+"v"*100,
+                    "personal_reason":"ارزش شخصی","category":"Developer Tools",
+                    "importance_score":8.5,"industry_impact_score":7.0,"technical_depth_score":8.0,
+                    "confidence":90,"evidence_type":"verified_source",
+                    "link":f"https://example.com/story-{index}","item_kind":"news",
+                    "published":datetime.now(timezone.utc).isoformat(),
+                }
+                stories.append(story)
+                key,canonical=digest._article_state_key(story)
+                snapshot=digest._state_snapshot(story)
+                state["entries"][key]={
+                    "canonical_link":canonical,"fingerprint":digest._article_fingerprint(snapshot),
+                    "input":snapshot,"decision":{},"story":story,"status":"pending_delivery",
+                    "created_at":now,"updated_at":now,
+                }
+            digest_state.save_state(state_path,state)
+            ok=make_response({"ok":True})
+            failed=make_response({"ok":False},status=500)
+            failed.raise_for_status.side_effect=requests.HTTPError("sensitive URL details suppressed")
+            post=Mock(side_effect=[ok,failed])
+            delivered=[]
+            def checkpoint(chunk):
+                delivered.extend(story["link"] for story in chunk)
+                digest._mark_stories_delivered(chunk)
+            with patch.dict(os.environ,{"TELEGRAM_BOT_TOKEN":"unit-token","TELEGRAM_CHAT_ID":"123"},clear=True), \
+                 patch.object(digest,"LLM_STATE_FILE",state_path),patch.object(digest,"SEEN_FILE",seen), \
+                 patch.object(digest.requests,"post",post),patch.object(digest.time,"sleep"):
+                with self.assertRaisesRegex(RuntimeError,"chunk 2"):
+                    digest.send_telegram_chunks(stories,checkpoint,limit=2200)
+            self.assertEqual(len(delivered),1)
+            state=digest_state.load_state(state_path)
+            statuses={x["canonical_link"]:x["status"] for x in state["entries"].values()}
+            self.assertEqual(statuses["https://example.com/story-0"],"delivered")
+            self.assertEqual(statuses["https://example.com/story-1"],"pending_delivery")
+            with open(seen,"r",encoding="utf-8") as file:
+                self.assertEqual({x["link"] for x in json.load(file)},{"https://example.com/story-0"})
+
+    def test_seen_json_corruption_is_not_replaced_with_empty_history(self):
+        with tempfile.TemporaryDirectory() as directory:
+            seen=os.path.join(directory,"seen.json")
+            with open(seen,"w",encoding="utf-8") as file:file.write("{broken")
+            before=open(seen,"rb").read()
+            with patch.object(digest,"SEEN_FILE",seen),self.assertRaisesRegex(RuntimeError,"seen.json"):
+                digest.update_seen_links(["https://example.com/new"])
+            self.assertEqual(open(seen,"rb").read(),before)
+
+
 if __name__ == "__main__":
     unittest.main()
