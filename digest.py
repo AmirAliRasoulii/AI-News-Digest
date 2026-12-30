@@ -202,7 +202,18 @@ def _new_run_metrics():
 RUN_METRICS = _new_run_metrics()
 
 
-def _record_usage(response_data, batch_number, attempt, status):
+def _safe_request_id(response):
+    headers = getattr(response, "headers", {})
+    value = headers.get("x-request-id", "") if isinstance(headers, dict) else ""
+    if not isinstance(value, str):
+        return ""
+    value = re.sub(r"[^A-Za-z0-9._:-]", "", value)[:80]
+    if LLM_API_KEY:
+        value = value.replace(LLM_API_KEY, "[REDACTED]")
+    return value
+
+
+def _record_usage(response_data, batch_number, attempt, status, response=None):
     RUN_METRICS.setdefault("usage_unknown_attempts", 0)
     RUN_METRICS.setdefault("attempts", [])
     for metric in ("prompt_tokens", "completion_tokens", "total_tokens", "cached_input_tokens", "reasoning_tokens"):
@@ -211,6 +222,7 @@ def _record_usage(response_data, batch_number, attempt, status):
     record = {
         "batch": batch_number, "attempt": attempt, "status": status,
         "model": response_data.get("model") if isinstance(response_data, dict) else None,
+        "request_id": _safe_request_id(response) if response is not None else "",
     }
     if not isinstance(usage, dict):
         RUN_METRICS["usage_unknown_attempts"] += 1
@@ -673,13 +685,13 @@ def summarize_with_llm(articles):
                     response_data = response.json()
                 except (ValueError, TypeError):
                     response_data = {}
-                _record_usage(response_data, batch_number, attempt, getattr(response, "status_code", None))
+                _record_usage(response_data, batch_number, attempt, getattr(response, "status_code", None), response=response)
                 break
             try:
                 error_payload = response.json()
             except (ValueError, TypeError, AttributeError):
                 error_payload = {}
-            _record_usage(error_payload, batch_number, attempt, getattr(response, "status_code", None))
+            _record_usage(error_payload, batch_number, attempt, getattr(response, "status_code", None), response=response)
             if attempt < LLM_MAX_ATTEMPTS and _should_retry_openai(response):
                 delay = _retry_after_seconds(response, attempt)
                 time.sleep(delay)
@@ -933,6 +945,26 @@ def send_email(message):
         server.send_message(msg)
 
 
+def _validate_optional_rates():
+    names = (
+        "LLM_INPUT_USD_PER_1M",
+        "LLM_CACHED_INPUT_USD_PER_1M",
+        "LLM_OUTPUT_USD_PER_1M",
+    )
+    raw_values = [os.environ.get(name, "").strip() for name in names]
+    if not any(raw_values):
+        return
+    if not all(raw_values):
+        raise RuntimeError("All three optional LLM USD rates must be set together")
+    for name, raw in zip(names, raw_values):
+        try:
+            value = float(raw)
+        except (TypeError, ValueError):
+            raise RuntimeError(f"{name} must be a finite non-negative number") from None
+        if not math.isfinite(value) or value < 0:
+            raise RuntimeError(f"{name} must be a finite non-negative number")
+
+
 def validate_configuration(mode="deliver"):
     """Validate only settings needed by the selected execution mode."""
     if mode not in {"check-api", "preview", "deliver"}:
@@ -942,6 +974,7 @@ def validate_configuration(mode="deliver"):
     if not LLM_MODEL:
         raise RuntimeError("LLM_MODEL is required")
     _validate_openai_base_url()
+    _validate_optional_rates()
     if LLM_BATCH_SIZE < 1:
         raise RuntimeError("LLM_BATCH_SIZE must be at least 1")
     if mode != "deliver":

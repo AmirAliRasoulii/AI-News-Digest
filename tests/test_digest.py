@@ -721,5 +721,65 @@ class DigestTests(unittest.TestCase):
             sleep.assert_not_called()
 
 
+    def test_usage_accounting_keeps_cached_and_reasoning_tokens_separate(self):
+        metrics=digest._new_run_metrics()
+        payload=make_completion([make_item(0)])
+        payload["usage"]={
+            "prompt_tokens":100,"completion_tokens":50,"total_tokens":150,
+            "prompt_tokens_details":{"cached_tokens":30},
+            "completion_tokens_details":{"reasoning_tokens":12},
+        }
+        response=make_response(payload,request_id="req_usage")
+        with patch.object(digest,"RUN_METRICS",metrics),patch.object(digest,"LLM_API_KEY","unit-test-key"):
+            digest._record_usage(payload,1,1,200,response=response)
+            report=digest._usage_report()
+        self.assertEqual(metrics["prompt_tokens"],100)
+        self.assertEqual(metrics["completion_tokens"],50)
+        self.assertEqual(metrics["total_tokens"],150)
+        self.assertEqual(metrics["cached_input_tokens"],30)
+        self.assertEqual(metrics["reasoning_tokens"],12)
+        self.assertEqual(report["attempts"][0]["request_id"],"req_usage")
+        self.assertEqual(report["estimated_cost_usd"],"unknown")
+
+    def test_usage_cost_estimate_uses_explicit_rates_only(self):
+        metrics=digest._new_run_metrics()
+        metrics.update({"prompt_tokens":1000,"cached_input_tokens":200,"completion_tokens":500})
+        with patch.object(digest,"RUN_METRICS",metrics),patch.dict(os.environ,{
+            "LLM_INPUT_USD_PER_1M":"1.0","LLM_CACHED_INPUT_USD_PER_1M":"0.2",
+            "LLM_OUTPUT_USD_PER_1M":"2.0",
+        },clear=True):
+            report=digest._usage_report()
+        expected=((800*1.0)+(200*0.2)+(500*2.0))/1_000_000
+        self.assertAlmostEqual(report["estimated_cost_usd"],expected)
+
+    def test_partial_or_invalid_cost_rates_fail_configuration_before_network(self):
+        env={"LLM_API_KEY":"unit-test-key","LLM_INPUT_USD_PER_1M":"1.0"}
+        with patch.dict(os.environ,env,clear=True),patch.object(digest,"LLM_API_KEY","unit-test-key"), \
+             patch.object(digest,"LLM_MODEL","unit-test-model"),patch.object(digest,"LLM_BASE_URL","https://api.openai.com/v1"), \
+             patch.object(digest,"DELIVERY_METHOD","telegram"),patch.object(digest.requests,"get",side_effect=AssertionError("network")), \
+             self.assertRaisesRegex(RuntimeError,"three optional"):
+            digest.validate_configuration("preview")
+
+    def test_retry_after_is_never_shortened_and_long_delay_stops(self):
+        response=Mock();response.headers={"Retry-After":"17"}
+        self.assertEqual(digest._retry_after_seconds(response,1),17.0)
+        response.headers={"retry-after-ms":"2500"}
+        self.assertEqual(digest._retry_after_seconds(response,1),2.5)
+        response.headers={"Retry-After":"61"}
+        with self.assertRaisesRegex(RuntimeError,"60-second"):
+            digest._retry_after_seconds(response,1)
+
+    def test_x_should_retry_false_disables_transient_retry(self):
+        response=make_response({"error":{"code":"rate_limit_exceeded"}},status=429)
+        response.headers["x-should-retry"]="false"
+        self.assertFalse(digest._should_retry_openai(response))
+
+    def test_invalid_mode_fails_before_network(self):
+        with patch.object(digest.requests,"get",side_effect=AssertionError("network")), \
+             patch.object(digest,"fetch_articles",side_effect=AssertionError("feed")), \
+             self.assertRaises(ValueError):
+            digest.main("invalid")
+
+
 if __name__ == "__main__":
     unittest.main()
