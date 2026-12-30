@@ -164,5 +164,25 @@ class ExtraSourceTests(unittest.TestCase):
         self.assertIn("new.json", extra_sources.REDDIT_NEW_URL)
 
 
+    def test_feed_429_retry_after_is_respected(self):
+        first=Mock();first.status_code=429;first.headers={"Retry-After":"3"}
+        second=Mock();second.status_code=200;second.headers={}
+        with patch.object(extra_sources.requests,"get",side_effect=[first,second]) as get, \
+             patch.object(extra_sources.time,"sleep") as sleep:
+            response=extra_sources.request_with_retry("https://feed.example/rss",attempts=2)
+        self.assertIs(response,second)
+        self.assertEqual(get.call_count,2)
+        sleep.assert_called_once_with(3.0)
+
+    def test_feed_retry_after_over_local_wait_limit_stops(self):
+        response=Mock();response.status_code=429;response.headers={"Retry-After":"9"}
+        with patch.object(extra_sources.requests,"get",return_value=response) as get, \
+             patch.object(extra_sources.time,"sleep") as sleep, \
+             self.assertRaisesRegex(RuntimeError,"8-second"):
+            extra_sources.request_with_retry("https://feed.example/rss",attempts=3)
+        self.assertEqual(get.call_count,1)
+        sleep.assert_not_called()
+
+
 if __name__ == "__main__":
     unittest.main()

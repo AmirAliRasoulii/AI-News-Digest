@@ -290,7 +290,7 @@ def _usage_report():
 
 def _retry_after_seconds(response, attempt):
     headers = getattr(response, "headers", {})
-    if not isinstance(headers, dict):
+    if not hasattr(headers, "get"):
         headers = {}
     raw_ms = headers.get("retry-after-ms")
     raw = headers.get("Retry-After") or headers.get("retry-after")
@@ -320,7 +320,7 @@ def _retry_after_seconds(response, attempt):
 
 def _should_retry_openai(response):
     headers = getattr(response, "headers", {})
-    if isinstance(headers, dict) and str(headers.get("x-should-retry", "")).lower() == "false":
+    if hasattr(headers, "get") and str(headers.get("x-should-retry", "")).lower() == "false":
         return False
     status = getattr(response, "status_code", None)
     if status in {500, 502, 503, 504}:
@@ -647,7 +647,7 @@ def _recover_pending_stories(state, fresh_articles):
             entry["updated_at"] = datetime.now(timezone.utc).isoformat()
             changed = True
             if key in fresh_by_key:
-                evaluation_candidates.append(fresh_by_key[key])
+                evaluation_candidates.append(fresh_by_key.pop(key))
             continue
         pending_stories.append(dict(entry["story"]))
         fresh_by_key.pop(key, None)

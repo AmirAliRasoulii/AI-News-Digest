@@ -1025,5 +1025,18 @@ class DigestTests(unittest.TestCase):
         self.assertNotIn("fake-secret",str(caught.exception))
 
 
+    def test_openai_headers_support_requests_case_insensitive_dict(self):
+        from requests.structures import CaseInsensitiveDict
+        response=make_response({"error":{"code":"rate_limit_exceeded","type":"rate_limit_error"}},
+                               status=429,request_id="req_case_insensitive")
+        response.headers=CaseInsensitiveDict({
+            "Retry-After":"17","x-should-retry":"false","x-request-id":"req_case_insensitive"
+        })
+        with patch.object(digest,"LLM_API_KEY","unit-test-key"):
+            self.assertEqual(digest._retry_after_seconds(response,1),17.0)
+            self.assertFalse(digest._should_retry_openai(response))
+            self.assertIn("request_id=req_case_insensitive",digest._api_error_detail(response))
+
+
 if __name__ == "__main__":
     unittest.main()
