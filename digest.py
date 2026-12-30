@@ -1,7 +1,7 @@
 """
 AI & software news digest. No fixed output-story limit.
 """
-import calendar, difflib, html, json, math, os, re, smtplib, time
+import argparse, calendar, difflib, email.utils, html, json, math, os, re, smtplib, time
 from datetime import datetime, timezone, timedelta
 from email.mime.text import MIMEText
 from urllib.parse import urlsplit, urlunsplit, parse_qsl, urlencode
@@ -63,6 +63,9 @@ LLM_MAX_CALLS_PER_RUN = _positive_int_env("MAX_LLM_CALLS_PER_RUN", 12)
 MAX_CANDIDATES_PER_RUN = _positive_int_env("MAX_CANDIDATES_PER_RUN", 50)
 MAX_CANDIDATES_PER_SOURCE = _positive_int_env("MAX_CANDIDATES_PER_SOURCE", 10)
 RUN_MODE = os.environ.get("RUN_MODE", "preview").strip().lower()
+ACTIVE_MODE = None
+ACTIVE_POST_LIMIT = None
+RUN_METRICS = {}
 DELIVERY_METHOD = os.environ.get("DELIVERY_METHOD", "telegram").lower()
 USER_AGENT = "AI-News-Digest/1.0 (+https://github.com/AmirAliRasoulii/AI-News-Digest)"
 
@@ -135,6 +138,190 @@ def fetch_articles():
             f"(window={LOOKBACK_HOURS}h)"
         )
     return articles
+
+
+def select_candidates_for_budget(articles, max_candidates=None, max_per_source=None):
+    """Select a source-balanced, freshness-aware subset without marking omissions seen."""
+    total_limit = MAX_CANDIDATES_PER_RUN if max_candidates is None else max_candidates
+    source_limit = MAX_CANDIDATES_PER_SOURCE if max_per_source is None else max_per_source
+    if total_limit <= 0 or source_limit <= 0:
+        raise ValueError("candidate budgets must be positive")
+    groups = {}
+    for position, article in enumerate(articles):
+        link = str(article.get("link", ""))
+        parsed = urlsplit(link)
+        host = (parsed.hostname or "unknown").lower()
+        source = str(article.get("source") or host).strip().lower()
+        key = "arxiv" if "arxiv.org" in host else (source or host)
+        groups.setdefault(key, []).append((position, article))
+
+    ordered = {}
+    for key, rows in groups.items():
+        def sort_key(row):
+            position, article = row
+            if article.get("item_kind") == "daily_trend":
+                return (1, 0.0, position)
+            raw = article.get("published")
+            try:
+                parsed_date = datetime.fromisoformat(str(raw).replace("Z", "+00:00"))
+                if parsed_date.tzinfo is None:
+                    parsed_date = parsed_date.replace(tzinfo=timezone.utc)
+                timestamp = parsed_date.timestamp()
+            except (TypeError, ValueError, OverflowError, OSError):
+                timestamp = float("-inf")
+            return (0, -timestamp, position)
+        rows.sort(key=sort_key)
+        ordered[key] = rows[:source_limit]
+
+    selected = []
+    depth = 0
+    keys = list(ordered)
+    while len(selected) < total_limit:
+        added = False
+        for key in keys:
+            rows = ordered[key]
+            if depth < len(rows):
+                selected.append(rows[depth][1])
+                added = True
+                if len(selected) >= total_limit:
+                    break
+        if not added:
+            break
+        depth += 1
+    return selected, len(articles) - len(selected)
+
+
+def _new_run_metrics():
+    return {
+        "post_attempts": 0, "usage_unknown_attempts": 0, "attempts": [],
+        "prompt_tokens": 0, "completion_tokens": 0, "total_tokens": 0,
+        "cached_input_tokens": 0, "reasoning_tokens": 0,
+    }
+
+
+def _record_usage(response_data, batch_number, attempt, status):
+    usage = response_data.get("usage") if isinstance(response_data, dict) else None
+    record = {
+        "batch": batch_number, "attempt": attempt, "status": status,
+        "model": response_data.get("model") if isinstance(response_data, dict) else None,
+    }
+    if not isinstance(usage, dict):
+        RUN_METRICS["usage_unknown_attempts"] += 1
+        record["usage"] = "unknown"
+    else:
+        values = {}
+        for name in ("prompt_tokens", "completion_tokens", "total_tokens"):
+            value = usage.get(name)
+            if isinstance(value, bool) or not isinstance(value, int) or value < 0:
+                RUN_METRICS["usage_unknown_attempts"] += 1
+                record["usage"] = "unknown"
+                break
+            values[name] = value
+        if len(values) == 3:
+            prompt_details = usage.get("prompt_tokens_details") or {}
+            completion_details = usage.get("completion_tokens_details") or {}
+            cached = prompt_details.get("cached_tokens", 0) if isinstance(prompt_details, dict) else 0
+            reasoning = completion_details.get("reasoning_tokens", 0) if isinstance(completion_details, dict) else 0
+            cached = cached if isinstance(cached, int) and not isinstance(cached, bool) and cached >= 0 else 0
+            reasoning = reasoning if isinstance(reasoning, int) and not isinstance(reasoning, bool) and reasoning >= 0 else 0
+            values["cached_input_tokens"] = min(cached, values["prompt_tokens"])
+            values["reasoning_tokens"] = reasoning
+            record["usage"] = values
+            for key, value in values.items():
+                RUN_METRICS[key] = RUN_METRICS.get(key, 0) + value
+        else:
+            record["usage"] = "unknown"
+    RUN_METRICS["attempts"].append(record)
+
+
+def _usage_report():
+    report = {key: value for key, value in RUN_METRICS.items() if key != "attempts"}
+    report["attempts"] = list(RUN_METRICS.get("attempts", []))
+    rates = []
+    for name in ("LLM_INPUT_USD_PER_1M", "LLM_CACHED_INPUT_USD_PER_1M", "LLM_OUTPUT_USD_PER_1M"):
+        raw = os.environ.get(name, "").strip()
+        if not raw:
+            rates.append(None)
+            continue
+        try:
+            rate = float(raw)
+        except ValueError:
+            rates.append(None)
+            continue
+        rates.append(rate if math.isfinite(rate) and rate >= 0 else None)
+    if (
+        len(rates) == 3 and all(rate is not None for rate in rates)
+        and RUN_METRICS.get("usage_unknown_attempts", 0) == 0
+    ):
+        prompt = RUN_METRICS.get("prompt_tokens", 0)
+        cached = min(prompt, RUN_METRICS.get("cached_input_tokens", 0))
+        completion = RUN_METRICS.get("completion_tokens", 0)
+        report["estimated_cost_usd"] = (
+            (prompt-cached)*rates[0] + cached*rates[1] + completion*rates[2]
+        ) / 1_000_000
+    else:
+        report["estimated_cost_usd"] = "unknown"
+    return report
+
+
+def _retry_after_seconds(response, attempt):
+    headers = getattr(response, "headers", {})
+    if not isinstance(headers, dict):
+        headers = {}
+    raw_ms = headers.get("retry-after-ms")
+    raw = headers.get("Retry-After") or headers.get("retry-after")
+    delay = None
+    if raw_ms is not None:
+        try:
+            delay = float(raw_ms) / 1000.0
+        except (TypeError, ValueError):
+            delay = None
+    if delay is None and raw is not None:
+        try:
+            delay = float(raw)
+        except (TypeError, ValueError):
+            try:
+                parsed = email.utils.parsedate_to_datetime(str(raw))
+                if parsed.tzinfo is None:
+                    parsed = parsed.replace(tzinfo=timezone.utc)
+                delay = max(0.0, (parsed - datetime.now(timezone.utc)).total_seconds())
+            except (TypeError, ValueError, OverflowError):
+                delay = None
+    if delay is None:
+        delay = 2 ** attempt
+    if not math.isfinite(delay) or delay < 0 or delay > 60:
+        raise RuntimeError("OpenAI retry delay exceeds the local 60-second wait limit") from None
+    return delay
+
+
+def _should_retry_openai(response):
+    headers = getattr(response, "headers", {})
+    if isinstance(headers, dict) and str(headers.get("x-should-retry", "")).lower() == "false":
+        return False
+    status = getattr(response, "status_code", None)
+    if status in {500, 502, 503, 504}:
+        return True
+    if status != 429:
+        return False
+    try:
+        payload = response.json()
+    except (ValueError, TypeError, AttributeError):
+        return False
+    error = payload.get("error", {}) if isinstance(payload, dict) else {}
+    if not isinstance(error, dict):
+        return False
+    code = str(error.get("code") or "").lower()
+    error_type = str(error.get("type") or "").lower()
+    quota_codes = {
+        "insufficient_quota", "billing_not_active", "credit_balance_exhausted",
+        "api_key_spend_limit_exceeded", "project_spend_limit_exceeded",
+        "organization_spend_limit_exceeded", "organization_usage_limit_exceeded",
+    }
+    if code in quota_codes:
+        return False
+    return code in {"rate_limit_exceeded", "slow_down"} or error_type in {
+        "rate_limit_error", "rate_limit_exceeded",
+    }
 
 
 def _bounded_text(value, limit, fallback=""):
@@ -396,6 +583,7 @@ def summarize_with_llm(articles):
         return [], []
     if LLM_BATCH_SIZE <= 0:
         raise RuntimeError("LLM_BATCH_SIZE must be a positive integer")
+    batch_size = min(LLM_BATCH_SIZE, 5) if ACTIVE_MODE == "preview" else LLM_BATCH_SIZE
     endpoint = f"{base_url}/chat/completions"
     headers = {
         "Authorization": f"Bearer {LLM_API_KEY}",
@@ -403,8 +591,8 @@ def summarize_with_llm(articles):
     }
     selected_stories, processed_links = [], []
 
-    for batch_number, start in enumerate(range(0, len(articles), LLM_BATCH_SIZE), start=1):
-        batch = articles[start:start + LLM_BATCH_SIZE]
+    for batch_number, start in enumerate(range(0, len(articles), batch_size), start=1):
+        batch = articles[start:start + batch_size]
         input_items = [
             {
                 "index": index,
@@ -437,13 +625,58 @@ def summarize_with_llm(articles):
             LLM_REASONING_EFFORT,
         )
 
-        response = requests.post(
-            endpoint,
-            headers=headers,
-            json=payload,
-            timeout=LLM_TIMEOUT_SECONDS,
-            allow_redirects=False,
-        )
+        response = None
+        for attempt in range(1, LLM_MAX_ATTEMPTS + 1):
+            if ACTIVE_POST_LIMIT is not None and RUN_METRICS["post_attempts"] >= ACTIVE_POST_LIMIT:
+                raise RuntimeError("MAX_LLM_CALLS_PER_RUN exhausted; digest is incomplete") from None
+            RUN_METRICS["post_attempts"] += 1
+            try:
+                response = requests.post(
+                    endpoint, headers=headers, json=payload,
+                    timeout=LLM_TIMEOUT_SECONDS, allow_redirects=False,
+                )
+            except requests.exceptions.ConnectTimeout:
+                RUN_METRICS["usage_unknown_attempts"] += 1
+                RUN_METRICS["attempts"].append({
+                    "batch": batch_number, "attempt": attempt,
+                    "status": "connect_timeout", "usage": "unknown",
+                })
+                if attempt >= LLM_MAX_ATTEMPTS:
+                    raise RuntimeError(
+                        f"OpenAI connect timeout; batch={batch_number}; usage=unknown"
+                    ) from None
+                time.sleep(2 ** attempt)
+                continue
+            except requests.exceptions.ReadTimeout:
+                RUN_METRICS["usage_unknown_attempts"] += 1
+                RUN_METRICS["attempts"].append({
+                    "batch": batch_number, "attempt": attempt,
+                    "status": "read_timeout_ambiguous", "usage": "unknown",
+                })
+                raise RuntimeError(
+                    f"OpenAI read timeout is ambiguous; no automatic retry; "
+                    f"batch={batch_number}; usage=unknown"
+                ) from None
+            if getattr(response, "ok", False):
+                try:
+                    response_data = response.json()
+                except (ValueError, TypeError):
+                    response_data = {}
+                _record_usage(response_data, batch_number, attempt, getattr(response, "status_code", None))
+                break
+            try:
+                error_payload = response.json()
+            except (ValueError, TypeError, AttributeError):
+                error_payload = {}
+            _record_usage(error_payload, batch_number, attempt, getattr(response, "status_code", None))
+            if attempt < LLM_MAX_ATTEMPTS and _should_retry_openai(response):
+                delay = _retry_after_seconds(response, attempt)
+                time.sleep(delay)
+                continue
+            response_data = error_payload
+            break
+        if response is None:
+            raise RuntimeError(f"OpenAI request failed before response; batch={batch_number}") from None
         status = getattr(response, "status_code", None)
         if status is not None and 300 <= status < 400:
             raise RuntimeError(
@@ -452,7 +685,6 @@ def summarize_with_llm(articles):
         if not getattr(response, "ok", False):
             detail = _api_error_detail(response, batch_number=batch_number)
             raise RuntimeError(f"OpenAI request failed: {detail}") from None
-        response_data = response.json()
         batch_results = _extract_openai_json(response_data, len(batch))
 
         for result in batch_results:
@@ -690,30 +922,129 @@ def send_email(message):
         server.send_message(msg)
 
 
-def validate_configuration():
-    """Fail early with the names of missing settings, never their values."""
-    required = ["LLM_API_KEY"]
+def validate_configuration(mode="deliver"):
+    """Validate only settings needed by the selected execution mode."""
+    if mode not in {"check-api", "preview", "deliver"}:
+        raise ValueError("mode must be one of: check-api, preview, deliver")
+    if not LLM_API_KEY:
+        raise RuntimeError("LLM_API_KEY is required")
+    if not LLM_MODEL:
+        raise RuntimeError("LLM_MODEL is required")
+    _validate_openai_base_url()
+    if LLM_BATCH_SIZE < 1:
+        raise RuntimeError("LLM_BATCH_SIZE must be at least 1")
+    if mode != "deliver":
+        return
+    required = []
     if DELIVERY_METHOD == "telegram":
         required.extend(["TELEGRAM_BOT_TOKEN", "TELEGRAM_CHAT_ID"])
     elif DELIVERY_METHOD == "email":
         required.extend(["EMAIL_FROM", "EMAIL_TO", "EMAIL_APP_PASSWORD"])
     else:
-        raise ValueError(f"Unknown DELIVERY_METHOD: {DELIVERY_METHOD}")
-
-    missing = [
-        name for name in required
-        if not os.environ.get(name, "").strip()
-    ]
+        raise ValueError("Unknown DELIVERY_METHOD")
+    missing = [name for name in required if not os.environ.get(name, "").strip()]
     if missing:
         raise RuntimeError(
-            "Missing or empty required environment variables: "
-            + ", ".join(missing)
+            "Missing or empty required environment variables: " + ", ".join(missing)
         )
+
+
+def resolve_mode(argv=None):
+    parser = argparse.ArgumentParser(description="AI News Digest")
+    parser.add_argument("--mode", choices=("check-api", "preview", "deliver"))
+    args = parser.parse_args(argv)
+    mode = args.mode or RUN_MODE or "preview"
+    if mode not in {"check-api", "preview", "deliver"}:
+        raise ValueError("RUN_MODE must be check-api, preview, or deliver")
+    return mode
+
+
+def check_openai_api():
     _validate_openai_base_url()
-    if not LLM_MODEL:
-        raise RuntimeError("LLM_MODEL must not be empty")
-    if LLM_BATCH_SIZE < 1:
-        raise RuntimeError("LLM_BATCH_SIZE must be at least 1")
+    if not LLM_API_KEY:
+        raise RuntimeError("LLM_API_KEY is required")
+    response = requests.get(
+        f"{OPENAI_BASE_URL}/models",
+        headers={"Authorization": f"Bearer {LLM_API_KEY}"},
+        timeout=LLM_TIMEOUT_SECONDS,
+        allow_redirects=False,
+    )
+    status = getattr(response, "status_code", None)
+    if status is not None and 300 <= status < 400:
+        raise RuntimeError(f"OpenAI models request redirected (HTTP {status})") from None
+    if not getattr(response, "ok", False):
+        raise RuntimeError(f"OpenAI models endpoint returned HTTP {status or 'unknown'}") from None
+    print("OpenAI /models endpoint is reachable; this does not verify billing or generation access.")
+    return True
+
+
+def main(mode=None):
+    global ACTIVE_MODE, ACTIVE_POST_LIMIT, RUN_METRICS
+    mode = resolve_mode() if mode is None else mode
+    if mode not in {"check-api", "preview", "deliver"}:
+        raise ValueError("mode must be check-api, preview, or deliver")
+    ACTIVE_MODE = mode
+    ACTIVE_POST_LIMIT = (
+        min(LLM_MAX_CALLS_PER_RUN, 2) if mode == "preview" else LLM_MAX_CALLS_PER_RUN
+    )
+    RUN_METRICS = _new_run_metrics()
+    try:
+        validate_configuration(mode)
+        print(
+            f"Run mode={mode}; model={LLM_MODEL}; host=api.openai.com; "
+            f"batch_size={min(LLM_BATCH_SIZE,5) if mode=='preview' else LLM_BATCH_SIZE}; "
+            f"post_limit={ACTIVE_POST_LIMIT}; candidate_limit="
+            f"{min(MAX_CANDIDATES_PER_RUN,10) if mode=='preview' else MAX_CANDIDATES_PER_RUN}"
+        )
+        if mode == "check-api":
+            return check_openai_api()
+
+        all_articles = fetch_articles()
+        all_articles.extend(fetch_all_extra_articles(lookback_hours=LOOKBACK_HOURS))
+        print(f"Fetched {len(all_articles)} total articles/items")
+        fresh = dedupe_against_seen(all_articles)
+        print(f"{len(fresh)} unseen unique candidates after deduplication")
+        candidate_limit = min(MAX_CANDIDATES_PER_RUN, 10) if mode == "preview" else MAX_CANDIDATES_PER_RUN
+        source_limit = min(MAX_CANDIDATES_PER_SOURCE, 10) if mode == "preview" else MAX_CANDIDATES_PER_SOURCE
+        selected, omitted = select_candidates_for_budget(
+            fresh, max_candidates=candidate_limit, max_per_source=source_limit
+        )
+        if omitted:
+            print(f"Candidate budget omitted {omitted} items; omitted items remain unseen.")
+        if not selected:
+            print("No new candidates within the current budget.")
+            return []
+        stories, processed_links = summarize_with_llm(selected)
+        if mode == "preview":
+            print(f"PREVIEW ONLY: {len(stories)} stories selected; no delivery or production state writes.")
+            return stories
+
+        selected_links = {canonicalize_link(story["link"]) for story in stories}
+        rejected_links = [
+            link for link in processed_links
+            if canonicalize_link(link) not in selected_links
+        ]
+        if stories:
+            try:
+                message = format_message(stories)
+                if DELIVERY_METHOD == "telegram":
+                    send_telegram(message)
+                elif DELIVERY_METHOD == "email":
+                    send_email(message)
+                else:
+                    raise ValueError("Unknown DELIVERY_METHOD")
+                print(f"Delivered {len(stories)} selected stories via {DELIVERY_METHOD}")
+            except Exception:
+                update_seen_links(rejected_links)
+                raise
+        else:
+            print("No story met the editorial threshold; delivery stays quiet.")
+        update_seen_links(processed_links)
+        return stories
+    finally:
+        print("LLM usage summary: " + json.dumps(_usage_report(), ensure_ascii=False, sort_keys=True))
+        ACTIVE_MODE = None
+        ACTIVE_POST_LIMIT = None
 
 
 def main():

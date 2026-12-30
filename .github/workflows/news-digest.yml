@@ -58,7 +58,14 @@ jobs:
           LLM_API_KEY: ${{ secrets.LLM_API_KEY }}
           LLM_BASE_URL: ${{ vars.LLM_BASE_URL || 'https://api.openai.com/v1' }}
           LLM_MODEL: ${{ vars.LLM_MODEL }}
-          LLM_BATCH_SIZE: "5"
+          LLM_BATCH_SIZE: ${{ vars.LLM_BATCH_SIZE || '5' }}
+          LLM_MAX_COMPLETION_TOKENS: ${{ vars.LLM_MAX_COMPLETION_TOKENS || '8000' }}
+          LLM_MAX_ATTEMPTS: ${{ vars.LLM_MAX_ATTEMPTS || '2' }}
+          MAX_LLM_CALLS_PER_RUN: ${{ vars.MAX_LLM_CALLS_PER_RUN || '12' }}
+          MAX_CANDIDATES_PER_RUN: ${{ vars.MAX_CANDIDATES_PER_RUN || '50' }}
+          MAX_CANDIDATES_PER_SOURCE: ${{ vars.MAX_CANDIDATES_PER_SOURCE || '10' }}
+          LLM_TIMEOUT_SECONDS: ${{ vars.LLM_TIMEOUT_SECONDS || '120' }}
+          LLM_REASONING_EFFORT: ${{ vars.LLM_REASONING_EFFORT }}
           MIN_IMPORTANCE_SCORE: "7.0"
           LOOKBACK_HOURS: "12"
           DELIVERY_METHOD: telegram

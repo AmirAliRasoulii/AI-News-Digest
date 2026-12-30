@@ -4,6 +4,7 @@ import tempfile
 import unittest
 from datetime import datetime, timezone
 from unittest.mock import Mock, patch
+from urllib.parse import urlsplit
 
 import digest
 import extra_sources
@@ -601,6 +602,124 @@ class DigestTests(unittest.TestCase):
              self.assertRaises(RuntimeError):
             digest.validate_configuration()
         post.assert_not_called()
+
+
+    def test_select_candidates_round_robins_sources_and_groups_arxiv(self):
+        rows=[]
+        for i in range(392):
+            rows.append({"title":f"arxiv {i}","link":f"https://arxiv.org/abs/{i}",
+                         "source":"arXiv cs.AI","published":f"2026-12-30T{i%24:02d}:00:00+00:00"})
+        for source in ("TechCrunch","The Verge","InfoQ","HuggingFace"):
+            for i in range(10):
+                rows.append({"title":f"{source} {i}","link":f"https://{source.lower()}.example/{i}",
+                             "source":source,"published":f"2026-12-30T{i:02d}:00:00+00:00"})
+        selected,omitted=digest.select_candidates_for_budget(rows,50,10)
+        self.assertEqual(len(selected),50)
+        self.assertEqual(omitted,len(rows)-50)
+        self.assertGreater(sum("arxiv.org" in x["link"] for x in selected),0)
+        self.assertGreater(sum("techcrunch" in x["link"] for x in selected),0)
+        counts={}
+        for x in selected:
+            host=urlsplit(x["link"]).hostname
+            key="arxiv" if "arxiv.org" in host else x["source"]
+            counts[key]=counts.get(key,0)+1
+        self.assertTrue(all(v<=10 for v in counts.values()))
+
+    def test_preview_caps_433_candidates_and_two_posts_without_delivery_or_state_write(self):
+        import hashlib
+        with tempfile.TemporaryDirectory() as directory:
+            seen=os.path.join(directory,"seen.json")
+            state=os.path.join(directory,"llm_state.json")
+            with open(seen,"wb") as f:f.write(b'[{"link":"https://old.example","seen_at":"2026-12-30T00:00:00+00:00"}]')
+            with open(state,"wb") as f:f.write(b'{"version":1,"entries":{}}')
+            before=(open(seen,"rb").read(),open(state,"rb").read())
+            articles=[{"title":f"Item {i}","link":f"https://source{i%20}.example/{i}",
+                       "source":f"Source {i%20}","excerpt":"x","published":"2026-12-30T10:00:00+00:00"} for i in range(433)]
+            calls=[]
+            def fake_post(url,**kwargs):
+                submitted=json.loads(kwargs["json"]["messages"][1]["content"].split("\n",1)[1])
+                calls.append(submitted)
+                return make_response(make_completion([make_item(i,keep=True) for i in range(len(submitted))]))
+            with patch.object(digest,"SEEN_FILE",seen),patch.object(digest,"LLM_API_KEY","unit-test-key"), \
+                 patch.object(digest,"LLM_MODEL","unit-test-model"),patch.object(digest,"LLM_BASE_URL","https://api.openai.com/v1"), \
+                 patch.object(digest,"MAX_CANDIDATES_PER_RUN",50),patch.object(digest,"MAX_CANDIDATES_PER_SOURCE",10), \
+                 patch.object(digest,"LLM_MAX_CALLS_PER_RUN",12),patch.object(digest,"LLM_BATCH_SIZE",5), \
+                 patch.object(digest,"fetch_articles",return_value=articles),patch.object(digest,"fetch_all_extra_articles",return_value=[]), \
+                 patch.object(digest.requests,"post",side_effect=fake_post), \
+                 patch.object(digest,"send_telegram",side_effect=AssertionError("preview must not send")), \
+                 patch.object(digest,"send_email",side_effect=AssertionError("preview must not send")):
+                digest.main("preview")
+            after=(open(seen,"rb").read(),open(state,"rb").read())
+            self.assertEqual(before,after)
+            self.assertLessEqual(sum(map(len,calls)),10)
+            self.assertLessEqual(len(calls),2)
+
+    def test_check_api_only_performs_one_models_get(self):
+        response=Mock();response.status_code=200;response.ok=True
+        with patch.object(digest,"LLM_API_KEY","unit-test-key"), \
+             patch.object(digest,"LLM_MODEL","unit-test-model"), \
+             patch.object(digest,"LLM_BASE_URL","https://api.openai.com/v1"), \
+             patch.object(digest.requests,"get",return_value=response) as get, \
+             patch.object(digest.requests,"post",side_effect=AssertionError("POST forbidden")), \
+             patch.object(digest,"fetch_articles",side_effect=AssertionError("feed forbidden")), \
+             patch.object(digest,"fetch_all_extra_articles",side_effect=AssertionError("feed forbidden")):
+            self.assertTrue(digest.main("check-api"))
+        self.assertEqual(get.call_count,1)
+        self.assertEqual(get.call_args.args[0],"https://api.openai.com/v1/models")
+        self.assertIs(get.call_args.kwargs["allow_redirects"],False)
+
+    def test_openai_retry_budget_is_shared_across_batches(self):
+        candidate={"title":"Test","link":"https://example.com/a","source":"Test","excerpt":"","published":""}
+        transient=make_response({"error":{"code":"rate_limit_exceeded","type":"rate_limit_error"}},status=429)
+        success=make_response(make_completion([make_item(0)]))
+        post=Mock(side_effect=[transient,success,success])
+        with patch.object(digest,"LLM_API_KEY","unit-test-key"),patch.object(digest,"LLM_MODEL","unit-test-model"), \
+             patch.object(digest,"LLM_BASE_URL","https://api.openai.com/v1"),patch.object(digest,"LLM_BATCH_SIZE",1), \
+             patch.object(digest,"LLM_MAX_ATTEMPTS",2),patch.object(digest,"ACTIVE_POST_LIMIT",2), \
+             patch.object(digest,"RUN_METRICS",digest._new_run_metrics()),patch.object(digest.requests,"post",post), \
+             patch.object(digest.time,"sleep"):
+            with self.assertRaisesRegex(RuntimeError,"exhausted"):
+                digest.summarize_with_llm([candidate,dict(candidate,link="https://example.com/b")])
+        self.assertEqual(post.call_count,2)
+
+    def test_quota_429_is_not_retried_and_usage_unknown_is_not_zero(self):
+        candidate={"title":"Test","link":"https://example.com/a","source":"Test","excerpt":"","published":""}
+        quota=make_response({"error":{"code":"insufficient_quota","type":"insufficient_quota"}},status=429)
+        post=Mock(return_value=quota)
+        metrics=digest._new_run_metrics()
+        with patch.object(digest,"LLM_API_KEY","unit-test-key"),patch.object(digest,"LLM_MODEL","unit-test-model"), \
+             patch.object(digest,"LLM_BASE_URL","https://api.openai.com/v1"),patch.object(digest.requests,"post",post), \
+             patch.object(digest,"RUN_METRICS",metrics),patch.object(digest.time,"sleep"):
+            with self.assertRaises(RuntimeError):digest.summarize_with_llm([candidate])
+        self.assertEqual(post.call_count,1)
+        self.assertEqual(metrics["usage_unknown_attempts"],1)
+
+    def test_connect_timeout_retry_read_timeout_no_retry(self):
+        candidate={"title":"Test","link":"https://example.com/a","source":"Test","excerpt":"","published":""}
+        ok=make_response(make_completion([make_item(0)]))
+        post=Mock(side_effect=[__import__("requests").exceptions.ConnectTimeout(),ok])
+        with patch.object(digest,"LLM_API_KEY","unit-test-key"),patch.object(digest,"LLM_MODEL","unit-test-model"), \
+             patch.object(digest,"LLM_BASE_URL","https://api.openai.com/v1"),patch.object(digest.requests,"post",post), \
+             patch.object(digest,"RUN_METRICS",digest._new_run_metrics()),patch.object(digest.time,"sleep"):
+            digest.summarize_with_llm([candidate])
+        self.assertEqual(post.call_count,2)
+        post=Mock(side_effect=__import__("requests").exceptions.ReadTimeout())
+        with patch.object(digest,"LLM_API_KEY","unit-test-key"),patch.object(digest,"LLM_MODEL","unit-test-model"), \
+             patch.object(digest,"LLM_BASE_URL","https://api.openai.com/v1"),patch.object(digest.requests,"post",post), \
+             patch.object(digest,"RUN_METRICS",digest._new_run_metrics()):
+            with self.assertRaisesRegex(RuntimeError,"ambiguous"):digest.summarize_with_llm([candidate])
+        self.assertEqual(post.call_count,1)
+
+    def test_feed_403_and_404_are_not_retried(self):
+        import requests
+        for status in (403,404):
+            response=Mock();response.status_code=status
+            response.raise_for_status.side_effect=requests.HTTPError(f"HTTP {status}")
+            with patch.object(extra_sources.requests,"get",return_value=response) as get, \
+                 patch.object(extra_sources.time,"sleep") as sleep, self.assertRaises(requests.HTTPError):
+                extra_sources.request_with_retry("https://feed.example/rss")
+            self.assertEqual(get.call_count,1)
+            sleep.assert_not_called()
 
 
 if __name__ == "__main__":
