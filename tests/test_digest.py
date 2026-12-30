@@ -19,6 +19,7 @@ def make_item(index, *, keep=False, **overrides):
         "technical_depth_score": 8.0 if keep else 1.0, "confidence": 90,
         "personal_reason_fa": "مرتبط با مهندسی نرم‌افزار" if keep else "",
         "category": "Developer Tools", "title_fa": f"خبر {index}" if keep else "",
+        "entity_context_fa": "نمونه معرفی ابزار" if keep else "",
         "summary_fa": "خلاصه معتبر آزمایشی" if keep else "",
         "why_it_matters_fa": "اهمیت کاربردی" if keep else "",
         "technical_note_fa": "نکته فنی" if keep else "",
@@ -132,6 +133,9 @@ class DigestTests(unittest.TestCase):
         self.assertEqual([x["title"] for x in stories],["خبر 3","خبر 0"])
         self.assertTrue(stories[1]["exceptional_selection"])
         self.assertEqual(stories[1]["selection_reason"],"اثر عملی مشخص")
+        for key in ("entity_context", "summary", "why_it_matters", "technical_note", "developer_value", "personal_reason"):
+            self.assertEqual(stories[1][key], "")
+        self.assertEqual(stories[0]["entity_context"], "نمونه معرفی ابزار")
         self.assertFalse(stories[0]["exceptional_selection"])
         self.assertEqual(len(processed),5)
     def test_personalized_score_and_global_impact_are_preserved(self):
@@ -304,6 +308,7 @@ class DigestTests(unittest.TestCase):
             "در اولین استفاده از مخفف جدید", "چه مسئله‌ای را حل می‌کند و سازوکار اصلی‌اش چیست",
             "چه توانایی یا مسئله‌ای را می‌سنجد", "SWE-bench", "KV cache",
             "تعریف عمومی و مطمئن یک اصطلاح", "اگر تعریفی را نمی‌دانی حدس نزن",
+            "entity_context_fa", "چه ورودی می‌گیرد و چه خروجی", "صرفاً تیتر و امتیاز",
         ):
             with self.subTest(cue=cue):
                 self.assertIn(cue, prompt)
@@ -336,23 +341,43 @@ class DigestTests(unittest.TestCase):
         self.assertEqual(digest.format_message([]), "")
         self.assertEqual(digest.chunk_message_with_story_indices([]), [])
 
-    def test_format_message_marks_exceptional_borderline_story(self):
-        message = digest.format_message([{
-            "title": "خبر استثنایی",
-            "source": "منبع",
-            "summary": "خلاصه",
-            "why_it_matters": "اهمیت",
-            "technical_note": "",
-            "developer_value": "کاربرد",
-            "importance_score": 6.8,
-            "confidence": 90,
-            "exceptional_selection": True,
-            "selection_reason": "اثر عملی مشخص",
-            "evidence_type": "verified_source",
-            "link": "https://example.com/story",
-        }])
-        self.assertIn("انتخاب ویژه", message)
-        self.assertIn("اثر عملی مشخص", message)
+    def test_format_message_compact_borderline_story_has_only_title_and_score(self):
+        for score in (6.0, 6.8, 6.99):
+            with self.subTest(score=score):
+                story = {
+                    "title": "خبر استثنایی", "original_title": "Original title",
+                    "source": "منبع خصوصی نمونه", "entity_context": "خود ابزار",
+                    "summary": "خلاصه", "why_it_matters": "اهمیت",
+                    "technical_note": "جزئیات فنی", "developer_value": "کاربرد",
+                    "importance_score": score, "confidence": 90,
+                    "exceptional_selection": True, "selection_reason": "اثر عملی مشخص",
+                    "evidence_type": "community_unverified",
+                    "link": "https://example.com/story",
+                }
+                message = digest.format_message([story])
+                visible = message.translate(str.maketrans("", "", "\u200e\u200f\u2066\u2067\u2068\u2069"))
+                self.assertEqual(visible, f"<b>1. خبر استثنایی</b> — {score:g}/10")
+                chunks = digest.chunk_message_with_story_indices([story])
+                self.assertEqual(chunks, [(message, [0])])
+                self.assertNotIn("https://", message)
+                self.assertNotIn("اثر عملی مشخص", message)
+
+    def test_format_message_full_score7_explains_tool_before_the_news(self):
+        story = {
+            "title": "ابزار جدید", "entity_context": "این ابزار تحلیل وابستگی‌های نرم‌افزار است.",
+            "summary": "نسخه جدید منتشر شده", "why_it_matters": "اهمیت",
+            "technical_note": "جزئیات فنی", "developer_value": "کاربرد",
+            "importance_score": 7.0, "source": "GitHub",
+            "link": "https://github.com/example/tool",
+        }
+        message = digest.format_message([story])
+        self.assertIn("این چیست و چه کاری انجام می‌دهد؟", message)
+        self.assertIn("این ابزار تحلیل وابستگی‌های نرم‌افزار است.", message)
+        self.assertLess(message.index("این ابزار تحلیل"), message.index("نسخه جدید منتشر شده"))
+        self.assertIn("مشاهده منبع", message)
+        self.assertIn("جزئیات فنی", message)
+        without_context = digest.format_message([{**story, "entity_context": ""}])
+        self.assertNotIn("این چیست و چه کاری انجام می‌دهد؟", without_context)
 
     def test_format_message_omits_empty_technical_note(self):
         message = digest.format_message([{

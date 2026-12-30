@@ -11,11 +11,11 @@ EVIDENCE_TYPES = (
 )
 STRING_FIELDS = (
     "selection_reason_fa", "personal_reason_fa", "category", "title_fa",
-    "summary_fa", "why_it_matters_fa", "technical_note_fa",
+    "entity_context_fa", "summary_fa", "why_it_matters_fa", "technical_note_fa",
     "developer_value_fa", "evidence_type",
 )
 EXPLANATION_FIELDS = (
-    "title_fa", "summary_fa", "why_it_matters_fa",
+    "title_fa", "entity_context_fa", "summary_fa", "why_it_matters_fa",
     "technical_note_fa", "developer_value_fa", "personal_reason_fa",
 )
 NUMBER_FIELDS = (
@@ -34,6 +34,7 @@ ITEM_PROPERTIES = {
     "personal_reason_fa": {"type": "string"},
     "category": {"type": "string"},
     "title_fa": {"type": "string"},
+    "entity_context_fa": {"type": "string"},
     "summary_fa": {"type": "string"},
     "why_it_matters_fa": {"type": "string"},
     "technical_note_fa": {"type": "string"},
