@@ -10,23 +10,25 @@ EVIDENCE_TYPES = (
     "product_launch",
 )
 STRING_FIELDS = (
-    "selection_reason_fa", "personal_reason_fa", "category", "title_fa",
+    "personal_reason_fa", "category", "title_fa",
     "entity_context_fa", "summary_fa", "why_it_matters_fa", "technical_note_fa",
-    "developer_value_fa", "evidence_type",
+    "developer_value_fa", "selection_reason_fa", "evidence_type",
 )
 EXPLANATION_FIELDS = (
     "title_fa", "entity_context_fa", "summary_fa", "why_it_matters_fa",
     "technical_note_fa", "developer_value_fa", "personal_reason_fa",
+    "selection_reason_fa",
+)
+FULL_BRIEF_REQUIRED_FIELDS = (
+    "title_fa", "summary_fa", "why_it_matters_fa", "developer_value_fa",
 )
 NUMBER_FIELDS = (
     "importance_score", "industry_impact_score", "technical_depth_score", "confidence",
 )
-BOOLEAN_FIELDS = ("keep", "exceptional")
+BOOLEAN_FIELDS = ("keep",)
 ITEM_PROPERTIES = {
     "index": {"type": "integer"},
     "keep": {"type": "boolean"},
-    "exceptional": {"type": "boolean"},
-    "selection_reason_fa": {"type": "string"},
     "importance_score": {"type": "number"},
     "industry_impact_score": {"type": "number"},
     "technical_depth_score": {"type": "number"},
@@ -39,6 +41,7 @@ ITEM_PROPERTIES = {
     "why_it_matters_fa": {"type": "string"},
     "technical_note_fa": {"type": "string"},
     "developer_value_fa": {"type": "string"},
+    "selection_reason_fa": {"type": "string"},
     "evidence_type": {"type": "string", "enum": list(EVIDENCE_TYPES)},
 }
 DIGEST_RESPONSE_FORMAT = {
@@ -89,8 +92,7 @@ def build_chat_payload(model, system_prompt, user_prompt, max_completion_tokens,
     return payload
 
 
-def validate_items(items, expected_count, min_importance_score=7.0,
-                   review_floor_score=6.0):
+def validate_items(items, expected_count, min_importance_score=6.0):
     if not isinstance(items, list):
         raise ValueError("LLM JSON contract: items must be an array")
     if len(items) != expected_count:
@@ -136,40 +138,36 @@ def validate_items(items, expected_count, min_importance_score=7.0,
             raise ValueError("LLM JSON contract: confidence must be between 0 and 100")
         if item["evidence_type"] not in EVIDENCE_TYPES:
             raise ValueError("LLM JSON contract: evidence_type is not supported")
-        score, keep, exceptional = (
-            item["importance_score"], item["keep"], item["exceptional"]
-        )
+        score, keep = item["importance_score"], item["keep"]
         if not keep:
-            if exceptional or item["selection_reason_fa"]:
-                raise ValueError(
-                    "LLM JSON contract: rejected items require exceptional=false "
-                    "and an empty selection_reason_fa"
-                )
             if any(item[field] for field in EXPLANATION_FIELDS):
                 raise ValueError(
                     "LLM JSON contract: rejected items must not contain generated explanations"
                 )
-        elif score >= min_importance_score:
-            if exceptional or item["selection_reason_fa"]:
-                raise ValueError(
-                    "LLM JSON contract: standard selections cannot be exceptional"
-                )
-        elif review_floor_score <= score < min_importance_score:
-            if not exceptional or not item["selection_reason_fa"].strip():
-                raise ValueError(
-                    "LLM JSON contract: borderline selections require an explicit exception reason"
-                )
         else:
-            raise ValueError(
-                "LLM JSON contract: items below the exceptional review floor cannot be kept"
-            )
+            if score < min_importance_score:
+                raise ValueError(
+                    "LLM JSON contract: items below the minimum importance score cannot be kept"
+                )
+            if any(not item[field].strip() for field in FULL_BRIEF_REQUIRED_FIELDS):
+                raise ValueError(
+                    "LLM JSON contract: selected items require a full brief"
+                )
+            reason = item["selection_reason_fa"].strip()
+            if score < 7 and len(reason) < 20:
+                raise ValueError(
+                    "LLM JSON contract: items below 7 require a specific selection rationale"
+                )
+            if score >= 7 and reason:
+                raise ValueError(
+                    "LLM JSON contract: selection rationale is reserved for scores below 7"
+                )
     if set(indexed) != set(range(expected_count)):
         raise ValueError("LLM JSON contract: item indexes must be exactly 0..N-1")
     return [indexed[index] for index in range(expected_count)]
 
 
-def extract_items(response_data, expected_count, min_importance_score=7.0,
-                  review_floor_score=6.0):
+def extract_items(response_data, expected_count, min_importance_score=6.0):
     if not isinstance(response_data, dict):
         raise ValueError("OpenAI response must be a JSON object")
     choices = response_data.get("choices")
@@ -210,5 +208,4 @@ def extract_items(response_data, expected_count, min_importance_score=7.0,
         parsed["items"],
         expected_count,
         min_importance_score=min_importance_score,
-        review_floor_score=review_floor_score,
     )
