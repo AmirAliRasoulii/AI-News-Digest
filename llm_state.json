@@ -264,6 +264,40 @@
       "story": null,
       "updated_at": "2026-12-30T17:14:41.242104+00:00"
     },
+    "24298949f1e6504f24b67ca44b93103baf8e951e524af64010f0b31fd9cb8980": {
+      "canonical_link": "https://github.com/yushui2022/Moltskin-Browser",
+      "created_at": "2026-12-30T17:33:50.546117+00:00",
+      "decision": {
+        "category": "Developer Tools",
+        "confidence": 65,
+        "developer_value_fa": "",
+        "evidence_type": "community_unverified",
+        "exceptional": false,
+        "importance_score": 5.6,
+        "index": 1,
+        "industry_impact_score": 4.8,
+        "keep": false,
+        "personal_reason_fa": "",
+        "selection_reason_fa": "",
+        "summary_fa": "",
+        "technical_depth_score": 2.0,
+        "technical_note_fa": "",
+        "title_fa": "",
+        "why_it_matters_fa": ""
+      },
+      "fingerprint": "804fee1c0c15d995fd76756ccf27af1fe2e3b40b3760db1cafaa00c990384fb0",
+      "input": {
+        "excerpt": "Open-source anti-detect fingerprint browser built on patched Chromium — isolated profiles, proxies & local runtime for AI agents (Claude, GPT/Codex, Antigravity & MCP). Language: Python. Stars: 2,684. Daily trending snapshot: currently popular on GitHub; this does not mean the repository was newly created.",
+        "item_kind": "daily_trend",
+        "link": "https://github.com/yushui2022/Moltskin-Browser",
+        "published": "",
+        "source": "GitHub Trending (Daily)",
+        "title": "GitHub Trending: yushui2022 / Moltskin-Browser"
+      },
+      "status": "rejected",
+      "story": null,
+      "updated_at": "2026-12-30T17:33:50.546117+00:00"
+    },
     "28f059de92a49474846232687383e4f83adff004c78b30b0b2c019f357cb67b4": {
       "canonical_link": "https://arxiv.org/abs/2612.42643",
       "created_at": "2026-12-30T17:13:43.501965+00:00",
@@ -494,6 +528,40 @@
       "story": null,
       "updated_at": "2026-12-30T17:15:11.422328+00:00"
     },
+    "3d555aef275b17438b3f07092e1bace01a4ab0b765e4fba50a6fa4bc6f740ba3": {
+      "canonical_link": "https://trinkle23897.github.io/beating-neural-nets",
+      "created_at": "2026-12-30T17:33:50.546117+00:00",
+      "decision": {
+        "category": "AI Research",
+        "confidence": 90,
+        "developer_value_fa": "",
+        "evidence_type": "community_unverified",
+        "exceptional": false,
+        "importance_score": 3.8,
+        "index": 2,
+        "industry_impact_score": 3.5,
+        "keep": false,
+        "personal_reason_fa": "",
+        "selection_reason_fa": "",
+        "summary_fa": "",
+        "technical_depth_score": 1.0,
+        "technical_note_fa": "",
+        "title_fa": "",
+        "why_it_matters_fa": ""
+      },
+      "fingerprint": "a6ac559d1ff251158d01bb7d77411261def585c6ee5ef3f19b51c84d79bbe9f8",
+      "input": {
+        "excerpt": "Article URL: https://trinkle23897.github.io/beating-neural-nets/ Comments URL: https://news.ycombinator.com/item?id=51115249 Points: 250 # Comments: 84",
+        "item_kind": "news",
+        "link": "https://trinkle23897.github.io/beating-neural-nets/",
+        "published": "2026-12-30T06:35:19+00:00",
+        "source": "Hacker News: Front Page",
+        "title": "Beating Neural Nets with Code"
+      },
+      "status": "rejected",
+      "story": null,
+      "updated_at": "2026-12-30T17:33:50.546117+00:00"
+    },
     "450bb3bb174412c00cac9bf72990a67e5f2092bf33bcf880bd8e976b85d3902c": {
       "canonical_link": "https://the-decoder.com/anthropic-limits-zero-data-retention-for-businesses-using-claude-opus-5-6",
       "created_at": "2026-12-30T17:15:32.089661+00:00",
@@ -547,6 +615,60 @@
         "why_it_matters": "این تغییر می‌تواند فرض‌های قبلی تیم‌ها درباره نگه‌داری داده در استفاده سازمانی از Claude Opus 5.6 را عوض کند. اگر سامانه‌ای داده حساس می‌فرستد، باید شرایط نگه‌داری و تعهدات حریم خصوصی ارائه‌دهنده را دوباره بررسی کرد."
       },
       "updated_at": "2026-12-30T17:16:16.179831+00:00"
+    },
+    "4919f8c84c8b3ace8436efe049ab48e4b3a73bedf99734985a8be5f600b00efc": {
+      "canonical_link": "https://github.com/physicsdolphin/nv-uefi-unlocker",
+      "created_at": "2026-12-30T17:33:40.278238+00:00",
+      "decision": {
+        "category": "Security",
+        "confidence": 52,
+        "developer_value_fa": "برای کار روی امنیت firmware یا قابلیت‌های GPU، مخزن را به‌عنوان نمونه‌ای برای بررسی مرز اعتماد در زنجیره بوت دنبال کنید؛ روی سخت‌افزار اصلی، ادعای سازگاری را بدون ارزیابی ریسک و امکان بازیابی firmware مبنای اجرا قرار ندهید.",
+        "evidence_type": "community_unverified",
+        "exceptional": true,
+        "importance_score": 6.4,
+        "index": 3,
+        "industry_impact_score": 4.8,
+        "keep": true,
+        "personal_reason_fa": "",
+        "selection_reason_fa": "پروژه‌ای تخصصی در مرز امنیت firmware و سخت‌افزار GPU است؛ حتی بدون اثر عمومی گسترده، رویکرد UEFI آن برای مهندسان firmware و پژوهشگران امنیت ارزش بررسی دارد.",
+        "summary_fa": "پروژه متن‌باز Rust به نام nv-uefi-unlocker ادعا می‌کند با کدی که پیش از بارگذاری سیستم‌عامل در مسیر بوت UEFI اجرا می‌شود، قابلیت‌هایی از GPUهای NVIDIA را باز می‌کند. توضیح پروژه از زنجیره‌ای در سطح firmware نام می‌برد، اما جزئیات فنی کامل یا ارزیابی مستقل در ورودی وجود ندارد. مخزن در فهرست روزانه GitHub Trending دیده شده است؛ این فقط نشانه محبوبیت فعلی است و انتشار تازه پروژه را ثابت نمی‌کند.",
+        "technical_depth_score": 4.6,
+        "technical_note_fa": "UEFI بخشی از فرایند بوت است که پیش از اجرای سیستم‌عامل، سخت‌افزار را آماده می‌کند؛ اجرای کد در این مرحله می‌تواند بر وضعیت دستگاه اثر بگذارد. ورودی به اجزایی از زنجیره firmware اشاره می‌کند، اما کارکرد دقیق آن‌ها را توضیح نمی‌دهد؛ همچنین سازگاری با بیشتر کارت‌های RTX 20، 30، 40 و GTX 16 صرفاً ادعای پروژه است.",
+        "title_fa": "nv-uefi-unlocker سراغ بازکردن قابلیت‌های GPU انویدیا از مسیر UEFI می‌رود",
+        "why_it_matters_fa": "این پروژه نمونه‌ای از اثرگذاری کد پیش از راه‌اندازی سیستم‌عامل بر رفتار GPU است؛ موضوعی مرتبط با امنیت بوت، firmware و قابلیت‌های سخت‌افزاری محدودشده. ادعای سازگاری و ایمنی آن تأیید مستقل نشده و دست‌کاری firmware می‌تواند ریسک عملیاتی ایجاد کند."
+      },
+      "fingerprint": "554cf8bcb8a8ea3d329de50020e21c256c683f40a1e22a681b84eb56a446f153",
+      "input": {
+        "excerpt": "UEFI pre-driver NVIDIA GPU unlocker ( SS+rebar+TPC etc.) for Windows Linux Hackintosh and all EFI-bootable system (Rust): SEC2 scrubber -> FWSEC/WPR2 -> signed Booter -> general-purpose arbitrary-PLM-attack falcgen-payload. Verified on most RTX 20 30 40 & GTX 16 Series. Language: Rust. Stars: 5,531. Daily trending snapshot: currently popular on GitHub; this does not mean the repository was newly created.",
+        "item_kind": "daily_trend",
+        "link": "https://github.com/physicsdolphin/nv-uefi-unlocker",
+        "published": "",
+        "source": "GitHub Trending (Daily)",
+        "title": "GitHub Trending: physicsdolphin / nv-uefi-unlocker"
+      },
+      "status": "delivered",
+      "story": {
+        "category": "Security",
+        "confidence": 52,
+        "developer_value": "برای کار روی امنیت firmware یا قابلیت‌های GPU، مخزن را به‌عنوان نمونه‌ای برای بررسی مرز اعتماد در زنجیره بوت دنبال کنید؛ روی سخت‌افزار اصلی، ادعای سازگاری را بدون ارزیابی ریسک و امکان بازیابی firmware مبنای اجرا قرار ندهید.",
+        "evidence_type": "community_unverified",
+        "exceptional_selection": true,
+        "importance_score": 6.4,
+        "industry_impact_score": 4.8,
+        "item_kind": "daily_trend",
+        "link": "https://github.com/physicsdolphin/nv-uefi-unlocker",
+        "original_title": "GitHub Trending: physicsdolphin / nv-uefi-unlocker",
+        "personal_reason": "",
+        "published": "",
+        "selection_reason": "پروژه‌ای تخصصی در مرز امنیت firmware و سخت‌افزار GPU است؛ حتی بدون اثر عمومی گسترده، رویکرد UEFI آن برای مهندسان firmware و پژوهشگران امنیت ارزش بررسی دارد.",
+        "source": "GitHub Trending (Daily)",
+        "summary": "پروژه متن‌باز Rust به نام nv-uefi-unlocker ادعا می‌کند با کدی که پیش از بارگذاری سیستم‌عامل در مسیر بوت UEFI اجرا می‌شود، قابلیت‌هایی از GPUهای NVIDIA را باز می‌کند. توضیح پروژه از زنجیره‌ای در سطح firmware نام می‌برد، اما جزئیات فنی کامل یا ارزیابی مستقل در ورودی وجود ندارد. مخزن در فهرست روزانه GitHub Trending دیده شده است؛ این فقط نشانه محبوبیت فعلی است و انتشار تازه پروژه را ثابت نمی‌کند.",
+        "technical_depth_score": 4.6,
+        "technical_note": "UEFI بخشی از فرایند بوت است که پیش از اجرای سیستم‌عامل، سخت‌افزار را آماده می‌کند؛ اجرای کد در این مرحله می‌تواند بر وضعیت دستگاه اثر بگذارد. ورودی به اجزایی از زنجیره firmware اشاره می‌کند، اما کارکرد دقیق آن‌ها را توضیح نمی‌دهد؛ همچنین سازگاری با بیشتر کارت‌های RTX 20، 30، 40 و GTX 16 صرفاً ادعای پروژه است.",
+        "title": "nv-uefi-unlocker سراغ بازکردن قابلیت‌های GPU انویدیا از مسیر UEFI می‌رود",
+        "why_it_matters": "این پروژه نمونه‌ای از اثرگذاری کد پیش از راه‌اندازی سیستم‌عامل بر رفتار GPU است؛ موضوعی مرتبط با امنیت بوت، firmware و قابلیت‌های سخت‌افزاری محدودشده. ادعای سازگاری و ایمنی آن تأیید مستقل نشده و دست‌کاری firmware می‌تواند ریسک عملیاتی ایجاد کند."
+      },
+      "updated_at": "2026-12-30T17:33:52.405252+00:00"
     },
     "52f4c58fbc8ddcbb515b9268905ed280b32efb4b999c7899358a707daf96a7eb": {
       "canonical_link": "https://thenewstack.io/no-claude-license-mitnc",
@@ -636,6 +758,74 @@
       "story": null,
       "updated_at": "2026-12-30T17:13:43.501965+00:00"
     },
+    "542cfd84c15b0480e40caddde0a9e2b163d5948100370038a9a30871a111687e": {
+      "canonical_link": "https://media.ccc.de/v/40c3-3767-fingerprinting-the-terminally-online-lies-damned-lies-and-term-xterm-256color",
+      "created_at": "2026-12-30T17:33:40.278238+00:00",
+      "decision": {
+        "category": "Security",
+        "confidence": 35,
+        "developer_value_fa": "",
+        "evidence_type": "verified_source",
+        "exceptional": false,
+        "importance_score": 5.2,
+        "index": 0,
+        "industry_impact_score": 3.8,
+        "keep": false,
+        "personal_reason_fa": "",
+        "selection_reason_fa": "",
+        "summary_fa": "",
+        "technical_depth_score": 1.5,
+        "technical_note_fa": "",
+        "title_fa": "",
+        "why_it_matters_fa": ""
+      },
+      "fingerprint": "b761adf7b58092147282f9e2e878cad7f0ce08ff63552a664e51e1d356712a64",
+      "input": {
+        "excerpt": "Article URL: https://media.ccc.de/v/40c3-3767-fingerprinting-the-terminally-online-lies-damned-lies-and-term-xterm-256color Comments URL: https://news.ycombinator.com/item?id=51118740 Points: 104 # Comments: 27",
+        "item_kind": "news",
+        "link": "https://media.ccc.de/v/40c3-3767-fingerprinting-the-terminally-online-lies-damned-lies-and-term-xterm-256color",
+        "published": "2026-12-30T13:37:33+00:00",
+        "source": "Hacker News: Front Page",
+        "title": "Fingerprinting the Terminally Online: Lies, Damned Lies, and Term=Xterm-256color [video]"
+      },
+      "status": "rejected",
+      "story": null,
+      "updated_at": "2026-12-30T17:33:40.278238+00:00"
+    },
+    "54e380685f014aa0f6c9952bc821ebce82274704d99ed486ba50d902f101bbf5": {
+      "canonical_link": "https://www.adriankrebs.ch/blog/holiday-shutdowns",
+      "created_at": "2026-12-30T17:33:40.278238+00:00",
+      "decision": {
+        "category": "Security",
+        "confidence": 38,
+        "developer_value_fa": "",
+        "evidence_type": "community_unverified",
+        "exceptional": false,
+        "importance_score": 4.8,
+        "index": 4,
+        "industry_impact_score": 3.7,
+        "keep": false,
+        "personal_reason_fa": "",
+        "selection_reason_fa": "",
+        "summary_fa": "",
+        "technical_depth_score": 1.5,
+        "technical_note_fa": "",
+        "title_fa": "",
+        "why_it_matters_fa": ""
+      },
+      "fingerprint": "28ab6475d21c5b044d287aa87387b063fc46513cf295b6dd5270f0cc135f3a6e",
+      "input": {
+        "excerpt": "Article URL: https://www.adriankrebs.ch/blog/holiday-shutdowns/ Comments URL: https://news.ycombinator.com/item?id=51117176 Points: 274 # Comments: 169",
+        "item_kind": "news",
+        "link": "https://www.adriankrebs.ch/blog/holiday-shutdowns/",
+        "published": "2026-12-30T10:37:45+00:00",
+        "source": "Hacker News: Front Page",
+        "title": "Show HN: Websites that closed for the holidays for security reasons"
+      },
+      "status": "rejected",
+      "story": null,
+      "updated_at": "2026-12-30T17:33:40.278238+00:00"
+    },
     "5586d7de26a7825249b1e30ee42e221866fb677b31106143bdcafcc05e8ccb72": {
       "canonical_link": "https://huggingface.co/meta-llama/Meta-Llama-3-8B-Instruct",
       "created_at": "2026-12-30T17:14:41.242104+00:00",
@@ -669,6 +859,60 @@
       "status": "rejected",
       "story": null,
       "updated_at": "2026-12-30T17:14:41.242104+00:00"
+    },
+    "5656766fb5c322b427039556b7a62bbd663653a2f244b7177fcd0bc21b0de631": {
+      "canonical_link": "https://thenewstack.io/telegram-tinyasr-apache-license",
+      "created_at": "2026-12-30T17:33:40.278238+00:00",
+      "decision": {
+        "category": "AI Engineering",
+        "confidence": 72,
+        "developer_value_fa": "اگر TinyASR را در محصولی استفاده می‌کنید، پیش از ارتقا یا عرضه تجاری، متن مجوز فعلی و تاریخچه تغییر آن را مستقیماً بررسی کنید؛ صرف خبرِ تغییر مجوز برای تعیین مجازبودن استفاده کافی نیست.",
+        "evidence_type": "verified_source",
+        "exceptional": false,
+        "importance_score": 7.2,
+        "index": 2,
+        "industry_impact_score": 5.5,
+        "keep": true,
+        "personal_reason_fa": "",
+        "selection_reason_fa": "",
+        "summary_fa": "گزارش The New Stack می‌گوید Kamoliddin Ashurov، سازنده دستیار دسکتاپ هوش مصنوعی Momiq، برای استفاده از کتابخانه تشخیص گفتار TinyASR به نگه‌دارنده آن پیشنهاد سهمی از درآمد داده بود. سه هفته بعد، مجوز کتابخانه تغییر کرد. متن ورودی نام مجوز قبلی و جدید، شرایط دقیق استفاده یا جزئیات تغییر را مشخص نمی‌کند؛ بنابراین نمی‌توان گفت این تغییر دقیقاً چه محدودیت‌هایی را برداشته یا ایجاد کرده است.",
+        "technical_depth_score": 2.8,
+        "technical_note_fa": "مجوز نرم‌افزار مشخص می‌کند دیگران تحت چه شرایطی می‌توانند کد را استفاده، تغییر یا بازتوزیع کنند. در اطلاعات موجود نام مجوزها و بندهای تغییرکرده نیامده است، پس نمی‌توان سازگاری TinyASR با مدل تجاری Momiq یا پروژه‌های دیگر را نتیجه‌گیری کرد.",
+        "title_fa": "تغییر مجوز TinyASR پس از درخواست استفاده تجاری یک توسعه‌دهنده",
+        "why_it_matters_fa": "مجوز یک وابستگی می‌تواند امکان استفاده تجاری، بازتوزیع و نحوه عرضه محصول را تعیین کند؛ تغییر آن ممکن است تصمیم معماری یا هزینه حقوقی پروژه را عوض کند. اثر عملی این تغییر تا روشن‌شدن متن مجوز جدید معلوم نیست."
+      },
+      "fingerprint": "c1ae67b36aa2fc46cfb45e0dc7723ff626c1288f74e5ab8e6c76478eb92d3706",
+      "input": {
+        "excerpt": "In early December, Kamoliddin Ashurov, a developer building an AI desktop assistant called Momiq, offered Telegram’s speech recognition library maintainer The post A developer offered Telegram a cut of his revenue to use its AI. Three weeks later, Telegram changed the license. appeared first on The New Stack .",
+        "item_kind": "news",
+        "link": "https://thenewstack.io/telegram-tinyasr-apache-license/",
+        "published": "2026-12-30T17:18:12+00:00",
+        "source": "The New Stack",
+        "title": "A developer offered Telegram a cut of his revenue to use its AI. Three weeks later, Telegram changed the license."
+      },
+      "status": "delivered",
+      "story": {
+        "category": "AI Engineering",
+        "confidence": 72,
+        "developer_value": "اگر TinyASR را در محصولی استفاده می‌کنید، پیش از ارتقا یا عرضه تجاری، متن مجوز فعلی و تاریخچه تغییر آن را مستقیماً بررسی کنید؛ صرف خبرِ تغییر مجوز برای تعیین مجازبودن استفاده کافی نیست.",
+        "evidence_type": "verified_source",
+        "exceptional_selection": false,
+        "importance_score": 7.2,
+        "industry_impact_score": 5.5,
+        "item_kind": "news",
+        "link": "https://thenewstack.io/telegram-tinyasr-apache-license/",
+        "original_title": "A developer offered Telegram a cut of his revenue to use its AI. Three weeks later, Telegram changed the license.",
+        "personal_reason": "",
+        "published": "2026-12-30T17:18:12+00:00",
+        "selection_reason": "",
+        "source": "The New Stack",
+        "summary": "گزارش The New Stack می‌گوید Kamoliddin Ashurov، سازنده دستیار دسکتاپ هوش مصنوعی Momiq، برای استفاده از کتابخانه تشخیص گفتار TinyASR به نگه‌دارنده آن پیشنهاد سهمی از درآمد داده بود. سه هفته بعد، مجوز کتابخانه تغییر کرد. متن ورودی نام مجوز قبلی و جدید، شرایط دقیق استفاده یا جزئیات تغییر را مشخص نمی‌کند؛ بنابراین نمی‌توان گفت این تغییر دقیقاً چه محدودیت‌هایی را برداشته یا ایجاد کرده است.",
+        "technical_depth_score": 2.8,
+        "technical_note": "مجوز نرم‌افزار مشخص می‌کند دیگران تحت چه شرایطی می‌توانند کد را استفاده، تغییر یا بازتوزیع کنند. در اطلاعات موجود نام مجوزها و بندهای تغییرکرده نیامده است، پس نمی‌توان سازگاری TinyASR با مدل تجاری Momiq یا پروژه‌های دیگر را نتیجه‌گیری کرد.",
+        "title": "تغییر مجوز TinyASR پس از درخواست استفاده تجاری یک توسعه‌دهنده",
+        "why_it_matters": "مجوز یک وابستگی می‌تواند امکان استفاده تجاری، بازتوزیع و نحوه عرضه محصول را تعیین کند؛ تغییر آن ممکن است تصمیم معماری یا هزینه حقوقی پروژه را عوض کند. اثر عملی این تغییر تا روشن‌شدن متن مجوز جدید معلوم نیست."
+      },
+      "updated_at": "2026-12-30T17:33:51.335670+00:00"
     },
     "58eaf3b06eb20ea6400358835c6927b9251ac82324357f39318ae78d3e472ff0": {
       "canonical_link": "https://huggingface.co/facebook/stem-fission",
@@ -967,6 +1211,40 @@
       "status": "rejected",
       "story": null,
       "updated_at": "2026-12-30T17:15:11.422328+00:00"
+    },
+    "8a65a0a78a368085c9be3d8fe3aae87355fb704a733b7beb2472893d237e2953": {
+      "canonical_link": "https://github.com/togg53192-cmd/jailbreaks",
+      "created_at": "2026-12-30T17:33:50.546117+00:00",
+      "decision": {
+        "category": "Security",
+        "confidence": 78,
+        "developer_value_fa": "",
+        "evidence_type": "community_unverified",
+        "exceptional": false,
+        "importance_score": 4.6,
+        "index": 3,
+        "industry_impact_score": 4.3,
+        "keep": false,
+        "personal_reason_fa": "",
+        "selection_reason_fa": "",
+        "summary_fa": "",
+        "technical_depth_score": 1.0,
+        "technical_note_fa": "",
+        "title_fa": "",
+        "why_it_matters_fa": ""
+      },
+      "fingerprint": "2fa161a9cdcfbd4e46ce28afc58d72a58a7d8cbc3fd9c3225018bee1937cfe2c",
+      "input": {
+        "excerpt": "LIST OF ALL MY JAILBREAKS Stars: 32,676. Daily trending snapshot: currently popular on GitHub; this does not mean the repository was newly created.",
+        "item_kind": "daily_trend",
+        "link": "https://github.com/togg53192-cmd/jailbreaks",
+        "published": "",
+        "source": "GitHub Trending (Daily)",
+        "title": "GitHub Trending: togg53192-cmd / jailbreaks"
+      },
+      "status": "rejected",
+      "story": null,
+      "updated_at": "2026-12-30T17:33:50.546117+00:00"
     },
     "8bf41c2345f4ad8045852fada13cacd8548ba865fb4fbfca76341a249a9c17ff": {
       "canonical_link": "https://github.com/coreyhaines31/marketingskills",
@@ -1529,6 +1807,94 @@
         "why_it_matters": "نمونه‌های رسمی می‌توانند ابهام در ساخت افزونه و اتصال Codex به ابزارهای بیرونی را کمتر کنند. بااین‌حال، از توضیح موجود نمی‌شود درباره پوشش قابلیت‌ها، سازگاری یا وضعیت نگه‌داری مخزن قضاوت کرد."
       },
       "updated_at": "2026-12-30T17:16:22.771975+00:00"
+    },
+    "ab57ad452734f7f69e5f74b79a0c54c126dca98a1105a7e2d92ac7718d1230bd": {
+      "canonical_link": "https://alphasignal.ai/repo/developer-reginz-turns-claude-code-into-a-text-to-3d-modeling-tool",
+      "created_at": "2026-12-30T17:33:40.278238+00:00",
+      "decision": {
+        "category": "AI Agents",
+        "confidence": 40,
+        "developer_value_fa": "",
+        "evidence_type": "community_unverified",
+        "exceptional": false,
+        "importance_score": 5.8,
+        "index": 1,
+        "industry_impact_score": 3.9,
+        "keep": false,
+        "personal_reason_fa": "",
+        "selection_reason_fa": "",
+        "summary_fa": "",
+        "technical_depth_score": 2.0,
+        "technical_note_fa": "",
+        "title_fa": "",
+        "why_it_matters_fa": ""
+      },
+      "fingerprint": "59d37179cc4d73e58ea9fd59720c757053b64a6bc63f8de73f224288e9a4e7db",
+      "input": {
+        "excerpt": "A new open source Claude skill called object-skills turns a one line prompt into an interactive 3D model ready for a first test print. AlphaSignal page age: 11 hr ago. This is a curated secondary source; verify important claims against the linked source.",
+        "item_kind": "news",
+        "link": "https://alphasignal.ai/repo/developer-reginz-turns-claude-code-into-a-text-to-3d-modeling-tool",
+        "published": "2026-12-30T06:32:09.970347+00:00",
+        "source": "AlphaSignal Latest",
+        "title": "Developer reginz Turns Claude Code Into a Text-to-3D Modeling Tool"
+      },
+      "status": "rejected",
+      "story": null,
+      "updated_at": "2026-12-30T17:33:40.278238+00:00"
+    },
+    "ac82d86f75dbe392eac65b5f427218946ad31dad5c558b40fd3c1b71da0c2e56": {
+      "canonical_link": "https://alphasignal.ai/news/alibaba-s-qwen-audio-4-tops-global-text-to-speech-leaderboard-at-a-fraction-of",
+      "created_at": "2026-12-30T17:33:50.546117+00:00",
+      "decision": {
+        "category": "AI Models",
+        "confidence": 42,
+        "developer_value_fa": "برای انتخاب موتور تولید گفتار، این خبر را سرنخی برای افزودن Qwen-Audio-4 به فهرست گزینه‌های آزمایشی بدانید، نه مبنای مهاجرت. هزینه و کیفیت را روی متن‌ها، زبان‌ها و شرایط اجرای خودتان و با تنظیمات یکسان مقایسه کنید.",
+        "evidence_type": "community_unverified",
+        "exceptional": false,
+        "importance_score": 7.2,
+        "index": 0,
+        "industry_impact_score": 6.8,
+        "keep": true,
+        "personal_reason_fa": "",
+        "selection_reason_fa": "",
+        "summary_fa": "طبق گزارش ثانویهٔ AlphaSignal، مدل صوتی جدید Alibaba با نام Qwen-Audio-4 در جدول‌های Provider Voice و English Controlled Voice وب‌سایت Artificial Analysis رتبهٔ اول را گرفته و در رتبه‌بندی زبان ماندارین سوم شده است. گزارش همچنین هزینه‌ای بسیار کمتر از رقبای آن را ادعا می‌کند، اما مقدار هزینه و مبنای مقایسه را نمی‌آورد. دادهٔ ورودی جزئیات روش آزمون، امتیازها یا شرایط ارزیابی را مشخص نمی‌کند؛ بنابراین این رتبه‌ها و ادعای هزینه در اینجا مستقلاً تأیید نشده‌اند.",
+        "technical_depth_score": 3.5,
+        "technical_note_fa": "جدول رتبه‌بندی، خروجی مدل‌های صوتی را با معیارهای همان ارزیابی مقایسه می‌کند؛ اما متن ورودی نمی‌گوید Provider Voice و English Controlled Voice دقیقاً چه کیفیت یا شرایطی را می‌سنجند. نمره‌ها، روش محاسبهٔ هزینه و سخت‌افزار یا تنظیمات آزمون نیز ذکر نشده‌اند.",
+        "title_fa": "Qwen-Audio-4 در دو جدول رتبه‌بندی صدای Artificial Analysis اول شد",
+        "why_it_matters_fa": "اگر رتبه‌بندی و ادعای هزینه با ارزیابی هم‌شرایط تأیید شوند، Qwen-Audio-4 می‌تواند گزینه‌ای اقتصادی برای تولید گفتار انگلیسی باشد. فعلاً نبود ارقام هزینه و جزئیات آزمون، مقایسهٔ عملی با سرویس‌های رقیب را محدود می‌کند."
+      },
+      "fingerprint": "7c078956f39561bd4cea675238f16c4b545cf615481133595b18ab9de9263ce8",
+      "input": {
+        "excerpt": "Alibaba's new speech model takes the top spot on Artificial Analysis Provider Voice and English Controlled Voice leaderboards, with Mandarin ranked third. AlphaSignal page age: 11 hr ago. This is a curated secondary source; verify important claims against the linked source.",
+        "item_kind": "news",
+        "link": "https://alphasignal.ai/news/alibaba-s-qwen-audio-4-tops-global-text-to-speech-leaderboard-at-a-fraction-of",
+        "published": "2026-12-30T06:32:09.970347+00:00",
+        "source": "AlphaSignal Latest",
+        "title": "Alibaba's Qwen-Audio-4 Tops Global Text-to-Speech Leaderboard at a Fraction of Rivals' Cost"
+      },
+      "status": "delivered",
+      "story": {
+        "category": "AI Models",
+        "confidence": 42,
+        "developer_value": "برای انتخاب موتور تولید گفتار، این خبر را سرنخی برای افزودن Qwen-Audio-4 به فهرست گزینه‌های آزمایشی بدانید، نه مبنای مهاجرت. هزینه و کیفیت را روی متن‌ها، زبان‌ها و شرایط اجرای خودتان و با تنظیمات یکسان مقایسه کنید.",
+        "evidence_type": "community_unverified",
+        "exceptional_selection": false,
+        "importance_score": 7.2,
+        "industry_impact_score": 6.8,
+        "item_kind": "news",
+        "link": "https://alphasignal.ai/news/alibaba-s-qwen-audio-4-tops-global-text-to-speech-leaderboard-at-a-fraction-of",
+        "original_title": "Alibaba's Qwen-Audio-4 Tops Global Text-to-Speech Leaderboard at a Fraction of Rivals' Cost",
+        "personal_reason": "",
+        "published": "2026-12-30T06:32:09.970347+00:00",
+        "selection_reason": "",
+        "source": "AlphaSignal Latest",
+        "summary": "طبق گزارش ثانویهٔ AlphaSignal، مدل صوتی جدید Alibaba با نام Qwen-Audio-4 در جدول‌های Provider Voice و English Controlled Voice وب‌سایت Artificial Analysis رتبهٔ اول را گرفته و در رتبه‌بندی زبان ماندارین سوم شده است. گزارش همچنین هزینه‌ای بسیار کمتر از رقبای آن را ادعا می‌کند، اما مقدار هزینه و مبنای مقایسه را نمی‌آورد. دادهٔ ورودی جزئیات روش آزمون، امتیازها یا شرایط ارزیابی را مشخص نمی‌کند؛ بنابراین این رتبه‌ها و ادعای هزینه در اینجا مستقلاً تأیید نشده‌اند.",
+        "technical_depth_score": 3.5,
+        "technical_note": "جدول رتبه‌بندی، خروجی مدل‌های صوتی را با معیارهای همان ارزیابی مقایسه می‌کند؛ اما متن ورودی نمی‌گوید Provider Voice و English Controlled Voice دقیقاً چه کیفیت یا شرایطی را می‌سنجند. نمره‌ها، روش محاسبهٔ هزینه و سخت‌افزار یا تنظیمات آزمون نیز ذکر نشده‌اند.",
+        "title": "Qwen-Audio-4 در دو جدول رتبه‌بندی صدای Artificial Analysis اول شد",
+        "why_it_matters": "اگر رتبه‌بندی و ادعای هزینه با ارزیابی هم‌شرایط تأیید شوند، Qwen-Audio-4 می‌تواند گزینه‌ای اقتصادی برای تولید گفتار انگلیسی باشد. فعلاً نبود ارقام هزینه و جزئیات آزمون، مقایسهٔ عملی با سرویس‌های رقیب را محدود می‌کند."
+      },
+      "updated_at": "2026-12-30T17:33:51.335670+00:00"
     },
     "af959a2bd463da8e5342559a9c29521e77908896231d0ce7160b19a837584c15": {
       "canonical_link": "https://www.infoq.com/news/2026/12/parcel-3-alpha-rust",
