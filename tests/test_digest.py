@@ -299,7 +299,7 @@ class DigestTests(unittest.TestCase):
         self.assertNotIn("api.gapgpt.app",workflow)
         self.assertNotIn("deepseek-v4.1-flash",workflow)
         self.assertIn("timeout-minutes: 60",workflow)
-        self.assertIn('cron: "17 0,8,16 * * *"',workflow)
+        self.assertIn('cron: "30 2,10,18 * * *"',workflow)
     def test_duplicate_and_malformed_llm_items_reject_the_entire_batch(self):
         for rows,count in (
             ([make_item(0,keep=True),make_item(0,keep=True)],2),
@@ -786,7 +786,7 @@ class DigestTests(unittest.TestCase):
             with patch.object(digest,"SEEN_FILE",seen),patch.object(digest,"LLM_STATE_FILE",state), \
                  patch.object(digest,"LLM_API_KEY","unit-test-key"),patch.object(digest,"LLM_MODEL","unit-test-model"),patch.object(digest,"LLM_BASE_URL","https://api.openai.com/v1"), \
                  patch.object(digest,"MAX_CANDIDATES_PER_SOURCE",15), \
-                 patch.object(digest,"LLM_MAX_CALLS_PER_RUN",12),patch.object(digest,"LLM_BATCH_SIZE",5), \
+                 patch.object(digest,"LLM_BATCH_SIZE",5), \
                  patch.object(digest,"fetch_articles",return_value=articles),patch.object(digest,"fetch_all_extra_articles",return_value=[]), \
                  patch.object(digest.requests,"post",side_effect=fake_post), \
                  patch.object(digest,"send_telegram_chunks",side_effect=AssertionError("preview must not send chunks")), \
@@ -969,19 +969,49 @@ class DigestTests(unittest.TestCase):
         self.assertEqual(get.call_args.args[0],"https://api.openai.com/v1/models")
         self.assertIs(get.call_args.kwargs["allow_redirects"],False)
 
-    def test_openai_retry_budget_is_shared_across_batches(self):
+    def test_derived_retry_budget_covers_all_batches_and_retries(self):
         candidate={"title":"Test","link":"https://example.com/a","source":"Test","excerpt":"","published":""}
         transient=make_response({"error":{"code":"rate_limit_exceeded","type":"rate_limit_error"}},status=429)
         success=make_response(make_completion([make_item(0)]))
         post=Mock(side_effect=[transient,success,success])
         with patch.object(digest,"LLM_API_KEY","unit-test-key"),patch.object(digest,"LLM_MODEL","unit-test-model"), \
              patch.object(digest,"LLM_BASE_URL","https://api.openai.com/v1"),patch.object(digest,"LLM_BATCH_SIZE",1), \
-             patch.object(digest,"LLM_MAX_ATTEMPTS",2),patch.object(digest,"ACTIVE_POST_LIMIT",2), \
+             patch.object(digest,"LLM_MAX_ATTEMPTS",2),patch.object(digest,"ACTIVE_POST_LIMIT",None), \
              patch.object(digest,"RUN_METRICS",digest._new_run_metrics()),patch.object(digest.requests,"post",post), \
-             patch.object(digest.time,"sleep"):
-            with self.assertRaisesRegex(RuntimeError,"exhausted"):
-                digest.summarize_with_llm([candidate,dict(candidate,link="https://example.com/b")])
-        self.assertEqual(post.call_count,2)
+             patch.object(digest,"ACTIVE_MODE","deliver"),patch.object(digest.time,"sleep"):
+            selected,processed=digest.summarize_with_llm(
+                [candidate,dict(candidate,link="https://example.com/b")]
+            )
+            self.assertEqual(digest.ACTIVE_POST_LIMIT,4)
+        self.assertEqual(post.call_count,3)
+        self.assertEqual(selected,[])
+        self.assertEqual(len(processed),2)
+
+    def test_derived_budget_scores_candidate_pool_beyond_former_twelve_call_cap(self):
+        candidates=[
+            {"title":f"Candidate {index}","link":f"https://example.com/{index}",
+             "source":"Test","excerpt":"","published":""}
+            for index in range(65)
+        ]
+        def fake_post(url,**kwargs):
+            submitted=json.loads(kwargs["json"]["messages"][1]["content"].split("\n",1)[1])
+            return make_response(make_completion([
+                make_item(item["index"]) for item in submitted
+            ]))
+        post=Mock(side_effect=fake_post)
+        metrics=digest._new_run_metrics()
+        with patch.object(digest,"LLM_API_KEY","unit-test-key"),patch.object(digest,"LLM_MODEL","unit-test-model"), \
+             patch.object(digest,"LLM_BASE_URL","https://api.openai.com/v1"),patch.object(digest,"LLM_BATCH_SIZE",5), \
+             patch.object(digest,"LLM_MAX_ATTEMPTS",2),patch.object(digest,"ACTIVE_POST_LIMIT",None), \
+             patch.object(digest,"ACTIVE_MODE","deliver"),patch.object(digest,"RUN_METRICS",metrics), \
+             patch.object(digest.requests,"post",post):
+            selected,processed=digest.summarize_with_llm(candidates)
+            self.assertEqual(digest.ACTIVE_POST_LIMIT,26)
+        self.assertEqual(digest._post_attempt_budget(65,5,2),26)
+        self.assertEqual(post.call_count,13)
+        self.assertEqual(selected,[])
+        self.assertEqual(len(processed),65)
+        self.assertEqual(metrics["post_attempts"],13)
 
     def test_quota_429_is_not_retried_and_usage_unknown_is_not_zero(self):
         candidate={"title":"Test","link":"https://example.com/a","source":"Test","excerpt":"","published":""}

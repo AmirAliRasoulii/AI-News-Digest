@@ -4,7 +4,7 @@ A serverless personal news curator based on the original AI-News-Digest project.
 
 ## Behavior
 
-- Schedule: 00:17, 08:17, and 16:17 UTC; gated off by default until the repository owner explicitly enables DIGEST_SCHEDULE_ENABLED=true.
+- Schedule: 06:00, 14:00, and 22:00 Tehran time (UTC+03:30); gated off unless the repository owner explicitly enables DIGEST_SCHEDULE_ENABLED=true.
 - Candidates are evaluated together in synchronous batches of 5 per OpenAI API request (configurable), with separate strict decisions for every candidate. This shares prompt overhead without delaying fresh headlines for asynchronous Batch API's completion window. No fixed output-story limit.
 - No fixed output-story limit: only items passing the strict editorial threshold are sent.
 - Default editorial threshold is 6/10. The main score is personalized to the reader: new AI models, developer tools, AI coding, agents, frameworks, APIs, strong papers, and technical benchmarks receive priority when they offer real learning or practical value. A separate industry-impact score provides general context without suppressing a highly relevant niche release. Relevant stories scoring 7 or above receive a full technical briefing; stories scoring 6.0–6.99 are included only when they have a specific, evidence-backed practical or learning value for the reader, and also receive a full brief. Stories below 6 are rejected.
@@ -102,13 +102,12 @@ Defaults are conservative software-side limits, not account billing limits:
 | LLM_BATCH_SIZE | 5 | Articles per Chat Completions request |
 | LLM_MAX_COMPLETION_TOKENS | 8000 | Completion token ceiling per request |
 | LLM_MAX_ATTEMPTS | 2 | Total attempts per batch, including the first |
-| MAX_LLM_CALLS_PER_RUN | 12 | Shared POST-attempt ceiling across the run and retries |
 | MAX_CANDIDATES_PER_SOURCE | 15 | Per-source candidate ceiling |
 | LLM_TIMEOUT_SECONDS | 120 | HTTP timeout |
 
-Overlapping coverage is merged before editorial selection using canonical URLs and the existing normalized-headline similarity rule. The merged item retains each contributing source and its excerpt as labeled evidence, and counts against every source that contributed it. Candidates are selected round-robin across sources; all arXiv feeds share one source group. Fresh dated articles are ordered newest first, while daily trend snapshots retain collection order. Production has no global candidate cap: the per-source ceiling is 15, so the maximum considered is bounded by 15 times the number of represented source groups (with merged stories counted against each source). Preview remains hard-capped at 10 total candidates. The independent MAX_LLM_CALLS_PER_RUN limit can stop evaluation if a batch needs more API attempts; the run reports an incomplete digest instead of silently dropping the remaining candidates. Candidates omitted by a source or preview budget are not marked seen. There is no persistent queue for omitted candidates, so some may age out of the freshness window before the next run. These controls reduce exposure but do not impose an account-wide monetary cap.
+Overlapping coverage is merged before editorial selection using canonical URLs and the existing normalized-headline similarity rule. The merged item retains each contributing source and its excerpt as labeled evidence, and counts against every source that contributed it. Candidates are selected round-robin across sources; all arXiv feeds share one source group. Fresh dated articles are ordered newest first, while daily trend snapshots retain collection order. Production has no global candidate cap: the per-source ceiling is 15, so the maximum considered is bounded by 15 times the number of represented source groups (with merged stories counted against each source). Every selected candidate is evaluated. The finite POST-attempt ceiling is derived as `ceil(candidate_count / LLM_BATCH_SIZE) × LLM_MAX_ATTEMPTS`, allowing each batch its configured retry allowance instead of imposing a separate fixed run-wide cap. Preview remains hard-capped at 10 total candidates and 2 POST attempts. Candidates omitted by a source or preview budget are not marked seen. There is no persistent queue for omitted candidates, so some may age out of the freshness window before the next run. These controls reduce exposure but do not impose an account-wide monetary cap; processing the full candidate pool can increase API usage and cost.
 
-Permanent 4xx responses and quota/billing errors are not retried. Recognized transient rate limits and 5xx responses may retry within the shared attempt ceiling. Retry-After is respected up to the local 60-second wait limit; longer waits stop the run. ConnectTimeout may retry within the attempt ceiling. ReadTimeout is ambiguous and is not retried automatically.
+Permanent 4xx responses and quota/billing errors are not retried. Recognized transient rate limits and 5xx responses may retry within the derived per-run attempt ceiling. Retry-After is respected up to the local 60-second wait limit; longer waits stop the run. ConnectTimeout may retry within the derived ceiling. ReadTimeout is ambiguous and is not retried automatically.
 
 ### Usage reporting and optional estimate
 
@@ -137,7 +136,7 @@ Set repository Variables as needed:
 - LLM_MODEL — required exact model ID; no default.
 - LLM_BASE_URL — optional, official OpenAI base URL by default.
 - LLM_BATCH_SIZE, LLM_MAX_COMPLETION_TOKENS, LLM_MAX_ATTEMPTS
-- MAX_LLM_CALLS_PER_RUN, MAX_CANDIDATES_PER_SOURCE
+- MAX_CANDIDATES_PER_SOURCE
 - LLM_TIMEOUT_SECONDS, LLM_REASONING_EFFORT, MIN_IMPORTANCE_SCORE, LOOKBACK_HOURS
 - Optional estimate rates: LLM_INPUT_USD_PER_1M, LLM_CACHED_INPUT_USD_PER_1M, LLM_OUTPUT_USD_PER_1M
 - DIGEST_SCHEDULE_ENABLED — schedule gate; only the exact value true enables scheduled delivery.
