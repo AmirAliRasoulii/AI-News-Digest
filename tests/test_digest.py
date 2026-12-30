@@ -787,11 +787,12 @@ class DigestTests(unittest.TestCase):
             seen=os.path.join(directory,"seen.json")
             state_path=os.path.join(directory,"llm_state.json")
             with open(seen,"w",encoding="utf-8") as file:json.dump([],file)
+            now=datetime.now(timezone.utc)
             candidates=[
                 {"title":"First checkpointed story","link":"https://example.com/first","source":"Test",
-                 "excerpt":"First excerpt","published":datetime.now(timezone.utc).isoformat(),"item_kind":"news"},
+                 "excerpt":"First excerpt","published":now.isoformat(),"item_kind":"news"},
                 {"title":"Second failing story","link":"https://example.com/second","source":"Test",
-                 "excerpt":"Second excerpt","published":datetime.now(timezone.utc).isoformat(),"item_kind":"news"},
+                 "excerpt":"Second excerpt","published":(now-timedelta(minutes=1)).isoformat(),"item_kind":"news"},
             ]
             first=make_response(make_completion([make_item(0,keep=True)]))
             second=make_response({"error":{"code":"model_not_found","message":"denied"}},status=403)
