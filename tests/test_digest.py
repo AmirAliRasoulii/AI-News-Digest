@@ -922,7 +922,11 @@ class DigestTests(unittest.TestCase):
         self.assertIn("inputs.confirm_delivery == true",workflow)
         self.assertIn("github.ref == 'refs/heads/main'",workflow)
         self.assertIn("always() && !cancelled()",workflow)
-        self.assertIn("steps.run_digest.outcome == 'failure'",workflow)
+        self.assertIn("id: upload_state",workflow)
+        self.assertIn("actions/download-artifact@v4",workflow)
+        self.assertIn("needs.digest.outputs.state_artifact == 'success'",workflow)
+        self.assertIn("permissions:\n      contents: read",workflow)
+        self.assertIn("permissions:\n      contents: write",workflow)
         self.assertIn("actions/upload-artifact@v4",workflow)
         self.assertIn("retention-days: 7",workflow)
         self.assertIn("git add -- seen.json",workflow)
@@ -1037,6 +1041,23 @@ class DigestTests(unittest.TestCase):
             self.assertEqual(digest._retry_after_seconds(response,1),17.0)
             self.assertFalse(digest._should_retry_openai(response))
             self.assertIn("request_id=req_case_insensitive",digest._api_error_detail(response))
+
+
+    def test_story_chunk_identity_does_not_depend_on_delimiter_text(self):
+        story={
+            "title":"Delimiter test","original_title":"","source":"Test",
+            "summary":"متن "+("━━━━━━━━━━━━━━━━━━")+" ادامه متن",
+            "why_it_matters":"اهمیت","technical_note":"","developer_value":"",
+            "personal_reason":"","category":"AI Engineering","importance_score":8,
+            "industry_impact_score":7,"technical_depth_score":6,"confidence":90,
+            "evidence_type":"verified_source","link":"https://example.com/a","item_kind":"news",
+        }
+        header,blocks=digest.format_message_blocks([story])
+        self.assertEqual(len(blocks),1)
+        self.assertIn("━━━━━━━━━━━━━━━━━━",blocks[0])
+        chunks=digest.chunk_message_with_story_indices([story],limit=3900)
+        self.assertEqual(len(chunks),1)
+        self.assertEqual(chunks[0][1],[0])
 
 
 if __name__ == "__main__":

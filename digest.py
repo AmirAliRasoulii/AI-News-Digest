@@ -963,7 +963,7 @@ def _rtl_html(value):
     return html.escape(_rtl_text(value))
 
 
-def format_message(stories):
+def format_message_blocks(stories):
     timestamp = datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC")
     blocks = [
         f"<b>{_rtl_html('🧠 رادار شخصی AI و توسعه نرم‌افزار')}</b>\n"
@@ -1070,7 +1070,13 @@ def format_message(stories):
             )
         lines.append(link_line)
         blocks.append("\n".join(line for line in lines if line is not None))
-    return "\n\n━━━━━━━━━━━━━━━━━━\n\n".join(blocks)
+    return blocks[0], blocks[1:]
+
+
+
+def format_message(stories):
+    header, story_blocks = format_message_blocks(stories)
+    return "\n\n━━━━━━━━━━━━━━━━━━\n\n".join([header] + story_blocks)
 
 def _telegram_length(value):
     """Telegram's message limit is counted conservatively in UTF-16 code units."""
@@ -1102,10 +1108,7 @@ def _chunk_message(message, limit=3900):
 def chunk_message_with_story_indices(stories, limit=3900):
     """Chunk whole story blocks and retain the exact story indexes in each message."""
     separator = "\n\n━━━━━━━━━━━━━━━━━━\n\n"
-    blocks = format_message(stories).split(separator)
-    if not blocks:
-        return []
-    header, story_blocks = blocks[0], blocks[1:]
+    header, story_blocks = format_message_blocks(stories)
     chunks = []
     current = header
     current_indexes = []

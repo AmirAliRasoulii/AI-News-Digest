@@ -194,7 +194,7 @@ Telegram messages are split only at story boundaries. After each confirmed chunk
 
 This is not exactly-once delivery. A process crash after Telegram accepts a message but before its checkpoint is durably written, or loss of the runner before state persistence, can still cause a duplicate. Ambiguous Telegram timeouts are not retried automatically.
 
-The production workflow attempts to persist only seen.json and llm_state.json after a deliver run, including ordinary Python failure. If the state push fails, it uploads a seven-day recovery artifact containing only those state files. The artifact is not restored automatically: an owner must download it, inspect it, and manually restore the state files to the default branch. Protection conflicts are not force-pushed or auto-resolved.
+The digest job has read-only repository permissions and uploads only seen.json and llm_state.json after a deliver run, including ordinary Python failure. A separate persistence job receives write permission only for the default-branch state commit. The seven-day artifact remains available if that push fails. It is not restored automatically: an owner must download it, inspect it, and manually restore the state files to the default branch. Protection conflicts are not force-pushed or auto-resolved.
 
 ## Limitations
 - RSS/community endpoints can rate-limit or change; failed sources are logged and skipped.
