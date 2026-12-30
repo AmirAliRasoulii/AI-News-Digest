@@ -640,12 +640,13 @@ class DigestTests(unittest.TestCase):
                 submitted=json.loads(kwargs["json"]["messages"][1]["content"].split("\n",1)[1])
                 calls.append(submitted)
                 return make_response(make_completion([make_item(i,keep=True) for i in range(len(submitted))]))
-            with patch.object(digest,"SEEN_FILE",seen),patch.object(digest,"LLM_API_KEY","unit-test-key"), \
-                 patch.object(digest,"LLM_MODEL","unit-test-model"),patch.object(digest,"LLM_BASE_URL","https://api.openai.com/v1"), \
+            with patch.object(digest,"SEEN_FILE",seen),patch.object(digest,"LLM_STATE_FILE",state), \
+                 patch.object(digest,"LLM_API_KEY","unit-test-key"),patch.object(digest,"LLM_MODEL","unit-test-model"),patch.object(digest,"LLM_BASE_URL","https://api.openai.com/v1"), \
                  patch.object(digest,"MAX_CANDIDATES_PER_RUN",50),patch.object(digest,"MAX_CANDIDATES_PER_SOURCE",10), \
                  patch.object(digest,"LLM_MAX_CALLS_PER_RUN",12),patch.object(digest,"LLM_BATCH_SIZE",5), \
                  patch.object(digest,"fetch_articles",return_value=articles),patch.object(digest,"fetch_all_extra_articles",return_value=[]), \
                  patch.object(digest.requests,"post",side_effect=fake_post), \
+                 patch.object(digest,"send_telegram_chunks",side_effect=AssertionError("preview must not send chunks")), \
                  patch.object(digest,"send_telegram",side_effect=AssertionError("preview must not send")), \
                  patch.object(digest,"send_email",side_effect=AssertionError("preview must not send")):
                 digest.main("preview")
@@ -653,6 +654,139 @@ class DigestTests(unittest.TestCase):
             self.assertEqual(before,after)
             self.assertLessEqual(sum(map(len,calls)),10)
             self.assertLessEqual(len(calls),2)
+
+
+    def test_fingerprint_uses_same_bounded_normalized_input_for_persist_model_and_recovery(self):
+        import digest_state
+        with tempfile.TemporaryDirectory() as directory:
+            path=os.path.join(directory,"llm_state.json")
+            article={"title":"Long excerpt","link":"https://example.com/a?utm_source=x","source":"Feed",
+                     "excerpt":"x"*1300,"published":datetime.now(timezone.utc).isoformat()}
+            decision={"keep":True}
+            story={"title":"Cached","link":article["link"]}
+            state=digest_state.empty_state()
+            key,_=digest._article_state_key(article)
+            with patch.object(digest,"LLM_STATE_FILE",path):
+                digest._persist_batch_decisions(state,[(article,decision,story)])
+                reloaded=digest_state.load_state(path)
+                pending,candidates=digest._recover_pending_stories(reloaded,[dict(article)])
+            self.assertEqual(len(pending),1)
+            self.assertEqual(candidates,[])
+            self.assertEqual(len(reloaded["entries"][key]["input"]["excerpt"]),1200)
+            # If the article disappears from the feed, the persisted normalized
+            # input remains sufficient for recovery without another model call.
+            pending_missing,candidates_missing=digest._recover_pending_stories(reloaded,[])
+            self.assertEqual(len(pending_missing),1)
+            self.assertEqual(candidates_missing,[])
+            # Text not sent to the model must not invalidate its checkpoint.
+            tail_changed=dict(article,excerpt="x"*1200+"y"*100)
+            self.assertEqual(digest._article_fingerprint(article),digest._article_fingerprint(tail_changed))
+            # Effective input, model, and prompt changes must still invalidate it.
+            inside_changed=dict(article,excerpt="z"+"x"*1299)
+            self.assertNotEqual(digest._article_fingerprint(article),digest._article_fingerprint(inside_changed))
+            with patch.object(digest,"LLM_MODEL","different-model"):
+                self.assertNotEqual(digest._article_fingerprint(article),digest._article_fingerprint(article))
+            with patch.object(digest,"EDITORIAL_PROMPT",digest.EDITORIAL_PROMPT+" changed"):
+                self.assertNotEqual(digest._article_fingerprint(article),digest._article_fingerprint(article))
+            self.assertEqual(
+                digest._article_fingerprint({**article,"item_kind":"news"}),
+                digest._article_fingerprint({k:v for k,v in article.items() if k!="item_kind"}),
+            )
+
+    def test_ambiguous_network_request_exceptions_record_unknown_without_retry_or_leak(self):
+        import requests
+        candidate={"title":"Test","link":"https://example.com/a","source":"Test","excerpt":"","published":""}
+        fake_key="FAKE_KEY_"+("K"*140)
+        for network_error in (requests.ConnectionError(fake_key+" disconnected"),requests.ChunkedEncodingError(fake_key+" truncated")):
+            metrics=digest._new_run_metrics()
+            post=Mock(side_effect=network_error)
+            with patch.object(digest,"LLM_API_KEY","unit-test-key"),patch.object(digest,"LLM_MODEL","unit-test-model"), \
+                 patch.object(digest,"LLM_BASE_URL","https://api.openai.com/v1"),patch.object(digest.requests,"post",post), \
+                 patch.object(digest,"RUN_METRICS",metrics),patch.object(digest.time,"sleep") as sleep, \
+                 patch.dict(os.environ,{"LLM_INPUT_USD_PER_1M":"1","LLM_CACHED_INPUT_USD_PER_1M":"1","LLM_OUTPUT_USD_PER_1M":"1"},clear=False):
+                with self.assertRaisesRegex(RuntimeError,"usage=unknown") as caught:
+                    digest.summarize_with_llm([candidate])
+                report=digest._usage_report()
+            self.assertEqual(post.call_count,1)
+            sleep.assert_not_called()
+            self.assertEqual(metrics["usage_unknown_attempts"],1)
+            self.assertEqual(len(metrics["attempts"]),1)
+            self.assertEqual(metrics["attempts"][0]["usage"],"unknown")
+            self.assertEqual(report["estimated_cost_usd"],"unknown")
+            self.assertNotIn(fake_key,str(caught.exception))
+            self.assertNotIn(fake_key,json.dumps(report))
+
+    def test_network_failure_after_success_keeps_observed_usage_but_total_cost_unknown(self):
+        import requests, digest_state
+        with tempfile.TemporaryDirectory() as directory:
+            state_path=os.path.join(directory,"llm_state.json")
+            candidates=[
+                {"title":"First","link":"https://example.com/1","source":"Feed","excerpt":"","published":""},
+                {"title":"Second","link":"https://example.com/2","source":"Feed","excerpt":"","published":""},
+            ]
+            ok=make_response(make_completion([make_item(0,keep=True)]))
+            post=Mock(side_effect=[ok,requests.ConnectionError("ambiguous connection")])
+            state=digest_state.empty_state()
+            def checkpoint(records):
+                digest._persist_batch_decisions(state,records)
+            metrics=digest._new_run_metrics()
+            with patch.object(digest,"LLM_STATE_FILE",state_path),patch.object(digest,"LLM_API_KEY","unit-test-key"), \
+                 patch.object(digest,"LLM_MODEL","unit-test-model"),patch.object(digest,"LLM_BASE_URL","https://api.openai.com/v1"), \
+                 patch.object(digest,"LLM_BATCH_SIZE",1),patch.object(digest,"LLM_MAX_ATTEMPTS",3), \
+                 patch.object(digest,"RUN_METRICS",metrics),patch.object(digest.requests,"post",post), \
+                 patch.object(digest.time,"sleep") as sleep,patch.dict(os.environ,{
+                     "LLM_INPUT_USD_PER_1M":"1","LLM_CACHED_INPUT_USD_PER_1M":"1","LLM_OUTPUT_USD_PER_1M":"1"
+                 },clear=False):
+                with self.assertRaisesRegex(RuntimeError,"network error"):
+                    digest.summarize_with_llm(candidates,on_batch=checkpoint)
+                report=digest._usage_report()
+            self.assertEqual(post.call_count,2)
+            sleep.assert_not_called()
+            self.assertEqual(metrics["prompt_tokens"],100)
+            self.assertEqual(metrics["completion_tokens"],50)
+            self.assertEqual(metrics["total_tokens"],150)
+            self.assertEqual(metrics["usage_unknown_attempts"],1)
+            self.assertEqual(report["estimated_cost_usd"],"unknown")
+            persisted=digest_state.load_state(state_path)
+            self.assertEqual(len(persisted["entries"]),1)
+            self.assertEqual(next(iter(persisted["entries"].values()))["canonical_link"],"https://example.com/1")
+
+    def test_long_request_id_secret_is_redacted_before_truncation_in_error_and_usage(self):
+        from requests.structures import CaseInsensitiveDict
+        fake_key="FAKE_LONG_KEY_"+("S"*140)
+        metrics=digest._new_run_metrics()
+        response=make_response({"error":{"code":"invalid_request","message":"safe"}},status=400,
+                               request_id="req-"+fake_key+"-tail")
+        response.headers=CaseInsensitiveDict({"X-Request-ID":"req-"+fake_key+"-tail"})
+        with patch.object(digest,"LLM_API_KEY",fake_key),patch.object(digest,"RUN_METRICS",metrics):
+            safe=digest._safe_request_id(response)
+            detail=digest._api_error_detail(response)
+            digest._record_usage({"usage":None},1,1,400,response=response)
+            report=json.dumps(digest._usage_report())
+        prefix=fake_key[:32]
+        for output in (safe,detail,report):
+            self.assertNotIn(fake_key,output)
+            self.assertNotIn(prefix,output)
+        self.assertIn("req-REDACTED-tail",safe)
+        self.assertIn("req-REDACTED-tail",detail)
+        self.assertIn("req-REDACTED-tail",report)
+        response.headers=CaseInsensitiveDict({"X-Request-ID":fake_key+"tail"})
+        with patch.object(digest,"LLM_API_KEY",fake_key):
+            self.assertNotIn(prefix,digest._safe_request_id(response))
+            self.assertEqual(digest._safe_request_id(Mock(headers={"x-request-id":123})),"")
+            self.assertEqual(digest._safe_request_id(Mock(headers={})),"")
+
+    def test_check_api_sanitizes_network_errors_without_usage_accounting(self):
+        import requests
+        metrics=digest._new_run_metrics()
+        with patch.object(digest,"LLM_API_KEY","unit-test-key"), \
+             patch.object(digest.requests,"get",side_effect=requests.ConnectionError("private URL and key")), \
+             patch.object(digest,"RUN_METRICS",metrics):
+            with self.assertRaisesRegex(RuntimeError,"network error") as caught:
+                digest.check_openai_api()
+        self.assertNotIn("private URL",str(caught.exception))
+        self.assertEqual(metrics["post_attempts"],0)
+        self.assertEqual(metrics["usage_unknown_attempts"],0)
 
     def test_check_api_only_performs_one_models_get(self):
         response=Mock();response.status_code=200;response.ok=True
