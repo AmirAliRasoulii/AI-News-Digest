@@ -206,7 +206,7 @@ RUN_METRICS = _new_run_metrics()
 
 def _safe_request_id(response):
     headers = getattr(response, "headers", {})
-    value = headers.get("x-request-id", "") if isinstance(headers, dict) else ""
+    value = headers.get("x-request-id", "") if hasattr(headers, "get") else ""
     if not isinstance(value, str):
         return ""
     value = re.sub(r"[^A-Za-z0-9._:-]", "", value)[:80]
@@ -766,7 +766,7 @@ def _api_error_detail(response, batch_number=1):
             clean=re.sub(r"\s+"," ",clean).strip()
             if clean: fields.append(f"{key}={clean[:160]}")
     headers=getattr(response,"headers",{})
-    request_id=headers.get("x-request-id","") if isinstance(headers,dict) else ""
+    request_id=headers.get("x-request-id","") if hasattr(headers,"get") else ""
     if not isinstance(request_id,str): request_id=""
     request_id=re.sub(r"[^A-Za-z0-9._:-]","",request_id)[:80]
     if LLM_API_KEY: request_id=request_id.replace(LLM_API_KEY,"[REDACTED]")

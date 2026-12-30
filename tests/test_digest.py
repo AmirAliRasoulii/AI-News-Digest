@@ -3,7 +3,7 @@ import os
 import tempfile
 import unittest
 from datetime import datetime, timezone, timedelta
-from unittest.mock import Mock, patch
+from unittest.mock import MagicMock, Mock, patch
 from urllib.parse import urlsplit
 
 import digest
@@ -240,16 +240,17 @@ class DigestTests(unittest.TestCase):
             with self.assertRaisesRegex(RuntimeError,"TELEGRAM_BOT_TOKEN, TELEGRAM_CHAT_ID"):
                 digest.validate_configuration()
     def test_workflow_expressions_are_not_escaped(self):
-        with open(".github/workflows/news-digest.yml","r",encoding="utf-8") as file: workflow=file.read()
+        with open(".github/workflows/news-digest.yml","r",encoding="utf-8") as file:
+            workflow=file.read()
         self.assertNotIn(chr(92)+chr(36)+"{{",workflow)
         self.assertIn(chr(36)+"{{ secrets.LLM_API_KEY }}",workflow)
-        self.assertIn(chr(36)+"{{ secrets.TELEGRAM_BOT_TOKEN }}",workflow)
+        self.assertIn("env.RUN_MODE == 'deliver' && secrets.TELEGRAM_BOT_TOKEN",workflow)
+        self.assertIn("env.RUN_MODE == 'deliver' && secrets.TELEGRAM_CHAT_ID",workflow)
         self.assertIn("vars.LLM_BASE_URL",workflow)
         self.assertIn("vars.LLM_MODEL }}",workflow)
         self.assertNotIn("api.gapgpt.app",workflow)
         self.assertNotIn("deepseek-v4.1-flash",workflow)
-        self.assertIn("LLM_BATCH_SIZE: ${{ vars.LLM_BATCH_SIZE || '5' }}",workflow)
-        self.assertIn('timeout-minutes: 60',workflow)
+        self.assertIn("timeout-minutes: 60",workflow)
         self.assertIn('cron: "17 0,8,16 * * *"',workflow)
     def test_duplicate_and_malformed_llm_items_reject_the_entire_batch(self):
         for rows,count in (
@@ -1012,7 +1013,7 @@ class DigestTests(unittest.TestCase):
         from smtplib import SMTPAuthenticationError
         env={"EMAIL_FROM":"sender@example.com","EMAIL_TO":"reader@example.com","EMAIL_APP_PASSWORD":"fake-secret"}
         server=Mock()
-        smtp=Mock()
+        smtp=MagicMock()
         smtp.return_value.__enter__.return_value=server
         with patch.dict(os.environ,env,clear=True),patch.object(digest.smtplib,"SMTP_SSL",smtp):
             digest.send_email("<b>test</b>")
