@@ -94,7 +94,13 @@ def request_with_retry(url, headers=None, params=None, timeout=REQUEST_TIMEOUT, 
             return response
         except requests.HTTPError:
             raise
-        except requests.exceptions.SSLError:
+        except (
+            requests.exceptions.SSLError,
+            requests.exceptions.InvalidURL,
+            requests.exceptions.MissingSchema,
+            requests.exceptions.InvalidSchema,
+            requests.exceptions.InvalidHeader,
+        ):
             raise
         except requests.RequestException as exc:
             last_error = exc

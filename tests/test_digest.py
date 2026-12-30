@@ -938,5 +938,92 @@ class DigestTests(unittest.TestCase):
         self.assertIn("pull_request:",workflow)
 
 
+    def test_openai_base_url_trailing_slash_is_normalized(self):
+        candidate={"title":"Test","link":"https://example.com/a","source":"Test","excerpt":"","published":""}
+        post=Mock(return_value=make_response(make_completion([make_item(0)])))
+        with patch.object(digest,"LLM_API_KEY","unit-test-key"),patch.object(digest,"LLM_MODEL","unit-test-model"), \
+             patch.object(digest,"LLM_BASE_URL","https://api.openai.com/v1/"),patch.object(digest.requests,"post",post):
+            digest.summarize_with_llm([candidate])
+        self.assertEqual(post.call_args.args[0],"https://api.openai.com/v1/chat/completions")
+
+    def test_transient_429_retry_after_is_respected(self):
+        candidate={"title":"Test","link":"https://example.com/a","source":"Test","excerpt":"","published":""}
+        rate=make_response({"error":{"code":"rate_limit_exceeded","type":"rate_limit_error"}},status=429)
+        rate.headers["Retry-After"]="17"
+        ok=make_response(make_completion([make_item(0)]))
+        post=Mock(side_effect=[rate,ok])
+        with patch.object(digest,"LLM_API_KEY","unit-test-key"),patch.object(digest,"LLM_MODEL","unit-test-model"), \
+             patch.object(digest,"LLM_BASE_URL","https://api.openai.com/v1"),patch.object(digest.requests,"post",post), \
+             patch.object(digest,"RUN_METRICS",digest._new_run_metrics()),patch.object(digest.time,"sleep") as sleep:
+            digest.summarize_with_llm([candidate])
+        self.assertEqual(post.call_count,2)
+        sleep.assert_called_once_with(17.0)
+
+    def test_usage_is_recorded_before_length_validation_fails(self):
+        candidate={"title":"Test","link":"https://example.com/a","source":"Test","excerpt":"","published":""}
+        response=make_response(make_completion([make_item(0)],finish_reason="length"))
+        metrics=digest._new_run_metrics()
+        with patch.object(digest,"LLM_API_KEY","unit-test-key"),patch.object(digest,"LLM_MODEL","unit-test-model"), \
+             patch.object(digest,"LLM_BASE_URL","https://api.openai.com/v1"),patch.object(digest.requests,"post",return_value=response), \
+             patch.object(digest,"RUN_METRICS",metrics),self.assertRaisesRegex(ValueError,"incomplete"):
+            digest.summarize_with_llm([candidate])
+        self.assertEqual(metrics["prompt_tokens"],100)
+        self.assertEqual(metrics["completion_tokens"],50)
+
+    def test_pending_fingerprint_change_expires_old_result_and_requeues_current_article(self):
+        import digest_state
+        with tempfile.TemporaryDirectory() as directory:
+            path=os.path.join(directory,"llm_state.json")
+            old_model=digest.LLM_MODEL
+            article={"title":"Original","link":"https://example.com/a","source":"Test",
+                     "excerpt":"old excerpt","published":datetime.now(timezone.utc).isoformat(),"item_kind":"news"}
+            key,canonical=digest._article_state_key(article)
+            snapshot=digest._state_snapshot(article)
+            now=datetime.now(timezone.utc).isoformat()
+            state=digest_state.empty_state()
+            state["entries"][key]={
+                "canonical_link":canonical,"fingerprint":digest._article_fingerprint(snapshot),
+                "input":snapshot,"decision":{},"story":{"title":"Cached","link":canonical},
+                "status":"pending_delivery","created_at":now,"updated_at":now,
+            }
+            digest_state.save_state(path,state)
+            changed=dict(article,excerpt="new excerpt")
+            with patch.object(digest,"LLM_STATE_FILE",path):
+                loaded=digest_state.load_state(path)
+                pending,candidates=digest._recover_pending_stories(loaded,[changed])
+                saved=digest_state.load_state(path)
+            self.assertEqual(pending,[])
+            self.assertEqual(candidates,[changed])
+            self.assertEqual(saved["entries"][key]["status"],"expired")
+
+    def test_corrupt_delivery_state_stops_before_feed_collection(self):
+        with tempfile.TemporaryDirectory() as directory:
+            path=os.path.join(directory,"llm_state.json")
+            with open(path,"w",encoding="utf-8") as file:file.write("{broken")
+            env={"LLM_API_KEY":"unit-test-key","TELEGRAM_BOT_TOKEN":"unit-token","TELEGRAM_CHAT_ID":"123"}
+            with patch.dict(os.environ,env,clear=True),patch.object(digest,"LLM_STATE_FILE",path), \
+                 patch.object(digest,"LLM_API_KEY","unit-test-key"),patch.object(digest,"LLM_MODEL","unit-test-model"), \
+                 patch.object(digest,"LLM_BASE_URL","https://api.openai.com/v1"),patch.object(digest,"DELIVERY_METHOD","telegram"), \
+                 patch.object(digest,"fetch_articles",side_effect=AssertionError("feeds must not run")), \
+                 self.assertRaisesRegex(RuntimeError,"State file"):
+                digest.main("deliver")
+
+    def test_email_delivery_uses_mocked_smtp_and_sanitizes_failure(self):
+        from smtplib import SMTPAuthenticationError
+        env={"EMAIL_FROM":"sender@example.com","EMAIL_TO":"reader@example.com","EMAIL_APP_PASSWORD":"fake-secret"}
+        server=Mock()
+        smtp=Mock()
+        smtp.return_value.__enter__.return_value=server
+        with patch.dict(os.environ,env,clear=True),patch.object(digest.smtplib,"SMTP_SSL",smtp):
+            digest.send_email("<b>test</b>")
+        server.login.assert_called_once_with("sender@example.com","fake-secret")
+        server.send_message.assert_called_once()
+        server.login.side_effect=SMTPAuthenticationError(535,"fake-secret")
+        with patch.dict(os.environ,env,clear=True),patch.object(digest.smtplib,"SMTP_SSL",smtp):
+            with self.assertRaises(RuntimeError) as caught:
+                digest.send_email("<b>test</b>")
+        self.assertNotIn("fake-secret",str(caught.exception))
+
+
 if __name__ == "__main__":
     unittest.main()
