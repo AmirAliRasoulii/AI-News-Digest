@@ -2,8 +2,8 @@ name: AI News Digest
 
 on:
   schedule:
-    # Every 8 hours (UTC). Disabled unless DIGEST_SCHEDULE_ENABLED is exactly "true".
-    - cron: "17 0,8,16 * * *"
+    # 06:00, 14:00, and 22:00 Tehran time (UTC+03:30).
+    - cron: "30 2,10,18 * * *"
   workflow_dispatch:
     inputs:
       mode:
@@ -109,7 +109,6 @@ jobs:
           LLM_BATCH_SIZE: ${{ vars.LLM_BATCH_SIZE || '5' }}
           LLM_MAX_COMPLETION_TOKENS: ${{ vars.LLM_MAX_COMPLETION_TOKENS || '8000' }}
           LLM_MAX_ATTEMPTS: ${{ vars.LLM_MAX_ATTEMPTS || '2' }}
-          MAX_LLM_CALLS_PER_RUN: ${{ vars.MAX_LLM_CALLS_PER_RUN || '12' }}
           MAX_CANDIDATES_PER_SOURCE: ${{ vars.MAX_CANDIDATES_PER_SOURCE || '15' }}
           LLM_TIMEOUT_SECONDS: ${{ vars.LLM_TIMEOUT_SECONDS || '120' }}
           LLM_REASONING_EFFORT: ${{ vars.LLM_REASONING_EFFORT }}

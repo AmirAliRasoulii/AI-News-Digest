@@ -60,7 +60,6 @@ LLM_TIMEOUT_SECONDS = _positive_int_env("LLM_TIMEOUT_SECONDS", 120)
 LLM_MAX_COMPLETION_TOKENS = _positive_int_env("LLM_MAX_COMPLETION_TOKENS", 8000)
 LLM_MAX_ATTEMPTS = _positive_int_env("LLM_MAX_ATTEMPTS", 2)
 LLM_REASONING_EFFORT = os.environ.get("LLM_REASONING_EFFORT", "").strip()
-LLM_MAX_CALLS_PER_RUN = _positive_int_env("MAX_LLM_CALLS_PER_RUN", 12)
 MAX_CANDIDATES_PER_SOURCE = _positive_int_env("MAX_CANDIDATES_PER_SOURCE", 15)
 RUN_MODE = os.environ.get("RUN_MODE", "preview").strip().lower()
 ACTIVE_MODE = None
@@ -68,6 +67,15 @@ ACTIVE_POST_LIMIT = None
 RUN_METRICS = {}
 DELIVERY_METHOD = os.environ.get("DELIVERY_METHOD", "telegram").lower()
 USER_AGENT = "AI-News-Digest/1.0 (+https://github.com/AmirAliRasoulii/AI-News-Digest)"
+
+
+def _post_attempt_budget(candidate_count, batch_size, max_attempts):
+    if candidate_count < 0 or batch_size <= 0 or max_attempts <= 0:
+        raise ValueError("candidate count, batch size, and attempts must be valid")
+    if candidate_count == 0:
+        return 0
+    batch_count = (candidate_count + batch_size - 1) // batch_size
+    return batch_count * max_attempts
 
 
 def _strip_tags(value):
@@ -842,6 +850,7 @@ def _api_error_detail(response, batch_number=1):
 
 
 def summarize_with_llm(articles, on_batch=None):
+    global ACTIVE_POST_LIMIT
     if not LLM_API_KEY:
         raise RuntimeError("LLM_API_KEY is not set")
     if not LLM_MODEL:
@@ -852,6 +861,21 @@ def summarize_with_llm(articles, on_batch=None):
     if LLM_BATCH_SIZE <= 0:
         raise RuntimeError("LLM_BATCH_SIZE must be a positive integer")
     batch_size = min(LLM_BATCH_SIZE, 5) if ACTIVE_MODE == "preview" else LLM_BATCH_SIZE
+    if ACTIVE_MODE == "preview":
+        if ACTIVE_POST_LIMIT is None:
+            ACTIVE_POST_LIMIT = 2
+        post_attempt_budget = ACTIVE_POST_LIMIT
+    else:
+        RUN_METRICS.setdefault("post_attempts", 0)
+        post_attempt_budget = _post_attempt_budget(
+            len(articles), batch_size, LLM_MAX_ATTEMPTS
+        )
+        ACTIVE_POST_LIMIT = RUN_METRICS["post_attempts"] + post_attempt_budget
+    print(
+        f"LLM POST attempt budget: {post_attempt_budget} "
+        f"({len(articles)} candidates, batch size {batch_size}, "
+        f"up to {LLM_MAX_ATTEMPTS} attempts per batch)"
+    )
     endpoint = f"{base_url}/chat/completions"
     headers = {
         "Authorization": f"Bearer {LLM_API_KEY}",
@@ -881,7 +905,7 @@ def summarize_with_llm(articles, on_batch=None):
         response = None
         for attempt in range(1, LLM_MAX_ATTEMPTS + 1):
             if ACTIVE_POST_LIMIT is not None and RUN_METRICS["post_attempts"] >= ACTIVE_POST_LIMIT:
-                raise RuntimeError("MAX_LLM_CALLS_PER_RUN exhausted; digest is incomplete") from None
+                raise RuntimeError("Derived LLM POST attempt budget exhausted; digest is incomplete") from None
             RUN_METRICS.setdefault("post_attempts", 0)
             RUN_METRICS["post_attempts"] += 1
             try:
@@ -1350,7 +1374,7 @@ def main(mode=None):
         raise ValueError("mode must be check-api, preview, or deliver")
     ACTIVE_MODE = mode
     ACTIVE_POST_LIMIT = (
-        min(LLM_MAX_CALLS_PER_RUN, 2) if mode == "preview" else LLM_MAX_CALLS_PER_RUN
+        2 if mode == "preview" else None
     )
     RUN_METRICS = _new_run_metrics()
     try:
@@ -1358,7 +1382,7 @@ def main(mode=None):
         print(
             f"Run mode={mode}; model={LLM_MODEL}; host=api.openai.com; "
             f"batch_size={min(LLM_BATCH_SIZE,5) if mode=='preview' else LLM_BATCH_SIZE}; "
-            f"post_limit={ACTIVE_POST_LIMIT}; candidate_limit="
+            f"post_limit={'2 (preview)' if mode=='preview' else 'derived per candidate batch'}; candidate_limit="
             f"{'10 total (preview)' if mode=='preview' else 'per-source only'}"
         )
         if mode == "check-api":
