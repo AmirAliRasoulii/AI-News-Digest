@@ -7,7 +7,7 @@ A serverless personal news curator based on the original AI-News-Digest project.
 - Schedule: 00:17, 08:17, and 16:17 UTC; gated off by default until the repository owner explicitly enables DIGEST_SCHEDULE_ENABLED=true.
 - Candidates are evaluated together in synchronous batches of 5 per OpenAI API request (configurable), with separate strict decisions for every candidate. This shares prompt overhead without delaying fresh headlines for asynchronous Batch API's completion window. No fixed output-story limit.
 - No fixed output-story limit: only items passing the strict editorial threshold are sent.
-- Default editorial threshold remains 7/10, but the main score is now personalized to the reader: new AI models, developer tools, AI coding, agents, frameworks, APIs, strong papers, and technical benchmarks receive priority when they offer real learning or practical value. A separate industry-impact score provides general context without suppressing a highly relevant niche release. Stories scoring 6.0–6.9 on personal value are considered only as exceptional cases and, if selected, are delivered with the title and score only (no source link, generated body, or other metadata). Stories below 6 are never sent. Stories scoring 7 or above retain the full technical briefing.
+- Default editorial threshold is 6/10. The main score is personalized to the reader: new AI models, developer tools, AI coding, agents, frameworks, APIs, strong papers, and technical benchmarks receive priority when they offer real learning or practical value. A separate industry-impact score provides general context without suppressing a highly relevant niche release. Relevant stories scoring 7 or above receive a full technical briefing; stories scoring 6.0–6.99 are included only when they have a specific, evidence-backed practical or learning value for the reader, and also receive a full brief. Stories below 6 are rejected.
 - Expert-oriented Persian technical briefings: first explain what the central tool, repository, model or technology actually is and does, then what changed, the most relevant evidence and limitations, why it matters for engineering trade-offs, and a specific practical implication. Preserve English technical names, APIs, metrics, versions and benchmark names, but explain central new methods, unfamiliar abbreviations, and benchmarks in short, accessible Persian. The goal is to understand most of the technical story without looking up each term; avoid dense jargon and explain what a benchmark measures before presenting results. Clearly separate established general definitions from facts supplied by the article. Distinguish source claims from cautious analysis; the model sees the supplied excerpt, not the full linked article. Telegram starts directly with the first story and never sends a standalone digest header.
 - Model names, library names, Frameworks, APIs, and technical terms remain in English.
 - URL canonicalization and duplicate headline filtering.
@@ -91,7 +91,7 @@ The CLI --mode takes precedence over RUN_MODE; the default is preview.
 - **preview** may make billable Chat Completions requests, but never sends Telegram/email and never writes or prunes seen.json or llm_state.json. It is hard-capped at 10 candidate articles, 2 total POST attempts, and batch size 5, even if configured limits are higher. Telegram/SMTP credentials are not required.
 - **deliver** is the only mode that may send a digest or mutate production state. It validates the selected delivery method's credentials before collection. Manual GitHub Actions delivery requires the explicit confirm_delivery=true input and the default branch. The workflow does not trigger on push or pull request.
 
-The scheduled workflow remains disabled unless DIGEST_SCHEDULE_ENABLED is set to the exact string true by the repository owner. This PR does not change repository Variables or enable the schedule.
+Scheduled delivery runs from the default branch only when the repository variable DIGEST_SCHEDULE_ENABLED is exactly true. The workflow code does not change this repository setting.
 
 ### Consumption limits and retry policy
 
@@ -103,11 +103,10 @@ Defaults are conservative software-side limits, not account billing limits:
 | LLM_MAX_COMPLETION_TOKENS | 8000 | Completion token ceiling per request |
 | LLM_MAX_ATTEMPTS | 2 | Total attempts per batch, including the first |
 | MAX_LLM_CALLS_PER_RUN | 12 | Shared POST-attempt ceiling across the run and retries |
-| MAX_CANDIDATES_PER_RUN | 50 | New articles selected for evaluation |
-| MAX_CANDIDATES_PER_SOURCE | 10 | Per-source candidate ceiling |
+| MAX_CANDIDATES_PER_SOURCE | 15 | Per-source candidate ceiling |
 | LLM_TIMEOUT_SECONDS | 120 | HTTP timeout |
 
-Candidates are selected round-robin across sources; all arXiv feeds share one source group. Fresh dated articles are ordered newest first, while daily trend snapshots retain collection order. Candidates omitted by a source or run budget are not marked seen. There is no persistent queue for omitted candidates, so some may age out of the freshness window before the next run. These controls reduce exposure but do not guarantee complete news coverage or impose an account-wide monetary cap.
+Overlapping coverage is merged before editorial selection using canonical URLs and the existing normalized-headline similarity rule. The merged item retains each contributing source and its excerpt as labeled evidence, and counts against every source that contributed it. Candidates are selected round-robin across sources; all arXiv feeds share one source group. Fresh dated articles are ordered newest first, while daily trend snapshots retain collection order. Production has no global candidate cap: the per-source ceiling is 15, so the maximum considered is bounded by 15 times the number of represented source groups (with merged stories counted against each source). Preview remains hard-capped at 10 total candidates. The independent MAX_LLM_CALLS_PER_RUN limit can stop evaluation if a batch needs more API attempts; the run reports an incomplete digest instead of silently dropping the remaining candidates. Candidates omitted by a source or preview budget are not marked seen. There is no persistent queue for omitted candidates, so some may age out of the freshness window before the next run. These controls reduce exposure but do not impose an account-wide monetary cap.
 
 Permanent 4xx responses and quota/billing errors are not retried. Recognized transient rate limits and 5xx responses may retry within the shared attempt ceiling. Retry-After is respected up to the local 60-second wait limit; longer waits stop the run. ConnectTimeout may retry within the attempt ceiling. ReadTimeout is ambiguous and is not retried automatically.
 
@@ -138,7 +137,7 @@ Set repository Variables as needed:
 - LLM_MODEL — required exact model ID; no default.
 - LLM_BASE_URL — optional, official OpenAI base URL by default.
 - LLM_BATCH_SIZE, LLM_MAX_COMPLETION_TOKENS, LLM_MAX_ATTEMPTS
-- MAX_LLM_CALLS_PER_RUN, MAX_CANDIDATES_PER_RUN, MAX_CANDIDATES_PER_SOURCE
+- MAX_LLM_CALLS_PER_RUN, MAX_CANDIDATES_PER_SOURCE
 - LLM_TIMEOUT_SECONDS, LLM_REASONING_EFFORT, MIN_IMPORTANCE_SCORE, LOOKBACK_HOURS
 - Optional estimate rates: LLM_INPUT_USD_PER_1M, LLM_CACHED_INPUT_USD_PER_1M, LLM_OUTPUT_USD_PER_1M
 - DIGEST_SCHEDULE_ENABLED — schedule gate; only the exact value true enables scheduled delivery.
@@ -154,10 +153,10 @@ If a run reports a secret as missing, re-open each secret and confirm its **Name
 
 ### Test
 Open Actions → Tests. The test workflow runs on pushes and pull requests with read-only repository permissions and no production Secrets.
-After an external review, run check-api or preview manually first. A manual deliver run is restricted to the default branch and requires confirm_delivery=true. Do not enable the schedule until the owner has reviewed model compatibility, actual usage, Persian output quality, and delivery.
+After reviewing model compatibility, actual usage, Persian output quality, and delivery, the repository owner can enable scheduled delivery by setting DIGEST_SCHEDULE_ENABLED to the exact value true. A manual deliver run is restricted to the default branch and requires confirm_delivery=true.
 
 ## Tuning
-- MIN_IMPORTANCE_SCORE: default 7.0. Increase for fewer, higher-signal items.
+- MIN_IMPORTANCE_SCORE: default 6.0. Increase for fewer, higher-signal items.
 - LOOKBACK_HOURS: default 12, slightly longer than the 8-hour schedule to avoid gaps. All RSS/Atom news, AlphaSignal Latest stories, Reddit posts, and Hugging Face Papers without a valid date inside this window are discarded. Hugging Face Models and GitHub Trending are explicitly daily popularity snapshots, not dated releases.
 - LLM_BASE_URL: optional; must resolve to the official OpenAI API base URL.
 - LLM_MODEL: required exact model ID as a repository Variable; no default or fallback.
@@ -169,7 +168,7 @@ After an external review, run check-api or preview manually first. A manual deli
 - **Technical depth (0–10):** how much reliable technical evidence, implementation detail, architecture, benchmark context, code, or reproducible research the source provides.
 - **Industry impact (0–10):** how broadly the development affects the software/AI ecosystem.
 - A strong AI tool or model can score 9–10 in personal relevance even if its overall industry impact is still modest. A detailed distributed-systems case study can also score 9–10 even when it is not about AI.
-- The standard send threshold remains 7/10; 6.0–6.9 items require explicit exceptional approval. No fixed number of stories is imposed.
+- Stories scoring 7 or above and matching the reader's professional interests are selected for full technical briefs. Stories scoring 6.0–6.99 require a specific evidence-backed practical use, technical lesson, or engineering decision value; the editor must state this rationale, which is included in the digest. Scores below 6 are rejected. No fixed number of stories is imposed.
 
 ## Cost
 - GitHub Actions runs without an always-on server.

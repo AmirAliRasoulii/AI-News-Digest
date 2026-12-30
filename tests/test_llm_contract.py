@@ -13,8 +13,6 @@ def valid_item(index=0, **overrides):
     item = {
         "index": index,
         "keep": False,
-        "exceptional": False,
-        "selection_reason_fa": "",
         "importance_score": 2.0,
         "industry_impact_score": 2.0,
         "technical_depth_score": 1.0,
@@ -27,6 +25,7 @@ def valid_item(index=0, **overrides):
         "why_it_matters_fa": "",
         "technical_note_fa": "",
         "developer_value_fa": "",
+        "selection_reason_fa": "",
         "evidence_type": "verified_source",
     }
     item.update(overrides)
@@ -57,6 +56,8 @@ class LLMContractTests(unittest.TestCase):
         self.assertIs(item_schema["additionalProperties"], False)
         self.assertEqual(set(item_schema["required"]), set(item_schema["properties"]))
         self.assertEqual(item_schema["properties"]["entity_context_fa"], {"type": "string"})
+        self.assertEqual(item_schema["properties"]["selection_reason_fa"], {"type": "string"})
+        self.assertNotIn("exceptional", item_schema["properties"])
 
     def test_payload_omits_sampling_fields_and_optional_reasoning(self):
         payload = build_chat_payload("model-from-env", "system", "user", 8000, "")
@@ -113,25 +114,50 @@ class LLMContractTests(unittest.TestCase):
             with self.subTest(field=field), self.assertRaisesRegex(ValueError, "rejected items"):
                 validate_items([valid_item(0, **{field: "discarded text"})], 1)
 
-    def test_exceptional_score_policy_is_enforced(self):
-        valid_exception = valid_item(
-            0, keep=True, exceptional=True, importance_score=6.8,
-            selection_reason_fa="دلیل مشخص", personal_reason_fa="ارزش مشخص",
-            title_fa="عنوان", summary_fa="خلاصه", why_it_matters_fa="اهمیت",
-            developer_value_fa="کاربرد",
+    def test_score_7_needs_a_full_brief_and_useful_6x_needs_rationale(self):
+        complete_brief = {
+            "title_fa": "عنوان",
+            "summary_fa": "خلاصه",
+            "why_it_matters_fa": "اهمیت",
+            "developer_value_fa": "کاربرد",
+        }
+        valid_seven_score = valid_item(
+            0, keep=True, importance_score=7.0, **complete_brief
         )
-        validate_items([valid_exception], 1)
-        invalid_exception = valid_item(
-            0, keep=True, exceptional=False, importance_score=6.8, title_fa="x"
+        valid_six_ninety_nine_score = valid_item(
+            0, keep=True, importance_score=6.99,
+            selection_reason_fa="برای مقایسه عملی در گردش‌کار ساخت نرم‌افزار مفید است.",
+            **complete_brief
         )
-        with self.assertRaises(ValueError):
-            validate_items([invalid_exception], 1)
-        below_floor = valid_item(
-            0, keep=True, exceptional=True, importance_score=5.9,
-            selection_reason_fa="reason", title_fa="x"
+        validate_items([valid_seven_score], 1)
+        validate_items([valid_six_ninety_nine_score], 1)
+
+        missing_six_reason = valid_item(
+            0, keep=True, importance_score=6.99, **complete_brief
         )
-        with self.assertRaises(ValueError):
-            validate_items([below_floor], 1)
+        with self.assertRaisesRegex(ValueError, "specific selection rationale"):
+            validate_items([missing_six_reason], 1)
+
+        incomplete_six_score = valid_item(
+            0, keep=True, importance_score=6.8, title_fa="عنوان",
+            selection_reason_fa="برای مقایسه عملی در گردش‌کار ساخت نرم‌افزار مفید است.",
+        )
+        with self.assertRaisesRegex(ValueError, "require a full brief"):
+            validate_items([incomplete_six_score], 1)
+
+        below_threshold = valid_item(
+            0, keep=True, importance_score=5.99, **complete_brief
+        )
+        with self.assertRaisesRegex(ValueError, "below the minimum"):
+            validate_items([below_threshold], 1)
+
+        seven_with_exception = valid_item(
+            0, keep=True, importance_score=7.0,
+            selection_reason_fa="This field applies only to 6.x stories.",
+            **complete_brief
+        )
+        with self.assertRaisesRegex(ValueError, "reserved for scores below 7"):
+            validate_items([seven_with_exception], 1)
 
     def test_non_finite_scores_and_bool_as_number_are_rejected(self):
         for value in (float("nan"), float("inf"), True):
