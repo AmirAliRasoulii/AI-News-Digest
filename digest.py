@@ -199,6 +199,9 @@ def _new_run_metrics():
     }
 
 
+RUN_METRICS = _new_run_metrics()
+
+
 def _record_usage(response_data, batch_number, attempt, status):
     usage = response_data.get("usage") if isinstance(response_data, dict) else None
     record = {
