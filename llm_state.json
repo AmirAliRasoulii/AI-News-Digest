@@ -1,5 +1,40 @@
 {
   "entries": {
+    "0454ada1f75e0e90918bf88aa8e6692a8dfdb1ebd9af834ff6afb0a4d7eed2e3": {
+      "canonical_link": "https://www.lawcommentary.com/articles/ibm-visa-green-card-sponsorship-december-31-deadline",
+      "created_at": "2026-12-30T20:50:49.352907+00:00",
+      "decision": {
+        "category": "Industry",
+        "confidence": 40,
+        "developer_value_fa": "",
+        "entity_context_fa": "",
+        "evidence_type": "community_unverified",
+        "exceptional": false,
+        "importance_score": 1.5,
+        "index": 1,
+        "industry_impact_score": 3.2,
+        "keep": false,
+        "personal_reason_fa": "",
+        "selection_reason_fa": "",
+        "summary_fa": "",
+        "technical_depth_score": 0.2,
+        "technical_note_fa": "",
+        "title_fa": "",
+        "why_it_matters_fa": ""
+      },
+      "fingerprint": "7e658b1fa33fb7cd611e66b62dcd6042a5a89f130c0d723cd9b57a426dc3587c",
+      "input": {
+        "excerpt": "Article URL: https://www.lawcommentary.com/articles/ibm-visa-green-card-sponsorship-december-31-deadline Comments URL: https://news.ycombinator.com/item?id=51121758 Points: 204 # Comments: 137",
+        "item_kind": "news",
+        "link": "https://www.lawcommentary.com/articles/ibm-visa-green-card-sponsorship-december-31-deadline",
+        "published": "2026-12-30T17:52:33+00:00",
+        "source": "Hacker News: Front Page",
+        "title": "IBM ends U.S. visa sponsorship for most positions in its consulting division"
+      },
+      "status": "rejected",
+      "story": null,
+      "updated_at": "2026-12-30T20:50:49.352907+00:00"
+    },
     "0663f045dc6f9026c94bc8becf25557f4e966d51da565a8a2e89d1c24efbaad5": {
       "canonical_link": "https://www.theverge.com/ai-artificial-intelligence/1061417/ai-security-hugging-face-openai-anthropic",
       "created_at": "2026-12-30T17:14:41.242104+00:00",
@@ -33,6 +68,41 @@
       "status": "rejected",
       "story": null,
       "updated_at": "2026-12-30T17:14:41.242104+00:00"
+    },
+    "072f81161dfbfe859b925ecf216b1af335ac8599621872ca42a335b226304965": {
+      "canonical_link": "https://the-decoder.com/elon-musks-spacexsi-reportedly-trained-grok-on-claudes-answers",
+      "created_at": "2026-12-30T20:50:37.676691+00:00",
+      "decision": {
+        "category": "Industry",
+        "confidence": 55,
+        "developer_value_fa": "",
+        "entity_context_fa": "",
+        "evidence_type": "community_unverified",
+        "exceptional": false,
+        "importance_score": 4.5,
+        "index": 1,
+        "industry_impact_score": 5.2,
+        "keep": false,
+        "personal_reason_fa": "",
+        "selection_reason_fa": "",
+        "summary_fa": "",
+        "technical_depth_score": 2.0,
+        "technical_note_fa": "",
+        "title_fa": "",
+        "why_it_matters_fa": ""
+      },
+      "fingerprint": "7776727b9d3b3a5874d8acca67b9db32e9e2d7bbe23004f65e05b5da4ac18887",
+      "input": {
+        "excerpt": "For more than a year, SpaceX secretly used Anthropic's models to train Grok, according to The New York Times. When Anthropic cut off access, SpaceX engineers turned to personal accounts and third-party providers. After Anthropic complained, SpaceX eventually shut down training projects involving hundreds of people. The article Elon Musk's SpaceXSI reportedly trained Grok on Claude's answers appeared first on The Decoder .",
+        "item_kind": "news",
+        "link": "https://the-decoder.com/elon-musks-spacexsi-reportedly-trained-grok-on-claudes-answers/",
+        "published": "2026-12-30T17:35:15+00:00",
+        "source": "The Decoder",
+        "title": "Elon Musk's SpaceXSI reportedly trained Grok on Claude's answers"
+      },
+      "status": "rejected",
+      "story": null,
+      "updated_at": "2026-12-30T20:50:37.676691+00:00"
     },
     "0976f4ea76e9e148253e849a95fe3a052f78a5cbe38a8ebb0ce65962cf7252b0": {
       "canonical_link": "https://www.infoq.com/news/2026/12/agoda-rsql-filter-state",
@@ -230,6 +300,41 @@
       },
       "updated_at": "2026-12-30T17:16:19.996477+00:00"
     },
+    "177d5e753514b1400a6b4024611cc0711295faf15199951599c630247b187b62": {
+      "canonical_link": "https://longreads.com/2016/05/03/my-dinner-with-rasputin-2",
+      "created_at": "2026-12-30T20:50:46.507361+00:00",
+      "decision": {
+        "category": "Engineering Practice",
+        "confidence": 99,
+        "developer_value_fa": "",
+        "entity_context_fa": "",
+        "evidence_type": "community_unverified",
+        "exceptional": false,
+        "importance_score": 0.5,
+        "index": 2,
+        "industry_impact_score": 0.2,
+        "keep": false,
+        "personal_reason_fa": "",
+        "selection_reason_fa": "",
+        "summary_fa": "",
+        "technical_depth_score": 0.0,
+        "technical_note_fa": "",
+        "title_fa": "",
+        "why_it_matters_fa": ""
+      },
+      "fingerprint": "e62d35f1ad33a1df975a854ad307004b56bed05d5dcbc1b04c0479a8db1f687e",
+      "input": {
+        "excerpt": "Article URL: https://longreads.com/2016/05/03/my-dinner-with-rasputin-2/ Comments URL: https://news.ycombinator.com/item?id=51122861 Points: 11 # Comments: 1",
+        "item_kind": "news",
+        "link": "https://longreads.com/2016/05/03/my-dinner-with-rasputin-2/",
+        "published": "2026-12-30T19:16:23+00:00",
+        "source": "Hacker News: Front Page",
+        "title": "My Dinner with Rasputin (1924)"
+      },
+      "status": "rejected",
+      "story": null,
+      "updated_at": "2026-12-30T20:50:46.507361+00:00"
+    },
     "215069b50a6cf569c66572b71a989a4d71e6aa222a27119e20bc79580d48e930": {
       "canonical_link": "https://thenewstack.io/ai-models-predictions-2027",
       "created_at": "2026-12-30T17:14:41.242104+00:00",
@@ -263,6 +368,41 @@
       "status": "rejected",
       "story": null,
       "updated_at": "2026-12-30T17:14:41.242104+00:00"
+    },
+    "22deb240acba595a9694ab90697c681fe258322ef6a2de18f17451e95c754bf7": {
+      "canonical_link": "https://www.tgk.dev/",
+      "created_at": "2026-12-30T20:50:26.928793+00:00",
+      "decision": {
+        "category": "Developer Tools",
+        "confidence": 85,
+        "developer_value_fa": "",
+        "entity_context_fa": "",
+        "evidence_type": "product_launch",
+        "exceptional": false,
+        "importance_score": 4.1,
+        "index": 4,
+        "industry_impact_score": 2.7,
+        "keep": false,
+        "personal_reason_fa": "",
+        "selection_reason_fa": "",
+        "summary_fa": "",
+        "technical_depth_score": 1.0,
+        "technical_note_fa": "",
+        "title_fa": "",
+        "why_it_matters_fa": ""
+      },
+      "fingerprint": "b19a361ee9c5275bf3b069c34c65260258a96e6a8efd9110ba34f2751683a089",
+      "input": {
+        "excerpt": "Article URL: https://www.tgk.dev/ Comments URL: https://news.ycombinator.com/item?id=51123381 Points: 6 # Comments: 1",
+        "item_kind": "news",
+        "link": "https://www.tgk.dev/",
+        "published": "2026-12-30T19:51:05+00:00",
+        "source": "Hacker News: Front Page",
+        "title": "Terminal Graphics Kit"
+      },
+      "status": "rejected",
+      "story": null,
+      "updated_at": "2026-12-30T20:50:26.928793+00:00"
     },
     "24298949f1e6504f24b67ca44b93103baf8e951e524af64010f0b31fd9cb8980": {
       "canonical_link": "https://github.com/yushui2022/Moltskin-Browser",
@@ -616,6 +756,41 @@
       },
       "updated_at": "2026-12-30T17:16:16.179831+00:00"
     },
+    "45196804f947b137674601ee5073e9a5921fa8a06949b6ea8664b2f57e387f24": {
+      "canonical_link": "https://www.nytimes.com/2026/12/30/technology/ai-elon-musk-spacex-anthropic-openai.html",
+      "created_at": "2026-12-30T20:50:46.507361+00:00",
+      "decision": {
+        "category": "Industry",
+        "confidence": 30,
+        "developer_value_fa": "",
+        "entity_context_fa": "",
+        "evidence_type": "community_unverified",
+        "exceptional": false,
+        "importance_score": 4.8,
+        "index": 4,
+        "industry_impact_score": 7.0,
+        "keep": false,
+        "personal_reason_fa": "",
+        "selection_reason_fa": "",
+        "summary_fa": "",
+        "technical_depth_score": 1.0,
+        "technical_note_fa": "",
+        "title_fa": "",
+        "why_it_matters_fa": ""
+      },
+      "fingerprint": "6b17bc3b23529a313c8b0acb5981ca0e9124cd586a5553c32d3b9f22f4015743",
+      "input": {
+        "excerpt": "https://archive.ph/G6gAj , https://unwall.app/www.nytimes.com/2026/12/30/technology/ai-... https://www.reuters.com/business/media-telecom/spacex-covert... Comments URL: https://news.ycombinator.com/item?id=51121955 Points: 253 # Comments: 163",
+        "item_kind": "news",
+        "link": "https://www.nytimes.com/2026/12/30/technology/ai-elon-musk-spacex-anthropic-openai.html",
+        "published": "2026-12-30T18:09:34+00:00",
+        "source": "Hacker News: Front Page",
+        "title": "SpaceX covertly used Anthropic AI to train Grok"
+      },
+      "status": "rejected",
+      "story": null,
+      "updated_at": "2026-12-30T20:50:46.507361+00:00"
+    },
     "4919f8c84c8b3ace8436efe049ab48e4b3a73bedf99734985a8be5f600b00efc": {
       "canonical_link": "https://github.com/physicsdolphin/nv-uefi-unlocker",
       "created_at": "2026-12-30T17:33:40.278238+00:00",
@@ -723,6 +898,62 @@
         "why_it_matters": "این بحث نشان می‌دهد بعضی سازندگان کد به‌دنبال محدود کردن کاربردهای مشخص AI از طریق مجوز هستند؛ موضوعی که می‌تواند بر استفاده از کد و ارزیابی ریسک مجوزها اثر بگذارد. بااین‌حال، محبوبیت در GitHub به‌تنهایی اعتبار حقوقی یا پذیرش این مجوز به‌عنوان متن‌باز را ثابت نمی‌کند."
       },
       "updated_at": "2026-12-30T17:16:32.404513+00:00"
+    },
+    "538c496c7d32e684e40f32daa37742eba3fae83f1507a339c0b1bb719fcbeed7": {
+      "canonical_link": "https://thenewstack.io/bytedance-ui-tars-npm-vulnerability",
+      "created_at": "2026-12-30T20:50:26.928793+00:00",
+      "decision": {
+        "category": "Security",
+        "confidence": 62,
+        "developer_value_fa": "برای وابستگی‌های MCP، نسخه نصب‌شده را با نسخه اصلاح‌شده در رجیستری مقایسه کنید و فقط به وضعیت مخزن GitHub اکتفا نکنید. همچنین گردش انتشار را طوری پایش کنید که اصلاح امنیتیِ ادغام‌شده واقعاً به بسته قابل نصب برسد.",
+        "entity_context_fa": "MCP server سرویسی است که ابزار یا داده را از طریق پروتکل MCP در اختیار عامل هوش مصنوعی می‌گذارد. در این خبر نام دقیق دو بسته مشخص نیست؛ گزارش فقط می‌گوید آن‌ها با عامل هوش مصنوعی ByteDance مرتبط‌اند و نسخه‌های npmشان به‌روزرسانی امنیتی را دریافت نکرده‌اند.",
+        "evidence_type": "verified_source",
+        "exceptional": false,
+        "importance_score": 7.5,
+        "index": 3,
+        "industry_impact_score": 7.1,
+        "keep": true,
+        "personal_reason_fa": "",
+        "selection_reason_fa": "",
+        "summary_fa": "گزارش The New Stack می‌گوید ByteDance اصلاح یک نقص امنیتی مهم را نزدیک به شش ماه پیش در GitHub ادغام کرده، اما این اصلاح به نسخه‌های منتشرشده در npm نرسیده است. در نتیجه، جدیدترین نسخه‌های دو MCP server مورد اشاره همچنان بدون آن اصلاح در دسترس بوده‌اند. MCP serverها مسیر اتصال عامل به ابزارها یا منابع داده‌اند و نقص در این لایه می‌تواند مرز امنیتی اجرای عامل را درگیر کند. متن ورودی جزئیات نقص، نام دقیق بسته‌ها، نسخه‌های آسیب‌پذیر و وضعیت انتشار اصلاح پس از گزارش را مشخص نمی‌کند.",
+        "technical_depth_score": 4.2,
+        "technical_note_fa": "npm رجیستری انتشار بسته‌های جاوااسکریپت است؛ ادغام تغییر در GitHub لزوماً نسخه تازه‌ای در رجیستری منتشر نمی‌کند. گزارش فاصله نزدیک به شش‌ماهه میان ادغام اصلاح و رسیدن آن به npm را مطرح می‌کند، اما نوع نقص و روش بهره‌برداری از آن در متن ورودی نیامده است. بنابراین عنوان «critical» را باید ادعای گزارش دانست، نه ارزیابی فنی مستقلاً قابل بررسی از همین اطلاعات.",
+        "title_fa": "رفع آسیب‌پذیری دو MCP server به نسخه‌های npm نرسیده است",
+        "why_it_matters_fa": "این مورد نشان می‌دهد رفع نقص در مخزن کد به‌تنهایی کاربران را ایمن نمی‌کند؛ بسته منتشرشده باید هم اصلاح شود و هم مصرف‌کنندگان آن به نسخه امن مهاجرت کنند. تا وقتی نوع آسیب‌پذیری و نسخه‌های درگیر روشن نباشد، نمی‌توان میزان مواجهه یا اقدام دقیق لازم را تعیین کرد."
+      },
+      "fingerprint": "235e1707e07261dd1a38b8b4024704737acee4ae5fb9f191cfa2bc1bab40702b",
+      "input": {
+        "excerpt": "Nearly six months after ByteDance merged a security fix on GitHub, the latest versions of two MCP servers bundled with The post ByteDance patched a critical AI agent flaw six months ago. The fix never reached npm. appeared first on The New Stack .",
+        "item_kind": "news",
+        "link": "https://thenewstack.io/bytedance-ui-tars-npm-vulnerability/",
+        "published": "2026-12-30T20:16:11+00:00",
+        "source": "The New Stack",
+        "title": "ByteDance patched a critical AI agent flaw six months ago. The fix never reached npm."
+      },
+      "status": "delivered",
+      "story": {
+        "category": "Security",
+        "confidence": 62,
+        "developer_value": "برای وابستگی‌های MCP، نسخه نصب‌شده را با نسخه اصلاح‌شده در رجیستری مقایسه کنید و فقط به وضعیت مخزن GitHub اکتفا نکنید. همچنین گردش انتشار را طوری پایش کنید که اصلاح امنیتیِ ادغام‌شده واقعاً به بسته قابل نصب برسد.",
+        "entity_context": "MCP server سرویسی است که ابزار یا داده را از طریق پروتکل MCP در اختیار عامل هوش مصنوعی می‌گذارد. در این خبر نام دقیق دو بسته مشخص نیست؛ گزارش فقط می‌گوید آن‌ها با عامل هوش مصنوعی ByteDance مرتبط‌اند و نسخه‌های npmشان به‌روزرسانی امنیتی را دریافت نکرده‌اند.",
+        "evidence_type": "verified_source",
+        "exceptional_selection": false,
+        "importance_score": 7.5,
+        "industry_impact_score": 7.1,
+        "item_kind": "news",
+        "link": "https://thenewstack.io/bytedance-ui-tars-npm-vulnerability/",
+        "original_title": "ByteDance patched a critical AI agent flaw six months ago. The fix never reached npm.",
+        "personal_reason": "",
+        "published": "2026-12-30T20:16:11+00:00",
+        "selection_reason": "",
+        "source": "The New Stack",
+        "summary": "گزارش The New Stack می‌گوید ByteDance اصلاح یک نقص امنیتی مهم را نزدیک به شش ماه پیش در GitHub ادغام کرده، اما این اصلاح به نسخه‌های منتشرشده در npm نرسیده است. در نتیجه، جدیدترین نسخه‌های دو MCP server مورد اشاره همچنان بدون آن اصلاح در دسترس بوده‌اند. MCP serverها مسیر اتصال عامل به ابزارها یا منابع داده‌اند و نقص در این لایه می‌تواند مرز امنیتی اجرای عامل را درگیر کند. متن ورودی جزئیات نقص، نام دقیق بسته‌ها، نسخه‌های آسیب‌پذیر و وضعیت انتشار اصلاح پس از گزارش را مشخص نمی‌کند.",
+        "technical_depth_score": 4.2,
+        "technical_note": "npm رجیستری انتشار بسته‌های جاوااسکریپت است؛ ادغام تغییر در GitHub لزوماً نسخه تازه‌ای در رجیستری منتشر نمی‌کند. گزارش فاصله نزدیک به شش‌ماهه میان ادغام اصلاح و رسیدن آن به npm را مطرح می‌کند، اما نوع نقص و روش بهره‌برداری از آن در متن ورودی نیامده است. بنابراین عنوان «critical» را باید ادعای گزارش دانست، نه ارزیابی فنی مستقلاً قابل بررسی از همین اطلاعات.",
+        "title": "رفع آسیب‌پذیری دو MCP server به نسخه‌های npm نرسیده است",
+        "why_it_matters": "این مورد نشان می‌دهد رفع نقص در مخزن کد به‌تنهایی کاربران را ایمن نمی‌کند؛ بسته منتشرشده باید هم اصلاح شود و هم مصرف‌کنندگان آن به نسخه امن مهاجرت کنند. تا وقتی نوع آسیب‌پذیری و نسخه‌های درگیر روشن نباشد، نمی‌توان میزان مواجهه یا اقدام دقیق لازم را تعیین کرد."
+      },
+      "updated_at": "2026-12-30T20:50:51.173483+00:00"
     },
     "53c01cd0dc2baef2497f1816cc6ab3a352e8fbd24b17f7d27246ab7fadd137be": {
       "canonical_link": "https://www.wired.com/story/expired-tired-wired-ai-agents-privacy",
@@ -948,6 +1179,41 @@
       "story": null,
       "updated_at": "2026-12-30T17:14:10.963343+00:00"
     },
+    "5955be6baf0e36709a22cd886783a68d5ca39c40b22fc801e0664963ce796693": {
+      "canonical_link": "https://www.getoru.com/recall",
+      "created_at": "2026-12-30T20:50:49.352907+00:00",
+      "decision": {
+        "category": "Industry",
+        "confidence": 35,
+        "developer_value_fa": "",
+        "entity_context_fa": "",
+        "evidence_type": "community_unverified",
+        "exceptional": false,
+        "importance_score": 1.2,
+        "index": 0,
+        "industry_impact_score": 1.8,
+        "keep": false,
+        "personal_reason_fa": "",
+        "selection_reason_fa": "",
+        "summary_fa": "",
+        "technical_depth_score": 0.2,
+        "technical_note_fa": "",
+        "title_fa": "",
+        "why_it_matters_fa": ""
+      },
+      "fingerprint": "da95d8cd9dfecb94fe82e482b1c1caf3fffe3be8e41795039e2cd5e213943a85",
+      "input": {
+        "excerpt": "Article URL: https://www.getoru.com/recall#refund Comments URL: https://news.ycombinator.com/item?id=51121923 Points: 22 # Comments: 10",
+        "item_kind": "news",
+        "link": "https://www.getoru.com/recall#refund",
+        "published": "2026-12-30T18:06:46+00:00",
+        "source": "Hacker News: Front Page",
+        "title": "All Oru woodburning stove monitors recalled"
+      },
+      "status": "rejected",
+      "story": null,
+      "updated_at": "2026-12-30T20:50:49.352907+00:00"
+    },
     "5be20d1f760a04f11003357591f8552fbf6ac65638f25ad6eab43173f3f58502": {
       "canonical_link": "https://the-decoder.com/alibaba-says-qwen-image-3-5-can-preserve-image-details-through-hundreds-of-edits",
       "created_at": "2026-12-30T17:15:02.257620+00:00",
@@ -1001,6 +1267,41 @@
         "why_it_matters": "حفظ جزئیات در ویرایش‌های تکراری می‌تواند یکی از مشکلات عملی ابزارهای ویرایش تصویری AI را کاهش دهد. فعلاً باید این توانایی را ادعای سازنده دانست؛ اطلاعاتی درباره هزینه، سرعت، مجوز یا کیفیت در آزمون مستقل ارائه نشده است."
       },
       "updated_at": "2026-12-30T17:16:16.179831+00:00"
+    },
+    "5caebb96f7eb1f69877b93c655342d954ab2f4b034f8546bb513c0a56a39e7d9": {
+      "canonical_link": "https://chrs.wales/posts/rss-is-the-best-social-media-networkplatformprotocol,-heres-why.html",
+      "created_at": "2026-12-30T20:50:26.928793+00:00",
+      "decision": {
+        "category": "Engineering Practice",
+        "confidence": 88,
+        "developer_value_fa": "",
+        "entity_context_fa": "",
+        "evidence_type": "community_unverified",
+        "exceptional": false,
+        "importance_score": 3.2,
+        "index": 0,
+        "industry_impact_score": 2.8,
+        "keep": false,
+        "personal_reason_fa": "",
+        "selection_reason_fa": "",
+        "summary_fa": "",
+        "technical_depth_score": 1.2,
+        "technical_note_fa": "",
+        "title_fa": "",
+        "why_it_matters_fa": ""
+      },
+      "fingerprint": "e943573c6be5016e149d26ec824520371514beb12c6e854dae7e32e2862acd85",
+      "input": {
+        "excerpt": "Article URL: https://chrs.wales/posts/rss-is-the-best-social-media-networkplatformprotocol,-heres-why.html Comments URL: https://news.ycombinator.com/item?id=51123718 Points: 38 # Comments: 11",
+        "item_kind": "news",
+        "link": "https://chrs.wales/posts/rss-is-the-best-social-media-networkplatformprotocol,-heres-why.html",
+        "published": "2026-12-30T20:12:23+00:00",
+        "source": "Hacker News: Front Page",
+        "title": "RSS is the best social media network/platform/protocol, here's why"
+      },
+      "status": "rejected",
+      "story": null,
+      "updated_at": "2026-12-30T20:50:26.928793+00:00"
     },
     "6d458a38c2a84c1b9ca31037d714604292c9e42316a3b05dbc10eed00943b142": {
       "canonical_link": "https://thenewstack.io/dim-software-factories-2027",
@@ -1808,6 +2109,41 @@
       },
       "updated_at": "2026-12-30T17:16:22.771975+00:00"
     },
+    "aad47b9977bf0c064c33d3899ed239dd38f4433898cd4ca5aa6b81bb1dd80428": {
+      "canonical_link": "https://massr.net/maths/two-synthetic-rh",
+      "created_at": "2026-12-30T20:50:37.676691+00:00",
+      "decision": {
+        "category": "Engineering Practice",
+        "confidence": 30,
+        "developer_value_fa": "",
+        "entity_context_fa": "",
+        "evidence_type": "community_unverified",
+        "exceptional": false,
+        "importance_score": 3.8,
+        "index": 2,
+        "industry_impact_score": 2.0,
+        "keep": false,
+        "personal_reason_fa": "",
+        "selection_reason_fa": "",
+        "summary_fa": "",
+        "technical_depth_score": 1.5,
+        "technical_note_fa": "",
+        "title_fa": "",
+        "why_it_matters_fa": ""
+      },
+      "fingerprint": "aea4d511a26b1e4a8a2e578f481affb31b0b92597aa0add8c3d41f730fb31851",
+      "input": {
+        "excerpt": "Article URL: https://massr.net/maths/two-synthetic-rh/ Comments URL: https://news.ycombinator.com/item?id=51123175 Points: 14 # Comments: 5",
+        "item_kind": "news",
+        "link": "https://massr.net/maths/two-synthetic-rh/",
+        "published": "2026-12-30T19:38:51+00:00",
+        "source": "Hacker News: Front Page",
+        "title": "Two disjoint Riemann Hypothesis proofs in constantterm/gln, no Challenge.lean"
+      },
+      "status": "rejected",
+      "story": null,
+      "updated_at": "2026-12-30T20:50:37.676691+00:00"
+    },
     "ab57ad452734f7f69e5f74b79a0c54c126dca98a1105a7e2d92ac7718d1230bd": {
       "canonical_link": "https://alphasignal.ai/repo/developer-reginz-turns-claude-code-into-a-text-to-3d-modeling-tool",
       "created_at": "2026-12-30T17:33:40.278238+00:00",
@@ -1896,6 +2232,41 @@
       },
       "updated_at": "2026-12-30T17:33:51.335670+00:00"
     },
+    "ad693d4e78bc57800077887c6d0ce3b896f3b55c83e763783d65e7f2364bd372": {
+      "canonical_link": "https://hidde.blog/links/hollowing-out-the-entirety-of-society-and-economy",
+      "created_at": "2026-12-30T20:50:46.507361+00:00",
+      "decision": {
+        "category": "Industry",
+        "confidence": 80,
+        "developer_value_fa": "",
+        "entity_context_fa": "",
+        "evidence_type": "community_unverified",
+        "exceptional": false,
+        "importance_score": 1.0,
+        "index": 3,
+        "industry_impact_score": 1.5,
+        "keep": false,
+        "personal_reason_fa": "",
+        "selection_reason_fa": "",
+        "summary_fa": "",
+        "technical_depth_score": 0.0,
+        "technical_note_fa": "",
+        "title_fa": "",
+        "why_it_matters_fa": ""
+      },
+      "fingerprint": "9938956190897318cfccb2afe133fd4ea0b18fe5fb542b3f9ca3a49b8f3d16c0",
+      "input": {
+        "excerpt": "Article URL: https://hidde.blog/links/hollowing-out-the-entirety-of-society-and-economy/ Comments URL: https://news.ycombinator.com/item?id=51121966 Points: 40 # Comments: 8",
+        "item_kind": "news",
+        "link": "https://hidde.blog/links/hollowing-out-the-entirety-of-society-and-economy/",
+        "published": "2026-12-30T18:10:57+00:00",
+        "source": "Hacker News: Front Page",
+        "title": "Hollowing out the entirety of society and economy"
+      },
+      "status": "rejected",
+      "story": null,
+      "updated_at": "2026-12-30T20:50:46.507361+00:00"
+    },
     "af959a2bd463da8e5342559a9c29521e77908896231d0ce7160b19a837584c15": {
       "canonical_link": "https://www.infoq.com/news/2026/12/parcel-3-alpha-rust",
       "created_at": "2026-12-30T17:15:50.282624+00:00",
@@ -1950,6 +2321,41 @@
       },
       "updated_at": "2026-12-30T17:16:21.493214+00:00"
     },
+    "b374323a084a770c247fda03e481d572e4e12208fdc8d6fdeaa7ee4858ffe550": {
+      "canonical_link": "https://strict.ai/blog/peer-to-peer-mac-screen-sharing",
+      "created_at": "2026-12-30T20:50:46.507361+00:00",
+      "decision": {
+        "category": "Developer Tools",
+        "confidence": 54,
+        "developer_value_fa": "",
+        "entity_context_fa": "",
+        "evidence_type": "community_unverified",
+        "exceptional": false,
+        "importance_score": 5.8,
+        "index": 1,
+        "industry_impact_score": 3.8,
+        "keep": false,
+        "personal_reason_fa": "",
+        "selection_reason_fa": "",
+        "summary_fa": "",
+        "technical_depth_score": 1.2,
+        "technical_note_fa": "",
+        "title_fa": "",
+        "why_it_matters_fa": ""
+      },
+      "fingerprint": "260d482372fabdb9594e3012ae1e7b174502f40c29b298f97d6aec932f42fc96",
+      "input": {
+        "excerpt": "Article URL: https://strict.ai/blog/peer-to-peer-mac-screen-sharing Comments URL: https://news.ycombinator.com/item?id=51122864 Points: 15 # Comments: 4",
+        "item_kind": "news",
+        "link": "https://strict.ai/blog/peer-to-peer-mac-screen-sharing",
+        "published": "2026-12-30T19:16:35+00:00",
+        "source": "Hacker News: Front Page",
+        "title": "Show HN: Strict – Peer-to-peer Mac screen sharing powered by Tailscale"
+      },
+      "status": "rejected",
+      "story": null,
+      "updated_at": "2026-12-30T20:50:46.507361+00:00"
+    },
     "b5b2d6057599f8be27759ce8e6a9be1a0e3118e204a8fe200ab445ab39c15b2b": {
       "canonical_link": "https://www.reddit.com/r/Anthropic/comments/1yx9zvt/anthropic_is_building_a_program_to_get_rightwing",
       "created_at": "2026-12-30T17:15:32.089661+00:00",
@@ -1983,6 +2389,62 @@
       "status": "rejected",
       "story": null,
       "updated_at": "2026-12-30T17:15:32.089661+00:00"
+    },
+    "bb8a62e8f9d32d7a151647c6e82647a4388cd9fa817b1eac2dfeca6d65eeb027": {
+      "canonical_link": "https://alphasignal.ai/news/nvidia-s-sceneanything-turns-phone-video-into-editable-blender-scenes",
+      "created_at": "2026-12-30T20:50:46.507361+00:00",
+      "decision": {
+        "category": "AI Models",
+        "confidence": 38,
+        "developer_value_fa": "اگر به تولید سه‌بعدی یا بازسازی صحنه می‌پردازید، پیش از اتکا به این ادعاها نمونهٔ خروجی را در Blender بررسی کنید: جداشدن واقعی اجزا، امکان ویرایش مش و پایداری نور و حرکت در طول ویدیو را بسنجید.",
+        "entity_context_fa": "SceneAnything خط لوله‌ای مبتنی بر هوش مصنوعی از NVIDIA است که طبق توضیح ورودی، از ویدیوی گوشی برای ساخت صحنه‌های سه‌بعدی قابل‌ویرایش در Blender استفاده می‌کند. جزئیات معماری، نحوهٔ استفاده و وضعیت دسترسی آن در ورودی مشخص نیست.",
+        "evidence_type": "community_unverified",
+        "exceptional": false,
+        "importance_score": 7.2,
+        "index": 0,
+        "industry_impact_score": 6.8,
+        "keep": true,
+        "personal_reason_fa": "تبدیل ویدیوی معمولی به صحنه‌ای قابل‌ویرایش می‌تواند مسیر تولید محتوای سه‌بعدی را تغییر دهد، اما جزئیات و ارزیابی‌های موجود در ورودی محدودند.",
+        "selection_reason_fa": "",
+        "summary_fa": "AlphaSignal گزارش می‌کند که خط لولهٔ SceneAnything از NVIDIA می‌تواند یک ویدیوی گرفته‌شده با گوشی را به صحنه‌ای قابل‌ویرایش در Blender تبدیل کند. خروجی ادعاشده اجزای جداگانهٔ مش، نورپردازی تنظیم‌شده و حرکت متحرک را در بر می‌گیرد؛ بنابراین هدف صرفاً بازسازی یک تصویر ثابت نیست. متن ورودی مشخص نمی‌کند این قابلیت چگونه از یک ویدیو هندسه و حرکت را استخراج می‌کند، چه محدودیت‌هایی دارد یا برای عموم منتشر شده است. این خبر از یک منبع ثانویه آمده و ادعاهای عملکردی آن در دادهٔ حاضر مستقلاً تأیید نشده‌اند.",
+        "technical_depth_score": 4.2,
+        "technical_note_fa": "در این کاربرد، تبدیل ویدیو به صحنهٔ قابل‌ویرایش یعنی سامانه باید محتوای دوبعدی را به اجزای سه‌بعدی و ویژگی‌هایی مانند نور و حرکت پیوند دهد؛ مش، نمایش هندسهٔ سه‌بعدی یک شیء است. ورودی دربارهٔ روش بازسازی، آزمون‌ها، خطاها یا شرایط فیلم‌برداری توضیحی نمی‌دهد، پس سازوکار دقیق و کیفیت نتیجه در متن حاضر نامعلوم است.",
+        "title_fa": "SceneAnything انویدیا ویدیوی گوشی را به صحنهٔ قابل‌ویرایش Blender تبدیل می‌کند",
+        "why_it_matters_fa": "اگر کیفیت بازسازی و تفکیک اجزا قابل‌قبول باشد، ساخت صحنهٔ سه‌بعدی از ویدیوی در دسترس می‌تواند بخشی از کار دستی در تولید محتوا و پیش‌تصویری‌سازی را کم کند. بااین‌حال، بدون نمونه‌ها و ارزیابی روشن نمی‌توان دربارهٔ دقت هندسه، نور یا حرکت و آمادگی استفادهٔ عملی قضاوت کرد."
+      },
+      "fingerprint": "ccbf25a73e5b5171abc6ab73ee88587dd2bd6f2ca2e3cee948422e003ddf8716",
+      "input": {
+        "excerpt": "NVIDIA's agentic pipeline turns a single phone video into an editable Blender scene with separate meshes, fitted lighting, and animated motion. AlphaSignal page age: 4 hr ago. This is a curated secondary source; verify important claims against the linked source.",
+        "item_kind": "news",
+        "link": "https://alphasignal.ai/news/nvidia-s-sceneanything-turns-phone-video-into-editable-blender-scenes",
+        "published": "2026-12-30T16:49:59.917398+00:00",
+        "source": "AlphaSignal Latest",
+        "title": "NVIDIA's SceneAnything Turns Phone Video Into Editable Blender Scenes"
+      },
+      "status": "delivered",
+      "story": {
+        "category": "AI Models",
+        "confidence": 38,
+        "developer_value": "اگر به تولید سه‌بعدی یا بازسازی صحنه می‌پردازید، پیش از اتکا به این ادعاها نمونهٔ خروجی را در Blender بررسی کنید: جداشدن واقعی اجزا، امکان ویرایش مش و پایداری نور و حرکت در طول ویدیو را بسنجید.",
+        "entity_context": "SceneAnything خط لوله‌ای مبتنی بر هوش مصنوعی از NVIDIA است که طبق توضیح ورودی، از ویدیوی گوشی برای ساخت صحنه‌های سه‌بعدی قابل‌ویرایش در Blender استفاده می‌کند. جزئیات معماری، نحوهٔ استفاده و وضعیت دسترسی آن در ورودی مشخص نیست.",
+        "evidence_type": "community_unverified",
+        "exceptional_selection": false,
+        "importance_score": 7.2,
+        "industry_impact_score": 6.8,
+        "item_kind": "news",
+        "link": "https://alphasignal.ai/news/nvidia-s-sceneanything-turns-phone-video-into-editable-blender-scenes",
+        "original_title": "NVIDIA's SceneAnything Turns Phone Video Into Editable Blender Scenes",
+        "personal_reason": "تبدیل ویدیوی معمولی به صحنه‌ای قابل‌ویرایش می‌تواند مسیر تولید محتوای سه‌بعدی را تغییر دهد، اما جزئیات و ارزیابی‌های موجود در ورودی محدودند.",
+        "published": "2026-12-30T16:49:59.917398+00:00",
+        "selection_reason": "",
+        "source": "AlphaSignal Latest",
+        "summary": "AlphaSignal گزارش می‌کند که خط لولهٔ SceneAnything از NVIDIA می‌تواند یک ویدیوی گرفته‌شده با گوشی را به صحنه‌ای قابل‌ویرایش در Blender تبدیل کند. خروجی ادعاشده اجزای جداگانهٔ مش، نورپردازی تنظیم‌شده و حرکت متحرک را در بر می‌گیرد؛ بنابراین هدف صرفاً بازسازی یک تصویر ثابت نیست. متن ورودی مشخص نمی‌کند این قابلیت چگونه از یک ویدیو هندسه و حرکت را استخراج می‌کند، چه محدودیت‌هایی دارد یا برای عموم منتشر شده است. این خبر از یک منبع ثانویه آمده و ادعاهای عملکردی آن در دادهٔ حاضر مستقلاً تأیید نشده‌اند.",
+        "technical_depth_score": 4.2,
+        "technical_note": "در این کاربرد، تبدیل ویدیو به صحنهٔ قابل‌ویرایش یعنی سامانه باید محتوای دوبعدی را به اجزای سه‌بعدی و ویژگی‌هایی مانند نور و حرکت پیوند دهد؛ مش، نمایش هندسهٔ سه‌بعدی یک شیء است. ورودی دربارهٔ روش بازسازی، آزمون‌ها، خطاها یا شرایط فیلم‌برداری توضیحی نمی‌دهد، پس سازوکار دقیق و کیفیت نتیجه در متن حاضر نامعلوم است.",
+        "title": "SceneAnything انویدیا ویدیوی گوشی را به صحنهٔ قابل‌ویرایش Blender تبدیل می‌کند",
+        "why_it_matters": "اگر کیفیت بازسازی و تفکیک اجزا قابل‌قبول باشد، ساخت صحنهٔ سه‌بعدی از ویدیوی در دسترس می‌تواند بخشی از کار دستی در تولید محتوا و پیش‌تصویری‌سازی را کم کند. بااین‌حال، بدون نمونه‌ها و ارزیابی روشن نمی‌توان دربارهٔ دقت هندسه، نور یا حرکت و آمادگی استفادهٔ عملی قضاوت کرد."
+      },
+      "updated_at": "2026-12-30T20:50:52.439092+00:00"
     },
     "bc414ec4b0adb0bdebf7eb6d2528679c057dfc400f15b291215ab12347a17577": {
       "canonical_link": "https://alphasignal.ai/news/alibaba-s-qwen-image-3-5-survives-100-edit-rounds-without-pixel-drift",
@@ -2051,6 +2513,41 @@
       "status": "rejected",
       "story": null,
       "updated_at": "2026-12-30T17:13:55.072597+00:00"
+    },
+    "c9d7c26e31063d61b692ecbdfbaf8cd28a118b076d4becd93e0df3c3b886e7d4": {
+      "canonical_link": "https://alphasignal.ai/model/huihui-ai-strips-safety-limits-from-qwen4-s-35b-open-source-model",
+      "created_at": "2026-12-30T20:50:37.676691+00:00",
+      "decision": {
+        "category": "AI Models",
+        "confidence": 45,
+        "developer_value_fa": "",
+        "entity_context_fa": "",
+        "evidence_type": "community_unverified",
+        "exceptional": false,
+        "importance_score": 5.8,
+        "index": 0,
+        "industry_impact_score": 4.2,
+        "keep": false,
+        "personal_reason_fa": "",
+        "selection_reason_fa": "",
+        "summary_fa": "",
+        "technical_depth_score": 2.5,
+        "technical_note_fa": "",
+        "title_fa": "",
+        "why_it_matters_fa": ""
+      },
+      "fingerprint": "5d12db5234a961f3699550168a3fa979c22ea05298b890756ad1816285536aac",
+      "input": {
+        "excerpt": "Huihui-ai shipped an abliterated patch that strips refusals from Unsloth's new Dynamic v3.5 GGUFs of Qwen4-35B-A3B, from 1-bit to BF16. AlphaSignal page age: 1 hr ago. This is a curated secondary source; verify important claims against the linked source.",
+        "item_kind": "news",
+        "link": "https://alphasignal.ai/model/huihui-ai-strips-safety-limits-from-qwen4-s-35b-open-source-model",
+        "published": "2026-12-30T19:49:59.917398+00:00",
+        "source": "AlphaSignal Latest",
+        "title": "huihui-ai Strips Safety Limits From Qwen4's 35B Open-Source Model"
+      },
+      "status": "rejected",
+      "story": null,
+      "updated_at": "2026-12-30T20:50:37.676691+00:00"
     },
     "cb8408e188eaf1c5f3697438dac16d3f55e8124e945d1e02c1951bfab6fedae3": {
       "canonical_link": "https://alphasignal.ai/news/alibaba-s-qwen-image-3-5-jumps-118-elo-points-to-rank-third-in-editing",
@@ -2350,6 +2847,41 @@
       "story": null,
       "updated_at": "2026-12-30T17:14:10.963343+00:00"
     },
+    "e0e7eced28e0b000607f891d47d279d3a09bc85c6cf9a7326a371f54c6b161ee": {
+      "canonical_link": "https://yalereview.org/article/yiyun-li-past-imperfect",
+      "created_at": "2026-12-30T20:50:37.676691+00:00",
+      "decision": {
+        "category": "Engineering Practice",
+        "confidence": 90,
+        "developer_value_fa": "",
+        "entity_context_fa": "",
+        "evidence_type": "community_unverified",
+        "exceptional": false,
+        "importance_score": 2.0,
+        "index": 4,
+        "industry_impact_score": 1.0,
+        "keep": false,
+        "personal_reason_fa": "",
+        "selection_reason_fa": "",
+        "summary_fa": "",
+        "technical_depth_score": 0.5,
+        "technical_note_fa": "",
+        "title_fa": "",
+        "why_it_matters_fa": ""
+      },
+      "fingerprint": "43b44106940472e3e7e56867010a2c2157b30613f31e2922f36c0785f734b6b0",
+      "input": {
+        "excerpt": "Article URL: https://yalereview.org/article/yiyun-li-past-imperfect Comments URL: https://news.ycombinator.com/item?id=51122943 Points: 14 # Comments: 3",
+        "item_kind": "news",
+        "link": "https://yalereview.org/article/yiyun-li-past-imperfect",
+        "published": "2026-12-30T19:22:42+00:00",
+        "source": "Hacker News: Front Page",
+        "title": "Past Imperfect: The art of telling the full story"
+      },
+      "status": "rejected",
+      "story": null,
+      "updated_at": "2026-12-30T20:50:37.676691+00:00"
+    },
     "e300b9d05bd04115b2425058c7f7523f907cacec7f6aeb36826f9c42b90e9f24": {
       "canonical_link": "https://alphasignal.ai/paper/uc-davis-brain-implant-reads-sentence-meaning-directly-from-cortical-activity",
       "created_at": "2026-12-30T17:13:55.072597+00:00",
@@ -2438,6 +2970,41 @@
       "story": null,
       "updated_at": "2026-12-30T17:15:50.282624+00:00"
     },
+    "f078334da6b9ca840660a5ccc94967e09239f51c4b263fae0e9f92af22086800": {
+      "canonical_link": "https://the-decoder.com/medical-journal-nejm-ai-makes-ai-checks-a-standard-part-of-peer-review",
+      "created_at": "2026-12-30T20:50:26.928793+00:00",
+      "decision": {
+        "category": "AI Engineering",
+        "confidence": 72,
+        "developer_value_fa": "",
+        "entity_context_fa": "",
+        "evidence_type": "verified_source",
+        "exceptional": false,
+        "importance_score": 5.8,
+        "index": 2,
+        "industry_impact_score": 5.3,
+        "keep": false,
+        "personal_reason_fa": "",
+        "selection_reason_fa": "",
+        "summary_fa": "",
+        "technical_depth_score": 2.4,
+        "technical_note_fa": "",
+        "title_fa": "",
+        "why_it_matters_fa": ""
+      },
+      "fingerprint": "987e2144999fe4cdc1b70941663ad0c394d4602d41a9eb02779828637ece1062",
+      "input": {
+        "excerpt": "Starting in 2027, NEJM AI will require just one outside review instead of two and make AI-assisted editorial checks a standard part of peer review. The change comes as the journal struggles to find enough reviewers to keep up with a surge in submissions. Under the new policy, AI tools may flag errors but not make recommendations. Human editors will still make every decision. The article Medical journal NEJM AI makes AI checks a standard part of peer review appeared first on The Decoder .",
+        "item_kind": "news",
+        "link": "https://the-decoder.com/medical-journal-nejm-ai-makes-ai-checks-a-standard-part-of-peer-review/",
+        "published": "2026-12-30T18:17:47+00:00",
+        "source": "The Decoder",
+        "title": "Medical journal NEJM AI makes AI checks a standard part of peer review"
+      },
+      "status": "rejected",
+      "story": null,
+      "updated_at": "2026-12-30T20:50:26.928793+00:00"
+    },
     "f5abf5aeb9a82a9b0ff922ed78f57935b55e841b3e60992f0df0777929ac6427": {
       "canonical_link": "https://ladybird.org/posts/windows-alpha",
       "created_at": "2026-12-30T17:13:43.501965+00:00",
@@ -2491,6 +3058,118 @@
         "why_it_matters": "این انتشار دامنه آزمایش Ladybird را به کاربران Windows گسترش می‌دهد و می‌تواند بازخورد بیشتری درباره اجرای مرورگر روی این سیستم‌عامل فراهم کند. با توجه به مرحله alpha، فعلاً نباید آن را جایگزینی آماده برای مرورگرهای پایدار دانست."
       },
       "updated_at": "2026-12-30T17:16:31.177915+00:00"
+    },
+    "f5dd71666b0a0f05801aaa786a02a5a8112f5f1437561bab79bf47d3628c90e6": {
+      "canonical_link": "https://alphasignal.ai/paper/columbia-s-relay-lm-folds-retrieval-into-qwen3-4b-hitting-3-29x-faster-responses",
+      "created_at": "2026-12-30T20:50:26.928793+00:00",
+      "decision": {
+        "category": "AI Research",
+        "confidence": 54,
+        "developer_value_fa": "برای ارزیابی این ایده، در کارهای چندمرحله‌ای زمان رسیدن به نخستین توکن و کیفیت پاسخ را در کنار هم با RAG متداول مقایسه کنید؛ به‌ویژه بررسی کنید هزینه آموزش لایه و عملکرد با مجموعه اسناد متفاوت چگونه است.",
+        "entity_context_fa": "ReLay-LM روشی برای ترکیب بازیابی اطلاعات با مدل زبانی است؛ در این گزارش، محور کار ادغام آن با Qwen3-4B برای پرسش‌وپاسخ چندمرحله‌ای است. جزئیات کامل معماری و نحوه دسترسی به مدل در متن ورودی مشخص نیست.",
+        "evidence_type": "community_unverified",
+        "exceptional": false,
+        "importance_score": 8.1,
+        "index": 1,
+        "industry_impact_score": 6.4,
+        "keep": true,
+        "personal_reason_fa": "",
+        "selection_reason_fa": "",
+        "summary_fa": "گروهی از پژوهشگران Columbia و NYU، در ReLay-LM مرحله پیش‌پردازش معمول در تولید افزوده با بازیابی (RAG) را با یک لایه آموزش‌پذیرِ توجه متقاطع تنک جایگزین کرده‌اند. این روش اطلاعات بازیابی‌شده را درون مسیر پردازش مدل Qwen3-4B وارد می‌کند و هدفش کاهش تأخیر در پرسش‌هایی است که پاسخشان به چند مرحله استدلال نیاز دارد. خلاصه منبع از پاسخ‌هایی ۳٫۲۹ برابر سریع‌تر و کاهش حدوداً سه‌برابری زمان رسیدن به نخستین توکن می‌گوید. چون داده ورودی از یک گردآورنده ثانویه است، شرایط دقیق آزمون و جزئیات مقایسه در دسترس نیست و این اعداد را نمی‌توان نتیجه‌ای مستقلاً تأییدشده دانست.",
+        "technical_depth_score": 6.2,
+        "technical_note_fa": "توجه متقاطع به مدل اجازه می‌دهد هنگام پردازش، به اطلاعاتی جدا از متن اصلی ورودی رجوع کند؛ نوع تنک آن این دسترسی را محدودتر می‌کند تا همه بخش‌های اطلاعات بازیابی‌شده به‌طور یکسان پردازش نشوند. طبق خلاصه، این لایه آموزش‌پذیر جای پیش‌پردازش متداول RAG را می‌گیرد. معیار یا مجموعه‌داده مشخصی نام برده نشده است؛ فقط کاهش حدوداً سه‌برابری زمان تا نخستین توکن برای پرسش‌وپاسخ چندمرحله‌ای گزارش شده و مبنای دقیق آن معلوم نیست.",
+        "title_fa": "ReLay-LM بازیابی را در Qwen3-4B ادغام می‌کند و زمان پاسخ را کاهش می‌دهد",
+        "why_it_matters_fa": "در RAG، افزودن اسناد بازیابی‌شده به ورودی می‌تواند زمان پیش‌پردازش را بالا ببرد. اگر ادعای کاهش تأخیر در آزمون‌های چندمرحله‌ای تکرارپذیر باشد، ادغام بازیابی در معماری مدل می‌تواند این گلوگاه را کم کند؛ اما اطلاعات موجود برای سنجش هزینه آموزش، کیفیت پاسخ یا تعمیم به کارهای دیگر کافی نیست."
+      },
+      "fingerprint": "605f8c612c7dc3e8ba2a5dc5197c89f1ffe69c34ecc5c1d7626ecebbd69cf8f5",
+      "input": {
+        "excerpt": "A Columbia and NYU team replaces RAG's prefill step with a trainable sparse cross-attention layer, cutting time to first token by 3x on multi-hop QA. AlphaSignal page age: 48 min ago. This is a curated secondary source; verify important claims against the linked source.",
+        "item_kind": "news",
+        "link": "https://alphasignal.ai/paper/columbia-s-relay-lm-folds-retrieval-into-qwen3-4b-hitting-3-29x-faster-responses",
+        "published": "2026-12-30T20:01:59.917398+00:00",
+        "source": "AlphaSignal Latest",
+        "title": "Columbia's ReLay-LM Folds Retrieval Into Qwen3-4B, Hitting 3.29x Faster Responses"
+      },
+      "status": "delivered",
+      "story": {
+        "category": "AI Research",
+        "confidence": 54,
+        "developer_value": "برای ارزیابی این ایده، در کارهای چندمرحله‌ای زمان رسیدن به نخستین توکن و کیفیت پاسخ را در کنار هم با RAG متداول مقایسه کنید؛ به‌ویژه بررسی کنید هزینه آموزش لایه و عملکرد با مجموعه اسناد متفاوت چگونه است.",
+        "entity_context": "ReLay-LM روشی برای ترکیب بازیابی اطلاعات با مدل زبانی است؛ در این گزارش، محور کار ادغام آن با Qwen3-4B برای پرسش‌وپاسخ چندمرحله‌ای است. جزئیات کامل معماری و نحوه دسترسی به مدل در متن ورودی مشخص نیست.",
+        "evidence_type": "community_unverified",
+        "exceptional_selection": false,
+        "importance_score": 8.1,
+        "industry_impact_score": 6.4,
+        "item_kind": "news",
+        "link": "https://alphasignal.ai/paper/columbia-s-relay-lm-folds-retrieval-into-qwen3-4b-hitting-3-29x-faster-responses",
+        "original_title": "Columbia's ReLay-LM Folds Retrieval Into Qwen3-4B, Hitting 3.29x Faster Responses",
+        "personal_reason": "",
+        "published": "2026-12-30T20:01:59.917398+00:00",
+        "selection_reason": "",
+        "source": "AlphaSignal Latest",
+        "summary": "گروهی از پژوهشگران Columbia و NYU، در ReLay-LM مرحله پیش‌پردازش معمول در تولید افزوده با بازیابی (RAG) را با یک لایه آموزش‌پذیرِ توجه متقاطع تنک جایگزین کرده‌اند. این روش اطلاعات بازیابی‌شده را درون مسیر پردازش مدل Qwen3-4B وارد می‌کند و هدفش کاهش تأخیر در پرسش‌هایی است که پاسخشان به چند مرحله استدلال نیاز دارد. خلاصه منبع از پاسخ‌هایی ۳٫۲۹ برابر سریع‌تر و کاهش حدوداً سه‌برابری زمان رسیدن به نخستین توکن می‌گوید. چون داده ورودی از یک گردآورنده ثانویه است، شرایط دقیق آزمون و جزئیات مقایسه در دسترس نیست و این اعداد را نمی‌توان نتیجه‌ای مستقلاً تأییدشده دانست.",
+        "technical_depth_score": 6.2,
+        "technical_note": "توجه متقاطع به مدل اجازه می‌دهد هنگام پردازش، به اطلاعاتی جدا از متن اصلی ورودی رجوع کند؛ نوع تنک آن این دسترسی را محدودتر می‌کند تا همه بخش‌های اطلاعات بازیابی‌شده به‌طور یکسان پردازش نشوند. طبق خلاصه، این لایه آموزش‌پذیر جای پیش‌پردازش متداول RAG را می‌گیرد. معیار یا مجموعه‌داده مشخصی نام برده نشده است؛ فقط کاهش حدوداً سه‌برابری زمان تا نخستین توکن برای پرسش‌وپاسخ چندمرحله‌ای گزارش شده و مبنای دقیق آن معلوم نیست.",
+        "title": "ReLay-LM بازیابی را در Qwen3-4B ادغام می‌کند و زمان پاسخ را کاهش می‌دهد",
+        "why_it_matters": "در RAG، افزودن اسناد بازیابی‌شده به ورودی می‌تواند زمان پیش‌پردازش را بالا ببرد. اگر ادعای کاهش تأخیر در آزمون‌های چندمرحله‌ای تکرارپذیر باشد، ادغام بازیابی در معماری مدل می‌تواند این گلوگاه را کم کند؛ اما اطلاعات موجود برای سنجش هزینه آموزش، کیفیت پاسخ یا تعمیم به کارهای دیگر کافی نیست."
+      },
+      "updated_at": "2026-12-30T20:50:50.042423+00:00"
+    },
+    "f97169e9dd6c44fa7441b68e97e30c1658ad976a0d0e1d039617af014e02769f": {
+      "canonical_link": "https://alphasignal.ai/repo/pitch-replay-turns-raw-football-footage-into-interactive-2d-analytics",
+      "created_at": "2026-12-30T20:50:37.676691+00:00",
+      "decision": {
+        "category": "AI Engineering",
+        "confidence": 55,
+        "developer_value_fa": "برای نمونه‌سازی ابزارهای تحلیل ورزشی، ورودی و خروجی Pitch Replay را با داده‌های ردیابی و ویدئوی پخش جداگانه آزمایش کنید و دقت مکان‌یابی، هزینه اجرا و کیفیت شاخص‌های تولیدشده را بسنجید؛ جزئیات این سنجش در متن خبر موجود نیست.",
+        "entity_context_fa": "Pitch Replay ابزاری برای تبدیل پخش مسابقه فوتبال یا داده‌های ردیابیِ آماده به بازپخش تعاملی دوبعدی است. خروجی آن برای بررسی و نمایش وضعیت بازی، از جمله مالکیت توپ، پاس‌ها، سرعت بازیکنان و آرایش تیم‌ها به کار می‌آید.",
+        "evidence_type": "community_unverified",
+        "exceptional": false,
+        "importance_score": 7.0,
+        "index": 3,
+        "industry_impact_score": 3.8,
+        "keep": true,
+        "personal_reason_fa": "",
+        "selection_reason_fa": "",
+        "summary_fa": "Pitch Replay ویدئوی پخش فوتبال یا داده‌های ردیابیِ موجود را به یک بازپخش تعاملی دوبعدی تبدیل می‌کند. در این بازپخش می‌توان شاخص‌هایی مانند مالکیت توپ، پاس‌ها، سرعت بازیکنان و شکل آرایش تیم را دید. شرح موجود می‌گوید اجرای آن به GPU نیاز ندارد، اما مشخص نمی‌کند این قابلیت‌ها از ویدئو چگونه استخراج می‌شوند یا چه میزان دقتی دارند. اطلاعاتی درباره نسخه، مجوز، شرایط ارزیابی و روش ساخت پروژه در متن ورودی ارائه نشده است.",
+        "technical_depth_score": 3.5,
+        "technical_note_fa": "داده‌های ردیابی معمولاً موقعیت بازیکنان و توپ را در طول زمان ثبت می‌کنند و می‌توان از آن‌ها برای ساخت نمای دوبعدی و محاسبه شاخص‌هایی مثل سرعت و آرایش تیم استفاده کرد. متن ورودی روشن نمی‌کند Pitch Replay این داده‌ها را از پخش ویدئویی با چه روش بینایی ماشین استخراج می‌کند، یا ادعای «بدون GPU» تحت چه شرایطی برقرار است.",
+        "title_fa": "Pitch Replay از ویدئوی فوتبال، بازپخش تحلیلی دوبعدی می‌سازد",
+        "why_it_matters_fa": "این ابزار می‌تواند تحلیل و مرور تصویری مسابقه را بدون وابستگی به GPU در دسترس‌تر کند؛ بااین‌حال، چون روش استخراج داده و دقت خروجی مشخص نیست، برای کاربرد جدی باید کیفیت نتایج روی ویدئوهای واقعی جداگانه سنجیده شود."
+      },
+      "fingerprint": "7967cfd60f14c7bbc89096a7a9f4f78d81fe2e1c6595b6131f7692ddc768207d",
+      "input": {
+        "excerpt": "Pitch-replay converts football broadcasts or open tracking data into an interactive replay with possession, passes, speeds and team shape, no GPU required. AlphaSignal page age: 2 hr ago. This is a curated secondary source; verify important claims against the linked source.",
+        "item_kind": "news",
+        "link": "https://alphasignal.ai/repo/pitch-replay-turns-raw-football-footage-into-interactive-2d-analytics",
+        "published": "2026-12-30T18:49:59.917398+00:00",
+        "source": "AlphaSignal Latest",
+        "title": "Pitch Replay Turns Raw Football Footage Into Interactive 2D Analytics"
+      },
+      "status": "delivered",
+      "story": {
+        "category": "AI Engineering",
+        "confidence": 55,
+        "developer_value": "برای نمونه‌سازی ابزارهای تحلیل ورزشی، ورودی و خروجی Pitch Replay را با داده‌های ردیابی و ویدئوی پخش جداگانه آزمایش کنید و دقت مکان‌یابی، هزینه اجرا و کیفیت شاخص‌های تولیدشده را بسنجید؛ جزئیات این سنجش در متن خبر موجود نیست.",
+        "entity_context": "Pitch Replay ابزاری برای تبدیل پخش مسابقه فوتبال یا داده‌های ردیابیِ آماده به بازپخش تعاملی دوبعدی است. خروجی آن برای بررسی و نمایش وضعیت بازی، از جمله مالکیت توپ، پاس‌ها، سرعت بازیکنان و آرایش تیم‌ها به کار می‌آید.",
+        "evidence_type": "community_unverified",
+        "exceptional_selection": false,
+        "importance_score": 7.0,
+        "industry_impact_score": 3.8,
+        "item_kind": "news",
+        "link": "https://alphasignal.ai/repo/pitch-replay-turns-raw-football-footage-into-interactive-2d-analytics",
+        "original_title": "Pitch Replay Turns Raw Football Footage Into Interactive 2D Analytics",
+        "personal_reason": "",
+        "published": "2026-12-30T18:49:59.917398+00:00",
+        "selection_reason": "",
+        "source": "AlphaSignal Latest",
+        "summary": "Pitch Replay ویدئوی پخش فوتبال یا داده‌های ردیابیِ موجود را به یک بازپخش تعاملی دوبعدی تبدیل می‌کند. در این بازپخش می‌توان شاخص‌هایی مانند مالکیت توپ، پاس‌ها، سرعت بازیکنان و شکل آرایش تیم را دید. شرح موجود می‌گوید اجرای آن به GPU نیاز ندارد، اما مشخص نمی‌کند این قابلیت‌ها از ویدئو چگونه استخراج می‌شوند یا چه میزان دقتی دارند. اطلاعاتی درباره نسخه، مجوز، شرایط ارزیابی و روش ساخت پروژه در متن ورودی ارائه نشده است.",
+        "technical_depth_score": 3.5,
+        "technical_note": "داده‌های ردیابی معمولاً موقعیت بازیکنان و توپ را در طول زمان ثبت می‌کنند و می‌توان از آن‌ها برای ساخت نمای دوبعدی و محاسبه شاخص‌هایی مثل سرعت و آرایش تیم استفاده کرد. متن ورودی روشن نمی‌کند Pitch Replay این داده‌ها را از پخش ویدئویی با چه روش بینایی ماشین استخراج می‌کند، یا ادعای «بدون GPU» تحت چه شرایطی برقرار است.",
+        "title": "Pitch Replay از ویدئوی فوتبال، بازپخش تحلیلی دوبعدی می‌سازد",
+        "why_it_matters": "این ابزار می‌تواند تحلیل و مرور تصویری مسابقه را بدون وابستگی به GPU در دسترس‌تر کند؛ بااین‌حال، چون روش استخراج داده و دقت خروجی مشخص نیست، برای کاربرد جدی باید کیفیت نتایج روی ویدئوهای واقعی جداگانه سنجیده شود."
+      },
+      "updated_at": "2026-12-30T20:50:53.491223+00:00"
     },
     "fd4f1e2541cf0cd0b5000af3fbaaec43d4f46769aac8391ff5504d00ca57147a": {
       "canonical_link": "https://techcrunch.com/2026/12/30/how-to-turn-off-ai-in-your-google-docs",
