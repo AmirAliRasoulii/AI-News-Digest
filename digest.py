@@ -691,8 +691,7 @@ def _reconcile_seen_from_state(state):
         for entry in state["entries"].values()
         if entry.get("status") in {"delivered", "rejected"}
     ]
-    if links:
-        update_seen_links(links)
+    update_seen_links(links)
 
 
 def _mark_stories_delivered(stories, state=None):
@@ -1224,13 +1223,15 @@ def validate_configuration(mode="deliver"):
         raise ValueError("mode must be one of: check-api, preview, deliver")
     if not LLM_API_KEY:
         raise RuntimeError("LLM_API_KEY is required")
+    _validate_openai_base_url()
+    if mode == "check-api":
+        return
     if not LLM_MODEL:
         raise RuntimeError("LLM_MODEL is required")
-    _validate_openai_base_url()
     _validate_optional_rates()
     if LLM_BATCH_SIZE < 1:
         raise RuntimeError("LLM_BATCH_SIZE must be at least 1")
-    if mode != "deliver":
+    if mode == "preview":
         return
     required = []
     if DELIVERY_METHOD == "telegram":
@@ -1298,8 +1299,9 @@ def main(mode=None):
 
         state = state_store.load_state(LLM_STATE_FILE) if mode == "deliver" else None
         if state is not None:
-            _reconcile_seen_from_state(state)
+            _read_seen_data()
             _prune_delivery_state(state)
+            _reconcile_seen_from_state(state)
 
         all_articles = fetch_articles()
         all_articles.extend(fetch_all_extra_articles(lookback_hours=LOOKBACK_HOURS))

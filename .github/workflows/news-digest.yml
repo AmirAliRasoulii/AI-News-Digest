@@ -113,8 +113,8 @@ jobs:
           LLM_INPUT_USD_PER_1M: ${{ vars.LLM_INPUT_USD_PER_1M }}
           LLM_CACHED_INPUT_USD_PER_1M: ${{ vars.LLM_CACHED_INPUT_USD_PER_1M }}
           LLM_OUTPUT_USD_PER_1M: ${{ vars.LLM_OUTPUT_USD_PER_1M }}
-          MIN_IMPORTANCE_SCORE: "7.0"
-          LOOKBACK_HOURS: "12"
+          MIN_IMPORTANCE_SCORE: ${{ vars.MIN_IMPORTANCE_SCORE || '7.0' }}
+          LOOKBACK_HOURS: ${{ vars.LOOKBACK_HOURS || '12' }}
           DELIVERY_METHOD: telegram
           TELEGRAM_BOT_TOKEN: ${{ env.RUN_MODE == 'deliver' && secrets.TELEGRAM_BOT_TOKEN || '' }}
           TELEGRAM_CHAT_ID: ${{ env.RUN_MODE == 'deliver' && secrets.TELEGRAM_CHAT_ID || '' }}

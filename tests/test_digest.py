@@ -656,7 +656,7 @@ class DigestTests(unittest.TestCase):
     def test_check_api_only_performs_one_models_get(self):
         response=Mock();response.status_code=200;response.ok=True
         with patch.object(digest,"LLM_API_KEY","unit-test-key"), \
-             patch.object(digest,"LLM_MODEL","unit-test-model"), \
+             patch.object(digest,"LLM_MODEL",""), \
              patch.object(digest,"LLM_BASE_URL","https://api.openai.com/v1"), \
              patch.object(digest.requests,"get",return_value=response) as get, \
              patch.object(digest.requests,"post",side_effect=AssertionError("POST forbidden")), \

@@ -71,7 +71,7 @@ The digest uses the official OpenAI API base URL only:
 
 - **LLM_BASE_URL**: optional; defaults to https://api.openai.com/v1. Custom hosts, HTTP, ports, userinfo, query strings, and alternate providers are rejected.
 - **LLM_API_KEY**: required repository Secret. It is never printed or included in the checkpoint.
-- **LLM_MODEL**: required repository Variable containing the exact model ID selected by the repository owner. There is no model default and no automatic provider/model fallback.
+- **LLM_MODEL**: required for preview and deliver; it is the exact repository Variable model ID selected by the owner. check-api does not need a model. There is no model default and no automatic provider/model fallback.
 - The client uses POST /chat/completions with strict Structured Outputs (json_schema). It sends max_completion_tokens, service_tier=default, and the strict schema; it does not send temperature, top_p, or legacy max_tokens.
 - **LLM_REASONING_EFFORT** is optional. Empty means the parameter is omitted; non-empty values are passed as configured, without guessing compatibility.
 
@@ -139,7 +139,7 @@ Set repository Variables as needed:
 - LLM_BASE_URL — optional, official OpenAI base URL by default.
 - LLM_BATCH_SIZE, LLM_MAX_COMPLETION_TOKENS, LLM_MAX_ATTEMPTS
 - MAX_LLM_CALLS_PER_RUN, MAX_CANDIDATES_PER_RUN, MAX_CANDIDATES_PER_SOURCE
-- LLM_TIMEOUT_SECONDS, LLM_REASONING_EFFORT
+- LLM_TIMEOUT_SECONDS, LLM_REASONING_EFFORT, MIN_IMPORTANCE_SCORE, LOOKBACK_HOURS
 - Optional estimate rates: LLM_INPUT_USD_PER_1M, LLM_CACHED_INPUT_USD_PER_1M, LLM_OUTPUT_USD_PER_1M
 - DIGEST_SCHEDULE_ENABLED — schedule gate; only the exact value true enables scheduled delivery.
 
