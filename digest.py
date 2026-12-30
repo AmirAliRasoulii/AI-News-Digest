@@ -355,6 +355,37 @@ def _validate_openai_base_url(value=None):
     return OPENAI_BASE_URL
 
 
+def _api_error_detail(response, batch_number=1):
+    """Return bounded allow-listed metadata; never echo raw response bodies or headers."""
+    status=getattr(response,"status_code",None)
+    if isinstance(status,bool) or not isinstance(status,int): status="unknown"
+    payload={}
+    try:
+        candidate=response.json()
+        if isinstance(candidate,dict): payload=candidate
+    except (ValueError,TypeError,AttributeError):
+        pass
+    error=payload.get("error")
+    if not isinstance(error,dict): error={}
+    fields=[]
+    for key in ("code","type","message"):
+        value=error.get(key)
+        if isinstance(value,(str,int,float)) and not isinstance(value,bool):
+            clean=re.sub(r"[\x00-\x1f\x7f]"," ",str(value))
+            if LLM_API_KEY: clean=clean.replace(LLM_API_KEY,"[REDACTED]")
+            clean=re.sub(r"\s+"," ",clean).strip()
+            if clean: fields.append(f"{key}={clean[:160]}")
+    headers=getattr(response,"headers",{})
+    request_id=headers.get("x-request-id","") if isinstance(headers,dict) else ""
+    if not isinstance(request_id,str): request_id=""
+    request_id=re.sub(r"[^A-Za-z0-9._:-]","",request_id)[:80]
+    if LLM_API_KEY: request_id=request_id.replace(LLM_API_KEY,"[REDACTED]")
+    metadata=[f"HTTP {status}",f"batch={batch_number}"]
+    if request_id: metadata.append(f"request_id={request_id}")
+    metadata.extend(fields)
+    return "; ".join(metadata)[:500]
+
+
 def summarize_with_llm(articles):
     if not LLM_API_KEY:
         raise RuntimeError("LLM_API_KEY is not set")
@@ -372,7 +403,7 @@ def summarize_with_llm(articles):
     }
     selected_stories, processed_links = [], []
 
-    for start in range(0, len(articles), LLM_BATCH_SIZE):
+    for batch_number, start in enumerate(range(0, len(articles), LLM_BATCH_SIZE), start=1):
         batch = articles[start:start + LLM_BATCH_SIZE]
         input_items = [
             {
@@ -419,12 +450,8 @@ def summarize_with_llm(articles):
                 f"OpenAI request redirected (HTTP {status}); redirects are disabled"
             ) from None
         if not getattr(response, "ok", False):
-            request_id = getattr(response, "headers", {}).get("x-request-id", "")
-            detail = _api_error_detail(response)
-            suffix = f"; request_id={request_id}" if request_id else ""
-            raise RuntimeError(
-                f"OpenAI request failed (HTTP {status or 'unknown'}): {detail}{suffix}"
-            ) from None
+            detail = _api_error_detail(response, batch_number=batch_number)
+            raise RuntimeError(f"OpenAI request failed: {detail}") from None
         response_data = response.json()
         batch_results = _extract_openai_json(response_data, len(batch))
 
@@ -682,9 +709,7 @@ def validate_configuration():
             "Missing or empty required environment variables: "
             + ", ".join(missing)
         )
-    parsed_base = urlsplit(LLM_BASE_URL)
-    if parsed_base.scheme not in {"http", "https"} or not parsed_base.netloc:
-        raise RuntimeError("LLM_BASE_URL must be a valid http(s) base URL")
+    _validate_openai_base_url()
     if not LLM_MODEL:
         raise RuntimeError("LLM_MODEL must not be empty")
     if LLM_BATCH_SIZE < 1:

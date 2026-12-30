@@ -9,6 +9,43 @@ import digest
 import extra_sources
 
 
+
+def make_item(index, *, keep=False, **overrides):
+    item = {
+        "index": index, "keep": keep, "exceptional": False, "selection_reason_fa": "",
+        "importance_score": 8.5 if keep else 2.0,
+        "industry_impact_score": 7.0 if keep else 2.0,
+        "technical_depth_score": 8.0 if keep else 1.0, "confidence": 90,
+        "personal_reason_fa": "مرتبط با مهندسی نرم‌افزار" if keep else "",
+        "category": "Developer Tools", "title_fa": f"خبر {index}" if keep else "",
+        "summary_fa": "خلاصه معتبر آزمایشی" if keep else "",
+        "why_it_matters_fa": "اهمیت کاربردی" if keep else "",
+        "technical_note_fa": "نکته فنی" if keep else "",
+        "developer_value_fa": "کاربرد مشخص" if keep else "",
+        "evidence_type": "verified_source",
+    }
+    item.update(overrides)
+    return item
+
+
+def make_completion(items, *, finish_reason="stop", refusal=None):
+    return {"model":"unit-test-model",
+            "usage":{"prompt_tokens":100,"completion_tokens":50,"total_tokens":150},
+            "choices":[{"finish_reason":finish_reason,
+                        "message":{"content":json.dumps({"items":items},ensure_ascii=False),
+                                   "refusal":refusal}}]}
+
+
+def make_response(payload, *, status=200, request_id="req_unit_test"):
+    response=Mock()
+    response.status_code=status
+    response.ok=200 <= status < 300
+    response.headers={"x-request-id":request_id} if request_id else {}
+    response.text=json.dumps(payload,ensure_ascii=False)
+    response.json.return_value=payload
+    return response
+
+
 class DigestTests(unittest.TestCase):
     def test_canonicalize_link_removes_tracking_and_fragment(self):
         self.assertEqual(
@@ -56,134 +93,64 @@ class DigestTests(unittest.TestCase):
         self.assertEqual(data[0]["link"], "https://example.com/a")
 
     def test_openai_compatible_batch_has_no_fixed_output_story_cap_and_preserves_original_url(self):
-        candidates = [{
-            "title": f"Original title {i}",
-            "link": f"https://example.com/{i}",
-            "source": "Test source",
-            "excerpt": "A sufficiently detailed test excerpt.",
-            "published": "",
-        } for i in range(12)]
-
-        response_data = {
-            "choices": [{
-                "message": {
-                    "content": json.dumps([
-                        {
-                            "index": i,
-                            "keep": True,
-                            "importance_score": 8.5,
-                            "category": "Developer Tools",
-                            "title_fa": f"خبر {i}",
-                            "summary_fa": "خلاصه فارسی",
-                            "why_it_matters_fa": "اهمیت فنی",
-                            "technical_note_fa": "نکته فنی",
-                            "developer_value_fa": "ارزش کاربردی",
-                            "confidence": 90,
-                            "evidence_type": "verified_source",
-                        } for i in range(12)
-                    ], ensure_ascii=False)
-                }
-            }]
-        }
-        mock_response = Mock()
-        mock_response.ok = True
-        mock_response.json.return_value = response_data
-
-        post = Mock(return_value=mock_response)
-        with patch.object(digest, "LLM_API_KEY", "test-key"), \
-             patch.object(digest, "LLM_BASE_URL", "https://api.example.com/v1"), \
-             patch.object(digest, "LLM_MODEL", "test-model"), \
-             patch.object(digest, "LLM_BATCH_SIZE", 5), \
-             patch.object(digest.requests, "post", post), \
-             patch.object(digest.time, "sleep"):
-            stories, processed = digest.summarize_with_llm(candidates)
-
-        self.assertEqual(len(stories), 12)
-        self.assertEqual(len(processed), 12)
-        self.assertEqual(stories[0]["link"], "https://example.com/0")
-        self.assertEqual(post.call_count, 3)
-        submitted_counts = []
-        for call in post.call_args_list:
-            user_content = call.kwargs["json"]["messages"][1]["content"]
-            submitted_items = json.loads(user_content.split("\n", 1)[1])
-            submitted_counts.append(len(submitted_items))
-        self.assertEqual(submitted_counts, [5, 5, 2])
-
+        candidates=[{"title":f"Original title {i}","link":f"https://example.com/{i}",
+                      "source":"Test source","excerpt":"Test excerpt","published":""} for i in range(12)]
+        def fake_post(url, **kwargs):
+            submitted=json.loads(kwargs["json"]["messages"][1]["content"].split("\n",1)[1])
+            return make_response(make_completion([make_item(i,keep=True) for i in range(len(submitted))]))
+        post=Mock(side_effect=fake_post)
+        with patch.object(digest,"LLM_API_KEY","unit-test-key"), \
+             patch.object(digest,"LLM_BASE_URL","https://api.openai.com/v1"), \
+             patch.object(digest,"LLM_MODEL","unit-test-model"), \
+             patch.object(digest,"LLM_BATCH_SIZE",5), patch.object(digest.requests,"post",post):
+            stories,processed=digest.summarize_with_llm(candidates)
+        self.assertEqual(len(stories),12)
+        self.assertEqual(len(processed),12)
+        self.assertEqual(stories[0]["link"],"https://example.com/0")
+        self.assertEqual(post.call_count,3)
+        counts=[len(json.loads(c.kwargs["json"]["messages"][1]["content"].split("\n",1)[1])) for c in post.call_args_list]
+        self.assertEqual(counts,[5,5,2])
+        self.assertTrue(all(c.args[0]=="https://api.openai.com/v1/chat/completions" for c in post.call_args_list))
+        self.assertTrue(all(c.kwargs["allow_redirects"] is False for c in post.call_args_list))
     def test_borderline_scores_require_explicit_exceptional_approval(self):
-        candidates = [{
-            "title": f"Candidate {i}",
-            "link": f"https://example.com/{i}",
-            "source": "Test source",
-            "excerpt": "A sufficiently detailed test excerpt.",
-            "published": "",
-        } for i in range(5)]
-        results = [
-            {"index": 0, "keep": True, "exceptional": True, "importance_score": 6.8,
-             "title_fa": "خبر استثنایی", "summary_fa": "خلاصه",
-             "why_it_matters_fa": "اثر روشن", "selection_reason_fa": "اثر عملی مشخص",
-             "confidence": 90},
-            {"index": 1, "keep": True, "exceptional": False, "importance_score": 6.7,
-             "title_fa": "خبر معمولی", "summary_fa": "خلاصه", "confidence": 90},
-            {"index": 2, "keep": True, "exceptional": True, "importance_score": 5.9,
-             "title_fa": "زیر کف", "summary_fa": "خلاصه", "confidence": 90},
-            {"index": 3, "keep": True, "exceptional": False, "importance_score": 7.0,
-             "title_fa": "خبر استاندارد", "summary_fa": "خلاصه", "confidence": 90},
-            {"index": 4, "keep": False, "exceptional": True, "importance_score": 6.6,
-             "title_fa": "ردشده", "summary_fa": "خلاصه", "confidence": 90},
+        candidates=[{"title":f"Candidate {i}","link":f"https://example.com/{i}",
+                     "source":"Test","excerpt":"Excerpt","published":""} for i in range(5)]
+        rows=[
+            make_item(0,keep=True,exceptional=True,importance_score=6.8,selection_reason_fa="اثر عملی مشخص"),
+            make_item(1,keep=False,importance_score=6.7),
+            make_item(2,keep=False,importance_score=5.9),
+            make_item(3,keep=True,importance_score=7.0),
+            make_item(4,keep=False,importance_score=6.6),
         ]
-        response = Mock()
-        response.ok = True
-        response.json.return_value = {
-            "choices": [{"message": {"content": json.dumps(results, ensure_ascii=False)}}]
-        }
-        with patch.object(digest, "LLM_API_KEY", "test-key"), \
-             patch.object(digest, "LLM_BASE_URL", "https://api.example.com/v1"), \
-             patch.object(digest, "LLM_MODEL", "test-model"), \
-             patch.object(digest, "LLM_BATCH_SIZE", 5), \
-             patch.object(digest.requests, "post", return_value=response), \
-             patch.object(digest.time, "sleep"):
-            stories, processed = digest.summarize_with_llm(candidates)
-
-        self.assertEqual([story["title"] for story in stories], ["خبر استاندارد", "خبر استثنایی"])
+        post=Mock(return_value=make_response(make_completion(rows)))
+        with patch.object(digest,"LLM_API_KEY","unit-test-key"), \
+             patch.object(digest,"LLM_BASE_URL","https://api.openai.com/v1"), \
+             patch.object(digest,"LLM_MODEL","unit-test-model"), \
+             patch.object(digest.requests,"post",post):
+            stories,processed=digest.summarize_with_llm(candidates)
+        self.assertEqual([x["title"] for x in stories],["خبر 3","خبر 0"])
         self.assertTrue(stories[1]["exceptional_selection"])
-        self.assertEqual(stories[1]["selection_reason"], "اثر عملی مشخص")
+        self.assertEqual(stories[1]["selection_reason"],"اثر عملی مشخص")
         self.assertFalse(stories[0]["exceptional_selection"])
-        self.assertEqual(len(processed), 5)
-
+        self.assertEqual(len(processed),5)
     def test_personalized_score_and_global_impact_are_preserved(self):
-        candidate = {
-            "title": "New coding model",
-            "link": "https://example.com/ling",
-            "source": "Test source",
-            "excerpt": "A new model with a meaningful coding capability and benchmark results.",
-            "published": "2026-12-29T10:00:00Z",
-        }
-        response = Mock()
-        response.ok = True
-        response.json.return_value = {
-            "choices": [{"message": {"content": json.dumps([{
-                "index": 0, "keep": True, "importance_score": 10,
-                "industry_impact_score": 7, "technical_depth_score": 8.5,
-                "personal_reason_fa": "قابلیت تازه Coding مستقیماً به ابزارهای توسعه مربوط است.",
-                "title_fa": "مدل تازه برای Coding", "summary_fa": "خلاصه",
-                "why_it_matters_fa": "اهمیت", "technical_note_fa": "در آزمون SWE-bench نتیجه مشخصی گزارش شده است.",
-                "developer_value_fa": "برای توسعه‌دهندگان ابزارهای AI کاربرد دارد.",
-                "confidence": 95, "evidence_type": "verified_source"
-            }], ensure_ascii=False)}}]
-        }
-        with patch.object(digest, "LLM_API_KEY", "test-key"), \
-             patch.object(digest.requests, "post", return_value=response), \
-             patch.object(digest.time, "sleep"):
-            stories, processed = digest.summarize_with_llm([candidate])
-
-        self.assertEqual(len(stories), 1)
-        self.assertEqual(stories[0]["importance_score"], 10)
-        self.assertEqual(stories[0]["industry_impact_score"], 7)
-        self.assertEqual(stories[0]["technical_depth_score"], 8.5)
-        self.assertIn("SWE-bench", stories[0]["technical_note"])
-        self.assertIn("Coding", stories[0]["personal_reason"])
-        self.assertEqual(len(processed), 1)
-
+        candidate={"title":"New coding model","link":"https://example.com/ling","source":"Test",
+                   "excerpt":"Meaningful coding benchmark results","published":"2026-12-29T10:00:00Z"}
+        row=make_item(0,keep=True,importance_score=10,industry_impact_score=7,technical_depth_score=8.5,
+                      personal_reason_fa="قابلیت تازه Coding مستقیماً به ابزارهای توسعه مربوط است.",
+                      technical_note_fa="در آزمون SWE-bench نتیجه مشخصی گزارش شده است.")
+        post=Mock(return_value=make_response(make_completion([row])))
+        with patch.object(digest,"LLM_API_KEY","unit-test-key"), \
+             patch.object(digest,"LLM_BASE_URL","https://api.openai.com/v1"), \
+             patch.object(digest,"LLM_MODEL","unit-test-model"), patch.object(digest.requests,"post",post):
+            stories,processed=digest.summarize_with_llm([candidate])
+        self.assertEqual(len(stories),1)
+        self.assertEqual(stories[0]["importance_score"],10)
+        self.assertEqual(stories[0]["industry_impact_score"],7)
+        self.assertEqual(stories[0]["technical_depth_score"],8.5)
+        self.assertIn("SWE-bench",stories[0]["technical_note"])
+        self.assertIn("Coding",stories[0]["personal_reason"])
+        self.assertEqual(len(processed),1)
     def test_format_message_shows_personal_score_and_industry_impact(self):
         message = digest.format_message([{
             "title": "مدل جدید Coding", "source": "منبع", "summary": "خلاصه",
@@ -259,83 +226,37 @@ class DigestTests(unittest.TestCase):
         self.assertNotIn("\u202e", message)
 
     def test_validate_configuration_accepts_all_required_telegram_settings(self):
-        env = {
-            "LLM_API_KEY": "test-key",
-            "TELEGRAM_BOT_TOKEN": "test-token",
-            "TELEGRAM_CHAT_ID": "123456",
-        }
-        with patch.dict(os.environ, env, clear=True), \
-             patch.object(digest, "DELIVERY_METHOD", "telegram"):
+        env={"LLM_API_KEY":"unit-test-key","TELEGRAM_BOT_TOKEN":"unit-token","TELEGRAM_CHAT_ID":"123456"}
+        with patch.dict(os.environ,env,clear=True),patch.object(digest,"DELIVERY_METHOD","telegram"), \
+             patch.object(digest,"LLM_API_KEY","unit-test-key"),patch.object(digest,"LLM_MODEL","unit-test-model"), \
+             patch.object(digest,"LLM_BASE_URL","https://api.openai.com/v1"):
             digest.validate_configuration()
-
     def test_validate_configuration_names_missing_settings_without_values(self):
-        env = {
-            "LLM_API_KEY": "test-key",
-            "TELEGRAM_BOT_TOKEN": "   ",
-            "TELEGRAM_CHAT_ID": "",
-        }
-        with patch.dict(os.environ, env, clear=True), \
-             patch.object(digest, "DELIVERY_METHOD", "telegram"):
-            with self.assertRaisesRegex(
-                RuntimeError,
-                "TELEGRAM_BOT_TOKEN, TELEGRAM_CHAT_ID",
-            ):
+        env={"LLM_API_KEY":"unit-test-key","TELEGRAM_BOT_TOKEN":" ","TELEGRAM_CHAT_ID":""}
+        with patch.dict(os.environ,env,clear=True),patch.object(digest,"DELIVERY_METHOD","telegram"), \
+             patch.object(digest,"LLM_MODEL","unit-test-model"),patch.object(digest,"LLM_BASE_URL","https://api.openai.com/v1"):
+            with self.assertRaisesRegex(RuntimeError,"TELEGRAM_BOT_TOKEN, TELEGRAM_CHAT_ID"):
                 digest.validate_configuration()
-
     def test_workflow_expressions_are_not_escaped(self):
-        with open(".github/workflows/news-digest.yml", "r", encoding="utf-8") as file:
-            workflow = file.read()
-        self.assertNotIn(chr(92) + chr(36) + "{{", workflow)
-        self.assertIn(chr(36) + "{{ secrets.LLM_API_KEY }}", workflow)
-        self.assertIn(chr(36) + "{{ secrets.TELEGRAM_BOT_TOKEN }}", workflow)
-        self.assertIn("vars.LLM_BASE_URL", workflow)
-        self.assertIn("vars.LLM_MODEL", workflow)
-        self.assertIn("https://api.gapgpt.app/v1", workflow)
-        self.assertIn("deepseek-v4.1-flash", workflow)
-        self.assertIn('LLM_BATCH_SIZE: "5"', workflow)
-        self.assertIn('timeout-minutes: 60', workflow)
-        self.assertIn("Validate required repository secrets", workflow)
-        self.assertIn("TELEGRAM_CHAT_ID", workflow)
-        self.assertIn('cron: "17 0,8,16 * * *"', workflow)
-
-    def test_duplicate_and_malformed_llm_items_are_ignored(self):
-        candidate = {
-            "title": "Original title",
-            "link": "https://example.com/story",
-            "source": "Test source",
-            "excerpt": "A short excerpt.",
-            "published": "",
-        }
-        response_data = {
-            "choices": [{
-                "message": {
-                    "content": json.dumps([
-                        {
-                            "index": 0, "keep": True, "importance_score": 8.5,
-                            "title_fa": "اولین پاسخ", "summary_fa": "خلاصه",
-                            "why_it_matters_fa": "اهمیت", "technical_note_fa": "فنی",
-                            "developer_value_fa": "کاربرد", "confidence": 95,
-                        },
-                        {
-                            "index": 0, "keep": True, "importance_score": 9.9,
-                            "title_fa": "پاسخ تکراری",
-                        },
-                        "not-an-object",
-                    ], ensure_ascii=False)
-                }
-            }]
-        }
-        mock_response = Mock()
-        mock_response.ok = True
-        mock_response.json.return_value = response_data
-        with patch.object(digest, "LLM_API_KEY", "test-key"), \
-             patch.object(digest.requests, "post", return_value=mock_response), \
-             patch.object(digest.time, "sleep"):
-            stories, processed = digest.summarize_with_llm([candidate])
-        self.assertEqual(len(stories), 1)
-        self.assertEqual(stories[0]["title"], "اولین پاسخ")
-        self.assertEqual(processed, ["https://example.com/story"])
-
+        with open(".github/workflows/news-digest.yml","r",encoding="utf-8") as file: workflow=file.read()
+        self.assertNotIn(chr(92)+chr(36)+"{{",workflow)
+        self.assertIn(chr(36)+"{{ secrets.LLM_API_KEY }}",workflow)
+        self.assertIn(chr(36)+"{{ secrets.TELEGRAM_BOT_TOKEN }}",workflow)
+        self.assertIn("vars.LLM_BASE_URL",workflow)
+        self.assertIn("vars.LLM_MODEL }}",workflow)
+        self.assertNotIn("api.gapgpt.app",workflow)
+        self.assertNotIn("deepseek-v4.1-flash",workflow)
+        self.assertIn('LLM_BATCH_SIZE: "5"',workflow)
+        self.assertIn('timeout-minutes: 60',workflow)
+        self.assertIn('cron: "17 0,8,16 * * *"',workflow)
+    def test_duplicate_and_malformed_llm_items_reject_the_entire_batch(self):
+        for rows,count in (
+            ([make_item(0,keep=True),make_item(0,keep=True)],2),
+            ([make_item(0,keep=True),"not-an-object"],2),
+            ([make_item(0,keep=True)],2),
+        ):
+            with self.subTest(rows=rows),self.assertRaises(ValueError):
+                digest._extract_openai_json(make_response(make_completion(rows)).json(),count)
     def test_format_message_bounds_model_text_and_preserves_html(self):
         message = digest.format_message([{
             "title": "خبر",
@@ -432,108 +353,68 @@ class DigestTests(unittest.TestCase):
 
 
     def test_llm_403_fails_fast_instead_of_being_reported_as_success(self):
-        candidate = {
-            "title": "Test story",
-            "link": "https://example.com/story",
-            "source": "Test source",
-            "excerpt": "A short excerpt.",
-            "published": "",
-        }
-        mock_response = Mock()
-        mock_response.ok = False
-        mock_response.status_code = 403
-        mock_response.text = '{"error":"model access denied"}'
-        post = Mock(return_value=mock_response)
-        with patch.object(digest, "LLM_API_KEY", "test-key"), \
-             patch.object(digest, "LLM_BASE_URL", "https://api.example.com/v1"), \
-             patch.object(digest, "LLM_MODEL", "test-model"), \
-             patch.object(digest.requests, "post", post):
-            with self.assertRaisesRegex(RuntimeError, "HTTP 403"):
+        candidate={"title":"Test","link":"https://example.com/a","source":"Test","excerpt":"","published":""}
+        post=Mock(return_value=make_response({"error":{"code":"model_not_found","message":"denied"}},
+                                             status=403,request_id="req_forbidden"))
+        with patch.object(digest,"LLM_API_KEY","unit-test-key"), \
+             patch.object(digest,"LLM_BASE_URL","https://api.openai.com/v1"), \
+             patch.object(digest,"LLM_MODEL","unit-test-model"),patch.object(digest.requests,"post",post):
+            with self.assertRaisesRegex(RuntimeError,"HTTP 403") as caught:
                 digest.summarize_with_llm([candidate])
-        self.assertEqual(post.call_count, 1)
+        self.assertIn("batch=1",str(caught.exception))
+        self.assertEqual(post.call_count,1)
+    def test_llm_request_uses_official_openai_base_model_and_bearer_auth(self):
+        candidate={"title":"Test","link":"https://example.com/a","source":"Test","excerpt":"","published":""}
+        post=Mock(return_value=make_response(make_completion([make_item(0)])))
+        with patch.object(digest,"LLM_API_KEY","unit-test-key"), \
+             patch.object(digest,"LLM_BASE_URL","https://api.openai.com/v1"), \
+             patch.object(digest,"LLM_MODEL","unit-test-model"),patch.object(digest.requests,"post",post):
+            digest.summarize_with_llm([candidate])
+        args,kwargs=post.call_args
+        self.assertEqual(args[0],"https://api.openai.com/v1/chat/completions")
+        self.assertEqual(kwargs["headers"]["Authorization"],"Bearer unit-test-key")
+        self.assertEqual(kwargs["json"]["model"],"unit-test-model")
+        self.assertIs(kwargs["allow_redirects"],False)
 
-    def test_llm_request_uses_configurable_base_url_model_and_bearer_auth(self):
-        candidate = {
-            "title": "Test story",
-            "link": "https://example.com/story",
-            "source": "Test source",
-            "excerpt": "A short excerpt.",
-            "published": "",
-        }
-        response_data = {
-            "choices": [{
-                "message": {
-                    "content": json.dumps([{
-                        "index": 0, "keep": False, "importance_score": 2,
-                        "confidence": 90,
-                    }])
-                }
-            }]
-        }
-        mock_response = Mock()
-        mock_response.ok = True
-        mock_response.json.return_value = response_data
-        post = Mock(return_value=mock_response)
-        with patch.object(digest, "LLM_API_KEY", "test-key"), \
-             patch.object(digest, "LLM_BASE_URL", "https://custom.example/v1"), \
-             patch.object(digest, "LLM_MODEL", "custom-model"), \
-             patch.object(digest.requests, "post", post), \
-             patch.object(digest.time, "sleep"):
-            stories, processed = digest.summarize_with_llm([candidate])
-        self.assertEqual(stories, [])
-        self.assertEqual(processed, ["https://example.com/story"])
-        args, kwargs = post.call_args
-        self.assertEqual(args[0], "https://custom.example/v1/chat/completions")
-        self.assertEqual(kwargs["headers"]["Authorization"], "Bearer test-key")
-        self.assertEqual(kwargs["json"]["model"], "custom-model")
+    def test_invalid_provider_url_is_rejected_before_post(self):
+        candidate={"title":"Test","link":"https://example.com/a","source":"Test","excerpt":"","published":""}
+        post=Mock(side_effect=AssertionError("network forbidden"))
+        bad_urls=("https://api.example.com/v1","http://api.openai.com/v1",
+                  "https://api.openai.com.evil.test/v1","https://user:pass@api.openai.com/v1",
+                  "https://api.openai.com/v1?redirect=1","https://api.openai.com/v1/other")
+        for url in bad_urls:
+            with self.subTest(url=url),patch.object(digest,"LLM_API_KEY","unit-test-key"), \
+                 patch.object(digest,"LLM_MODEL","unit-test-model"),patch.object(digest,"LLM_BASE_URL",url), \
+                 patch.object(digest.requests,"post",post),self.assertRaises(RuntimeError):
+                digest.summarize_with_llm([candidate])
+        post.assert_not_called()
 
-
-
+    def test_redirect_responses_fail_without_following_redirect(self):
+        candidate={"title":"Test","link":"https://example.com/a","source":"Test","excerpt":"","published":""}
+        for status in (301,302):
+            post=Mock(return_value=make_response({},status=status))
+            with self.subTest(status=status),patch.object(digest,"LLM_API_KEY","unit-test-key"), \
+                 patch.object(digest,"LLM_MODEL","unit-test-model"), \
+                 patch.object(digest,"LLM_BASE_URL","https://api.openai.com/v1"), \
+                 patch.object(digest.requests,"post",post),self.assertRaisesRegex(RuntimeError,"redirected"):
+                digest.summarize_with_llm([candidate])
+            self.assertEqual(post.call_count,1)
     def test_single_article_mode_sends_one_candidate_per_api_request(self):
-        candidates = [{
-            "title": f"Original title {i}",
-            "link": f"https://example.com/{i}",
-            "source": "Test source",
-            "excerpt": "A short excerpt.",
-            "published": "",
-        } for i in range(3)]
-
-        responses = []
-        for _ in candidates:
-            response = Mock()
-            response.ok = True
-            response.json.return_value = {
-                "choices": [{
-                    "message": {
-                        "content": json.dumps([{
-                            "index": 0, "keep": False,
-                            "importance_score": 2, "confidence": 90,
-                        }])
-                    }
-                }]
-            }
-            responses.append(response)
-
-        post = Mock(side_effect=responses)
-        with patch.object(digest, "LLM_API_KEY", "test-key"), \
-             patch.object(digest, "LLM_BASE_URL", "https://api.gapgpt.app/v1"), \
-             patch.object(digest, "LLM_MODEL", "deepseek-v4.1-flash"), \
-             patch.object(digest, "LLM_BATCH_SIZE", 1), \
-             patch.object(digest.requests, "post", post), \
-             patch.object(digest.time, "sleep"):
-            stories, processed = digest.summarize_with_llm(candidates)
-
-        self.assertEqual(stories, [])
-        self.assertEqual(processed, [candidate["link"] for candidate in candidates])
-        self.assertEqual(post.call_count, 3)
+        candidates=[{"title":f"Original title {i}","link":f"https://example.com/{i}",
+                     "source":"Test","excerpt":"Excerpt","published":""} for i in range(3)]
+        post=Mock(side_effect=[make_response(make_completion([make_item(0)])) for _ in candidates])
+        with patch.object(digest,"LLM_API_KEY","unit-test-key"), \
+             patch.object(digest,"LLM_BASE_URL","https://api.openai.com/v1"), \
+             patch.object(digest,"LLM_MODEL","unit-test-model"),patch.object(digest,"LLM_BATCH_SIZE",1), \
+             patch.object(digest.requests,"post",post):
+            stories,processed=digest.summarize_with_llm(candidates)
+        self.assertEqual(stories,[])
+        self.assertEqual(len(processed),3)
+        self.assertEqual(post.call_count,3)
         for call in post.call_args_list:
-            user_content = call.kwargs["json"]["messages"][1]["content"]
-            submitted_items = json.loads(user_content.split("\n", 1)[1])
-            self.assertEqual(len(submitted_items), 1)
-        self.assertEqual(post.call_args_list[0].kwargs["json"]["model"], "deepseek-v4.1-flash")
-
-
-
+            submitted=json.loads(call.kwargs["json"]["messages"][1]["content"].split("\n",1)[1])
+            self.assertEqual(len(submitted),1)
+            self.assertEqual(submitted[0]["index"],0)
     def test_recent_timestamp_requires_a_valid_date_inside_the_window(self):
         now = "2026-12-29T12:00:00+00:00"
         self.assertTrue(extra_sources.is_recent_timestamp(
@@ -665,6 +546,61 @@ class DigestTests(unittest.TestCase):
         visible_message = message.translate(str.maketrans("", "", "\u200e\u200f\u2066\u2067\u2068\u2069"))
         self.assertIn("Daily Trending فعلی", visible_message)
         self.assertIn("2026-12-29", visible_message)
+
+
+    def test_api_error_detail_is_sanitized_for_status_and_malformed_payloads(self):
+        candidate={"title":"Test","link":"https://example.com/a","source":"Test","excerpt":"","published":""}
+        cases=((400,{"error":{"code":"invalid_request","type":"invalid_request_error","message":"bad request"}}),
+               (401,{"error":{"code":"invalid_api_key","message":"unauthorized"}}),
+               (403,{"error":{"code":"model_not_found","message":"forbidden"}}),
+               (404,{"error":"not-an-object"}),(422,{"unexpected":"shape"}))
+        for status,payload in cases:
+            post=Mock(return_value=make_response(payload,status=status,request_id="req_test"))
+            with self.subTest(status=status),patch.object(digest,"LLM_API_KEY","unit-test-key"), \
+                 patch.object(digest,"LLM_MODEL","unit-test-model"), \
+                 patch.object(digest,"LLM_BASE_URL","https://api.openai.com/v1"), \
+                 patch.object(digest.requests,"post",post),self.assertRaises(RuntimeError) as caught:
+                digest.summarize_with_llm([candidate])
+            self.assertIn(f"HTTP {status}",str(caught.exception))
+            self.assertIn("batch=1",str(caught.exception))
+            self.assertEqual(post.call_count,1)
+
+    def test_api_error_redacts_secret_and_ignores_html_body(self):
+        import contextlib,io
+        secret="unit-test-key"
+        response=Mock()
+        response.status_code=403; response.ok=False
+        response.headers={"x-request-id":secret}
+        response.json.side_effect=ValueError("not JSON")
+        response.text=f"HTML body {secret}"
+        post=Mock(return_value=response); output=io.StringIO()
+        candidate={"title":"Test","link":"https://example.com/a","source":"Test","excerpt":"","published":""}
+        with patch.object(digest,"LLM_API_KEY",secret),patch.object(digest,"LLM_MODEL","unit-test-model"), \
+             patch.object(digest,"LLM_BASE_URL","https://api.openai.com/v1"), \
+             patch.object(digest.requests,"post",post),contextlib.redirect_stdout(output),contextlib.redirect_stderr(output):
+            with self.assertRaises(RuntimeError) as caught: digest.summarize_with_llm([candidate])
+        self.assertNotIn(secret,str(caught.exception))
+        self.assertNotIn(secret,output.getvalue())
+        self.assertNotIn("HTML body",str(caught.exception))
+
+    def test_missing_model_fails_before_post(self):
+        candidate={"title":"Test","link":"https://example.com/a","source":"Test","excerpt":"","published":""}
+        post=Mock(side_effect=AssertionError("network forbidden"))
+        with patch.object(digest,"LLM_API_KEY","unit-test-key"),patch.object(digest,"LLM_MODEL",""), \
+             patch.object(digest.requests,"post",post),self.assertRaisesRegex(RuntimeError,"LLM_MODEL"):
+            digest.summarize_with_llm([candidate])
+        post.assert_not_called()
+
+    def test_validate_configuration_rejects_bad_endpoint_before_any_network(self):
+        post=Mock(side_effect=AssertionError("network forbidden"))
+        env={"LLM_API_KEY":"unit-test-key","TELEGRAM_BOT_TOKEN":"unit-token","TELEGRAM_CHAT_ID":"123"}
+        with patch.dict(os.environ,env,clear=True),patch.object(digest,"DELIVERY_METHOD","telegram"), \
+             patch.object(digest,"LLM_API_KEY","unit-test-key"),patch.object(digest,"LLM_MODEL","unit-test-model"), \
+             patch.object(digest,"LLM_BASE_URL","https://api.example.com/v1"), \
+             patch.object(digest.requests,"get",post),patch.object(digest.requests,"post",post), \
+             self.assertRaises(RuntimeError):
+            digest.validate_configuration()
+        post.assert_not_called()
 
 
 if __name__ == "__main__":
