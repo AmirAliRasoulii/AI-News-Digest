@@ -1,5 +1,40 @@
 {
   "entries": {
+    "028844dfbec70cd44aa664505adab31d082697805e3b9f80b14706157a7e5dcd": {
+      "canonical_link": "https://support.withings.com/hc/en-us/community/posts/54581480694033",
+      "created_at": "2026-12-30T22:09:38.274515+00:00",
+      "decision": {
+        "category": "Security",
+        "confidence": 30,
+        "developer_value_fa": "",
+        "entity_context_fa": "",
+        "evidence_type": "community_unverified",
+        "exceptional": false,
+        "importance_score": 5.5,
+        "index": 4,
+        "industry_impact_score": 4.0,
+        "keep": false,
+        "personal_reason_fa": "",
+        "selection_reason_fa": "",
+        "summary_fa": "",
+        "technical_depth_score": 2.0,
+        "technical_note_fa": "",
+        "title_fa": "",
+        "why_it_matters_fa": ""
+      },
+      "fingerprint": "cbc2853da783c7ceaf8823809b7d187746863d9b0aeb4bee4e446bf614984da6",
+      "input": {
+        "excerpt": "Article URL: https://support.withings.com/hc/en-us/community/posts/54581480694033 Comments URL: https://news.ycombinator.com/item?id=51121469 Points: 180 # Comments: 51",
+        "item_kind": "news",
+        "link": "https://support.withings.com/hc/en-us/community/posts/54581480694033",
+        "published": "2026-12-30T17:30:17+00:00",
+        "source": "Hacker News: Front Page",
+        "title": "Withings' reverses banning GrapheneOS after pressure"
+      },
+      "status": "rejected",
+      "story": null,
+      "updated_at": "2026-12-30T22:09:38.274515+00:00"
+    },
     "0454ada1f75e0e90918bf88aa8e6692a8dfdb1ebd9af834ff6afb0a4d7eed2e3": {
       "canonical_link": "https://www.lawcommentary.com/articles/ibm-visa-green-card-sponsorship-december-31-deadline",
       "created_at": "2026-12-30T20:50:49.352907+00:00",
@@ -157,6 +192,76 @@
         "why_it_matters": "این روش وضعیت جست‌وجو را قابل‌حمل می‌کند و همکاری روی نماهای پیچیده را ساده‌تر می‌سازد. در عین حال، بخش‌های قابل‌تغییر کوئری را محدود می‌کند تا ورودی URL مستقیماً به SQL ناامن تبدیل نشود."
       },
       "updated_at": "2026-12-30T17:16:18.955409+00:00"
+    },
+    "0c33e5b94be3f50ed8ad1cd3c7fc220379bba9b831c358881f07faff8e3d2a6c": {
+      "canonical_link": "https://github.com/xraymemory/shrooms.md",
+      "created_at": "2026-12-30T22:09:42.211462+00:00",
+      "decision": {
+        "category": "AI Agents",
+        "confidence": 20,
+        "developer_value_fa": "",
+        "entity_context_fa": "",
+        "evidence_type": "community_unverified",
+        "exceptional": false,
+        "importance_score": 3.0,
+        "index": 1,
+        "industry_impact_score": 2.0,
+        "keep": false,
+        "personal_reason_fa": "",
+        "selection_reason_fa": "",
+        "summary_fa": "",
+        "technical_depth_score": 1.0,
+        "technical_note_fa": "",
+        "title_fa": "",
+        "why_it_matters_fa": ""
+      },
+      "fingerprint": "840e57b2cbc0e906b556b7a7c2569e4e6449c746128ac46ab5635b300e8d4227",
+      "input": {
+        "excerpt": "Article URL: https://github.com/xraymemory/shrooms.md Comments URL: https://news.ycombinator.com/item?id=51120843 Points: 297 # Comments: 96",
+        "item_kind": "news",
+        "link": "https://github.com/xraymemory/shrooms.md",
+        "published": "2026-12-30T16:34:35+00:00",
+        "source": "Hacker News: Front Page",
+        "title": "Shrooms.md – recreational drugs for your agent"
+      },
+      "status": "rejected",
+      "story": null,
+      "updated_at": "2026-12-30T22:09:42.211462+00:00"
+    },
+    "0e93454cb2159b50d474cf459310f1ced9f4a6e9c64279e91252932362c09d0b": {
+      "canonical_link": "https://www.natesilver.net/p/nobody-asked-for-this-ai-future",
+      "created_at": "2026-12-30T22:09:38.274515+00:00",
+      "decision": {
+        "category": "Industry",
+        "confidence": 20,
+        "developer_value_fa": "",
+        "entity_context_fa": "",
+        "evidence_type": "community_unverified",
+        "exceptional": false,
+        "importance_score": 2.0,
+        "index": 3,
+        "industry_impact_score": 2.5,
+        "keep": false,
+        "personal_reason_fa": "",
+        "selection_reason_fa": "",
+        "summary_fa": "",
+        "technical_depth_score": 1.0,
+        "technical_note_fa": "",
+        "title_fa": "",
+        "why_it_matters_fa": ""
+      },
+      "fingerprint": "d7821f249ff764591aea013f150d4f50482d83c3d03c4c9406b2179da67f5774",
+      "input": {
+        "excerpt": "Article URL: https://www.natesilver.net/p/nobody-asked-for-this-ai-future Comments URL: https://news.ycombinator.com/item?id=51123733 Points: 125 # Comments: 89",
+        "item_kind": "news",
+        "link": "https://www.natesilver.net/p/nobody-asked-for-this-ai-future",
+        "published": "2026-12-30T20:14:05+00:00",
+        "source": "Hacker News: Front Page",
+        "title": "Nobody asked for this AI future"
+      },
+      "status": "rejected",
+      "story": null,
+      "updated_at": "2026-12-30T22:09:38.274515+00:00"
     },
     "136993c1f03a5aed9f4ddc9af67501519c913a21599afafc8364a8b3e2ac3734": {
       "canonical_link": "https://www.washingtonpost.com/nation/2026/12/30/california-is-giving-customers-right-speak-human",
@@ -368,6 +473,41 @@
       "status": "rejected",
       "story": null,
       "updated_at": "2026-12-30T17:14:41.242104+00:00"
+    },
+    "21856c2d66eae6ea1829a80db086765b4df351bbc4dda0213a3bacb3fdd1de25": {
+      "canonical_link": "https://grace.egoist.dev/",
+      "created_at": "2026-12-30T22:09:38.274515+00:00",
+      "decision": {
+        "category": "Languages & Frameworks",
+        "confidence": 20,
+        "developer_value_fa": "",
+        "entity_context_fa": "",
+        "evidence_type": "community_unverified",
+        "exceptional": false,
+        "importance_score": 5.5,
+        "index": 2,
+        "industry_impact_score": 3.5,
+        "keep": false,
+        "personal_reason_fa": "",
+        "selection_reason_fa": "",
+        "summary_fa": "",
+        "technical_depth_score": 1.5,
+        "technical_note_fa": "",
+        "title_fa": "",
+        "why_it_matters_fa": ""
+      },
+      "fingerprint": "3447143808e45c7d3ad32229beee528c975f5f410c4bc2fc8f51a1514724a582",
+      "input": {
+        "excerpt": "Article URL: https://grace.egoist.dev/ Comments URL: https://news.ycombinator.com/item?id=51124433 Points: 8 # Comments: 1",
+        "item_kind": "news",
+        "link": "https://grace.egoist.dev/",
+        "published": "2026-12-30T21:11:31+00:00",
+        "source": "Hacker News: Front Page",
+        "title": "Grace: a systems language that proves its own code"
+      },
+      "status": "rejected",
+      "story": null,
+      "updated_at": "2026-12-30T22:09:38.274515+00:00"
     },
     "22deb240acba595a9694ab90697c681fe258322ef6a2de18f17451e95c754bf7": {
       "canonical_link": "https://www.tgk.dev/",
@@ -1145,6 +1285,41 @@
       },
       "updated_at": "2026-12-30T17:33:51.335670+00:00"
     },
+    "5816854227851d8a29bf1edd2579241f34ee4ac7b12b6e2c2987fe7a9b026ab5": {
+      "canonical_link": "https://alphasignal.ai/repo/nv-uefi-unlocker-doubles-nvidia-geforce-ai-speed-before-windows-even-boots",
+      "created_at": "2026-12-30T22:09:38.274515+00:00",
+      "decision": {
+        "category": "AI Engineering",
+        "confidence": 20,
+        "developer_value_fa": "",
+        "entity_context_fa": "",
+        "evidence_type": "community_unverified",
+        "exceptional": false,
+        "importance_score": 5.5,
+        "index": 1,
+        "industry_impact_score": 4.5,
+        "keep": false,
+        "personal_reason_fa": "",
+        "selection_reason_fa": "",
+        "summary_fa": "",
+        "technical_depth_score": 2.5,
+        "technical_note_fa": "",
+        "title_fa": "",
+        "why_it_matters_fa": ""
+      },
+      "fingerprint": "1c4edcd6c859455fd856e416ed9e5129cdf5e2762934cb5a8f1c7793b57fe0f4",
+      "input": {
+        "excerpt": "A bootable USB tool written in Rust removes NVIDIA's half-speed tensor cap on GeForce cards without flashing VBIOS, with gains verified across RTX 20, 30 and 40 series. AlphaSignal page age: 59 min ago. This is a curated secondary source; verify important claims against the linked source.",
+        "item_kind": "news",
+        "link": "https://alphasignal.ai/repo/nv-uefi-unlocker-doubles-nvidia-geforce-ai-speed-before-windows-even-boots",
+        "published": "2026-12-30T21:10:23.827688+00:00",
+        "source": "AlphaSignal Latest",
+        "title": "nv-uefi-unlocker Doubles NVIDIA GeForce AI Speed Before Windows Even Boots"
+      },
+      "status": "rejected",
+      "story": null,
+      "updated_at": "2026-12-30T22:09:38.274515+00:00"
+    },
     "58eaf3b06eb20ea6400358835c6927b9251ac82324357f39318ae78d3e472ff0": {
       "canonical_link": "https://huggingface.co/facebook/stem-fission",
       "created_at": "2026-12-30T17:14:10.963343+00:00",
@@ -1302,6 +1477,41 @@
       "status": "rejected",
       "story": null,
       "updated_at": "2026-12-30T20:50:26.928793+00:00"
+    },
+    "6bd636d2e3b0aa329b622ab922087aea11fcfb67c7e007186c0fc114ef87500c": {
+      "canonical_link": "https://www.metzdowd.com/pipermail/cryptography/2026-December/039869.html",
+      "created_at": "2026-12-30T22:09:38.274515+00:00",
+      "decision": {
+        "category": "Security",
+        "confidence": 15,
+        "developer_value_fa": "",
+        "entity_context_fa": "",
+        "evidence_type": "community_unverified",
+        "exceptional": false,
+        "importance_score": 2.5,
+        "index": 0,
+        "industry_impact_score": 2.0,
+        "keep": false,
+        "personal_reason_fa": "",
+        "selection_reason_fa": "",
+        "summary_fa": "",
+        "technical_depth_score": 1.0,
+        "technical_note_fa": "",
+        "title_fa": "",
+        "why_it_matters_fa": ""
+      },
+      "fingerprint": "2199ec28ccef68a69a0c3f6f5c1a275be81e68a2bf60405eea84805b2f9096bd",
+      "input": {
+        "excerpt": "Article URL: https://www.metzdowd.com/pipermail/cryptography/2026-December/039869.html Comments URL: https://news.ycombinator.com/item?id=51125003 Points: 3 # Comments: 0",
+        "item_kind": "news",
+        "link": "https://www.metzdowd.com/pipermail/cryptography/2026-December/039869.html",
+        "published": "2026-12-30T21:55:29+00:00",
+        "source": "Hacker News: Front Page",
+        "title": "Cryptography's Main-Character-Syndrome Problem"
+      },
+      "status": "rejected",
+      "story": null,
+      "updated_at": "2026-12-30T22:09:38.274515+00:00"
     },
     "6d458a38c2a84c1b9ca31037d714604292c9e42316a3b05dbc10eed00943b142": {
       "canonical_link": "https://thenewstack.io/dim-software-factories-2027",
@@ -2513,6 +2723,41 @@
       "status": "rejected",
       "story": null,
       "updated_at": "2026-12-30T17:13:55.072597+00:00"
+    },
+    "c158a9dfb67d38bb19ed3c0542fd874d7f9a8f9add4435eccf353b1357649fe8": {
+      "canonical_link": "https://chuck.is/usb-c",
+      "created_at": "2026-12-30T22:09:42.211462+00:00",
+      "decision": {
+        "category": "Engineering Practice",
+        "confidence": 25,
+        "developer_value_fa": "",
+        "entity_context_fa": "",
+        "evidence_type": "community_unverified",
+        "exceptional": false,
+        "importance_score": 4.5,
+        "index": 0,
+        "industry_impact_score": 3.0,
+        "keep": false,
+        "personal_reason_fa": "",
+        "selection_reason_fa": "",
+        "summary_fa": "",
+        "technical_depth_score": 2.0,
+        "technical_note_fa": "",
+        "title_fa": "",
+        "why_it_matters_fa": ""
+      },
+      "fingerprint": "52aacd9e3e285c963a80d747a08fbb19461c8800f18dd373f3f475b09c3af435",
+      "input": {
+        "excerpt": "Article URL: https://chuck.is/usb-c/ Comments URL: https://news.ycombinator.com/item?id=51121362 Points: 244 # Comments: 144",
+        "item_kind": "news",
+        "link": "https://chuck.is/usb-c/",
+        "published": "2026-12-30T17:21:28+00:00",
+        "source": "Hacker News: Front Page",
+        "title": "Down the USB-C rabbit hole"
+      },
+      "status": "rejected",
+      "story": null,
+      "updated_at": "2026-12-30T22:09:42.211462+00:00"
     },
     "c9d7c26e31063d61b692ecbdfbaf8cd28a118b076d4becd93e0df3c3b886e7d4": {
       "canonical_link": "https://alphasignal.ai/model/huihui-ai-strips-safety-limits-from-qwen4-s-35b-open-source-model",
