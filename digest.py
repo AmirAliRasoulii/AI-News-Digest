@@ -203,6 +203,10 @@ RUN_METRICS = _new_run_metrics()
 
 
 def _record_usage(response_data, batch_number, attempt, status):
+    RUN_METRICS.setdefault("usage_unknown_attempts", 0)
+    RUN_METRICS.setdefault("attempts", [])
+    for metric in ("prompt_tokens", "completion_tokens", "total_tokens", "cached_input_tokens", "reasoning_tokens"):
+        RUN_METRICS.setdefault(metric, 0)
     usage = response_data.get("usage") if isinstance(response_data, dict) else None
     record = {
         "batch": batch_number, "attempt": attempt, "status": status,
@@ -238,6 +242,9 @@ def _record_usage(response_data, batch_number, attempt, status):
 
 
 def _usage_report():
+    RUN_METRICS.setdefault("post_attempts", 0)
+    RUN_METRICS.setdefault("usage_unknown_attempts", 0)
+    RUN_METRICS.setdefault("attempts", [])
     report = {key: value for key, value in RUN_METRICS.items() if key != "attempts"}
     report["attempts"] = list(RUN_METRICS.get("attempts", []))
     rates = []
@@ -632,6 +639,7 @@ def summarize_with_llm(articles):
         for attempt in range(1, LLM_MAX_ATTEMPTS + 1):
             if ACTIVE_POST_LIMIT is not None and RUN_METRICS["post_attempts"] >= ACTIVE_POST_LIMIT:
                 raise RuntimeError("MAX_LLM_CALLS_PER_RUN exhausted; digest is incomplete") from None
+            RUN_METRICS.setdefault("post_attempts", 0)
             RUN_METRICS["post_attempts"] += 1
             try:
                 response = requests.post(
@@ -1048,44 +1056,6 @@ def main(mode=None):
         print("LLM usage summary: " + json.dumps(_usage_report(), ensure_ascii=False, sort_keys=True))
         ACTIVE_MODE = None
         ACTIVE_POST_LIMIT = None
-
-
-def main():
-    validate_configuration()
-    all_articles = fetch_articles()
-    extra_articles = fetch_all_extra_articles(lookback_hours=LOOKBACK_HOURS)
-    all_articles.extend(extra_articles)
-    print(f"Fetched {len(all_articles)} total articles/items")
-    fresh = dedupe_against_seen(all_articles)
-    print(f"{len(fresh)} unseen unique candidates after deduplication")
-    if not fresh:
-        print("No new candidates this run.")
-        return
-
-    stories, processed_links = summarize_with_llm(fresh)
-    selected_links = {canonicalize_link(story["link"]) for story in stories}
-    rejected_links = [
-        link for link in processed_links
-        if canonicalize_link(link) not in selected_links
-    ]
-
-    if stories:
-        try:
-            message = format_message(stories)
-            if DELIVERY_METHOD == "telegram":
-                send_telegram(message)
-            elif DELIVERY_METHOD == "email":
-                send_email(message)
-            else:
-                raise ValueError(f"Unknown DELIVERY_METHOD: {DELIVERY_METHOD}")
-            print(f"Delivered {len(stories)} selected stories via {DELIVERY_METHOD}")
-        except Exception:
-            update_seen_links(rejected_links)
-            raise
-    else:
-        print("No story met the editorial threshold; Telegram stays quiet.")
-
-    update_seen_links(processed_links)
 
 
 if __name__ == "__main__":

@@ -235,7 +235,8 @@ class DigestTests(unittest.TestCase):
     def test_validate_configuration_names_missing_settings_without_values(self):
         env={"LLM_API_KEY":"unit-test-key","TELEGRAM_BOT_TOKEN":" ","TELEGRAM_CHAT_ID":""}
         with patch.dict(os.environ,env,clear=True),patch.object(digest,"DELIVERY_METHOD","telegram"), \
-             patch.object(digest,"LLM_MODEL","unit-test-model"),patch.object(digest,"LLM_BASE_URL","https://api.openai.com/v1"):
+             patch.object(digest,"LLM_API_KEY","unit-test-key"),patch.object(digest,"LLM_MODEL","unit-test-model"), \
+             patch.object(digest,"LLM_BASE_URL","https://api.openai.com/v1"):
             with self.assertRaisesRegex(RuntimeError,"TELEGRAM_BOT_TOKEN, TELEGRAM_CHAT_ID"):
                 digest.validate_configuration()
     def test_workflow_expressions_are_not_escaped(self):
@@ -247,7 +248,7 @@ class DigestTests(unittest.TestCase):
         self.assertIn("vars.LLM_MODEL }}",workflow)
         self.assertNotIn("api.gapgpt.app",workflow)
         self.assertNotIn("deepseek-v4.1-flash",workflow)
-        self.assertIn('LLM_BATCH_SIZE: "5"',workflow)
+        self.assertIn("LLM_BATCH_SIZE: ${{ vars.LLM_BATCH_SIZE || '5' }}",workflow)
         self.assertIn('timeout-minutes: 60',workflow)
         self.assertIn('cron: "17 0,8,16 * * *"',workflow)
     def test_duplicate_and_malformed_llm_items_reject_the_entire_batch(self):
@@ -557,15 +558,13 @@ class DigestTests(unittest.TestCase):
                (404,{"error":"not-an-object"}),(422,{"unexpected":"shape"}))
         for status,payload in cases:
             post=Mock(return_value=make_response(payload,status=status,request_id="req_test"))
-            with self.subTest(status=status),patch.object(digest,"LLM_API_KEY","unit-test-key"), \
-                 patch.object(digest,"LLM_MODEL","unit-test-model"), \
-                 patch.object(digest,"LLM_BASE_URL","https://api.openai.com/v1"), \
-                 patch.object(digest.requests,"post",post),self.assertRaises(RuntimeError) as caught:
-                digest.summarize_with_llm([candidate])
+            with patch.object(digest,"LLM_API_KEY","unit-test-key"),patch.object(digest,"LLM_MODEL","unit-test-model"), \
+                 patch.object(digest,"LLM_BASE_URL","https://api.openai.com/v1"),patch.object(digest.requests,"post",post):
+                with self.assertRaises(RuntimeError) as caught:
+                    digest.summarize_with_llm([candidate])
             self.assertIn(f"HTTP {status}",str(caught.exception))
             self.assertIn("batch=1",str(caught.exception))
             self.assertEqual(post.call_count,1)
-
     def test_api_error_redacts_secret_and_ignores_html_body(self):
         import contextlib,io
         secret="unit-test-key"
