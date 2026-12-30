@@ -62,7 +62,7 @@ _RELATIVE_AGE_RE = re.compile(
 
 
 def request_with_retry(url, headers=None, params=None, timeout=REQUEST_TIMEOUT, attempts=3):
-    """GET with small bounded retries for rate limits and transient server errors."""
+    """GET with bounded retries; permanent HTTP errors are returned to caller immediately."""
     last_error = None
     for attempt in range(max(1, attempts)):
         try:
@@ -70,31 +70,46 @@ def request_with_retry(url, headers=None, params=None, timeout=REQUEST_TIMEOUT, 
                 url, headers=headers or {"User-Agent": USER_AGENT},
                 params=params, timeout=timeout,
             )
+            if response.status_code in {403, 404}:
+                response.raise_for_status()
             if response.status_code in _RETRYABLE_STATUS:
-                if attempt + 1 < attempts:
-                    retry_after = response.headers.get("Retry-After", "")
+                if attempt + 1 >= attempts:
+                    response.raise_for_status()
+                raw = response.headers.get("Retry-After", "")
+                try:
+                    delay = float(raw)
+                except (TypeError, ValueError):
                     try:
-                        delay = min(8, max(1, int(float(retry_after))))
-                    except (TypeError, ValueError):
-                        delay = min(8, 2 ** attempt)
-                    print(
-                        f"HTTP {response.status_code} from {url}; "
-                        f"retrying in {delay}s ({attempt + 1}/{attempts})"
-                    )
-                    time.sleep(delay)
-                    continue
+                        parsed = email.utils.parsedate_to_datetime(raw)
+                        if parsed.tzinfo is None:
+                            parsed = parsed.replace(tzinfo=timezone.utc)
+                        delay = max(0.0, (parsed-datetime.now(timezone.utc)).total_seconds())
+                    except (TypeError, ValueError, OverflowError):
+                        delay = float(2 ** attempt)
+                if delay > 8:
+                    raise RuntimeError("Feed Retry-After exceeds the local 8-second wait limit")
+                time.sleep(max(0.0, delay))
+                continue
             response.raise_for_status()
             return response
+        except requests.HTTPError:
+            raise
+        except (
+            requests.exceptions.SSLError,
+            requests.exceptions.InvalidURL,
+            requests.exceptions.MissingSchema,
+            requests.exceptions.InvalidSchema,
+            requests.exceptions.InvalidHeader,
+        ):
+            raise
         except requests.RequestException as exc:
             last_error = exc
             if attempt + 1 >= attempts:
                 raise
-            delay = min(8, 2 ** attempt)
-            print(f"Request failed for {url}: {exc}; retrying in {delay}s")
-            time.sleep(delay)
+            time.sleep(min(8, 2 ** attempt))
     if last_error:
         raise last_error
-    raise RuntimeError(f"Could not fetch {url}")
+    raise RuntimeError("Feed request could not be completed")
 
 
 def _parse_timestamp(value):

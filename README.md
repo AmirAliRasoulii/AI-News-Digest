@@ -1,12 +1,10 @@
 # AI & Software News Digest (Persian Telegram)
 
-A serverless personal news curator based on the original AI-News-Digest project.
-It runs on GitHub Actions every 8 hours, collects AI and software news, asks
-a configurable OpenAI-compatible LLM to select and explain high-signal items in Persian, and sends them to Telegram.
+A serverless personal news curator based on the original AI-News-Digest project. GitHub Actions retains an eight-hour schedule, but scheduled delivery is disabled unless the repository variable DIGEST_SCHEDULE_ENABLED is exactly true. Manual runs default to a safe preview. The application uses the official OpenAI Chat Completions endpoint.
 
 ## Behavior
 
-- Scheduled at 00:17, 08:17, and 16:17 UTC.
+- Schedule: 00:17, 08:17, and 16:17 UTC; gated off by default until the repository owner explicitly enables DIGEST_SCHEDULE_ENABLED=true.
 - Candidates are evaluated in batches of 5 per API request; the model still returns an independent decision and explanation for every candidate. No fixed output-story limit.
 - No fixed output-story limit: only items passing the strict editorial threshold are sent.
 - Default editorial threshold remains 7/10, but the main score is now personalized to the reader: new AI models, developer tools, AI coding, agents, frameworks, APIs, strong papers, and technical benchmarks receive priority when they offer real learning or practical value. A separate industry-impact score provides general context without suppressing a highly relevant niche release. Stories scoring 6.0–6.9 on personal value are considered only as exceptional cases; stories below 6 are never sent.
@@ -14,9 +12,9 @@ a configurable OpenAI-compatible LLM to select and explain high-signal items in 
 - Model names, library names, Frameworks, APIs, and technical terms remain in English.
 - URL canonicalization and duplicate headline filtering.
 - Strict publication-date filtering: stale or undated news and papers are rejected; HF Models and GitHub daily trends are explicitly labeled as current popularity signals, not new releases.
-- 45-day sent/processed history to reduce repeated model and repository trend alerts.
+- A durable per-article ledger (llm_state.json) separates rejected, pending-delivery, delivered, and expired decisions; seen.json remains the 45-day delivery/dedupe history.
 - No empty digest. If the LLM provider fails, raw headlines are not sent and the workflow fails visibly.
-- Selected stories are marked seen only after successful delivery to Telegram.
+- Valid model rejections are checkpointed before being marked seen. Selected stories are marked seen only after their Telegram chunk or email delivery is confirmed.
 
 ## Sources
 
@@ -58,7 +56,7 @@ Additional sources:
 - Cloudflare Blog (networking, distributed systems, performance and security)
 - GitHub Changelog (developer platform, Copilot and tooling changes)
 
-Every RSS/Atom source is checked against its publication timestamp and the `LOOKBACK_HOURS` window; missing or stale dates are rejected. The run log prints fresh and skipped counts for each feed. AlphaSignal's Latest page is parsed separately using its visible relative publication age; the newsletter RSS remains as a complementary source. Reddit uses its JSON listing and `created_utc` instead of the previously failing RSS URL. Requests retry transient 429/5xx responses up to three times. A source timeout, 403, or feed-format problem is logged and skipped without stopping other collectors.
+Every RSS/Atom source is checked against its publication timestamp and the `LOOKBACK_HOURS` window; missing or stale dates are rejected. The run log prints fresh and skipped counts for each feed. AlphaSignal's Latest page is parsed separately using its visible relative publication age; the newsletter RSS remains as a complementary source. Reddit uses its JSON listing and `created_utc` instead of the previously failing RSS URL. Feed GETs retry only transient 429/5xx and network errors with bounded waits. HTTP 403/404 are returned to the collector without a second request; a failed source is logged and skipped without stopping other collectors.
 
 ## Setup
 
@@ -67,26 +65,87 @@ Every RSS/Atom source is checked against its publication timestamp and the `LOOK
 2. Send /start to your bot.
 3. Get the chat ID from the Telegram Bot API getUpdates endpoint using your bot token.
 
-### LLM provider (GapGPT API + DeepSeek model)
-Keep your existing GapGPT API key and base URL: `https://api.gapgpt.app/v1`. The default model is `deepseek-v4.1-flash`, the DeepSeek-provided route listed in GapGPT's API model catalogue. This is different from `gapgpt-deepseek-v4.1-flash`, which is listed as hosted by GapGPT.
+### OpenAI API
 
-API usage is charged by the selected model; an ordinary chat subscription does not necessarily include API credit. Check GapGPT's current [model catalogue and pricing](https://aigap.app/platform-v2/pricing) before running repeated digests. The client uses the OpenAI-compatible `POST /chat/completions` interface.
+The digest uses the official OpenAI API base URL only:
 
-The digest sends up to five candidates per request (`LLM_BATCH_SIZE=5`). This reduces repeated prompt/API overhead while preserving a separate editorial decision for each candidate. If you see provider context or timeout errors, lower this setting to `3` or `1`; increasing it raises the size of each request. The batch size does not impose a cap on selected stories.
+- **LLM_BASE_URL**: optional; defaults to https://api.openai.com/v1. Custom hosts, HTTP, ports, userinfo, query strings, and alternate providers are rejected.
+- **LLM_API_KEY**: required repository Secret. It is never printed or included in the checkpoint.
+- **LLM_MODEL**: required for preview and deliver; it is the exact repository Variable model ID selected by the owner. check-api does not need a model. There is no model default and no automatic provider/model fallback.
+- The client uses POST /chat/completions with strict Structured Outputs (json_schema). It sends max_completion_tokens, service_tier=default, and the strict schema; it does not send temperature, top_p, or legacy max_tokens.
+- **LLM_REASONING_EFFORT** is optional. Empty means the parameter is omitted; non-empty values are passed as configured, without guessing compatibility.
 
-### GitHub Actions secrets
-In Settings → Secrets and variables → Actions → New repository secret, add:
+A successful /models preflight means only that the model-list endpoint is reachable. It does not establish billing status, credit availability, support for the selected model's structured-output payload, or successful generation.
+
+### Execution modes
+
+Run locally with one of:
+
+    python digest.py --mode check-api
+    python digest.py --mode preview
+    python digest.py --mode deliver
+
+The CLI --mode takes precedence over RUN_MODE; the default is preview.
+
+- **check-api** performs one GET to /models. It does not collect feeds, call Chat Completions, deliver messages, or modify state.
+- **preview** may make billable Chat Completions requests, but never sends Telegram/email and never writes or prunes seen.json or llm_state.json. It is hard-capped at 10 candidate articles, 2 total POST attempts, and batch size 5, even if configured limits are higher. Telegram/SMTP credentials are not required.
+- **deliver** is the only mode that may send a digest or mutate production state. It validates the selected delivery method's credentials before collection. Manual GitHub Actions delivery requires the explicit confirm_delivery=true input and the default branch. The workflow does not trigger on push or pull request.
+
+The scheduled workflow remains disabled unless DIGEST_SCHEDULE_ENABLED is set to the exact string true by the repository owner. This PR does not change repository Variables or enable the schedule.
+
+### Consumption limits and retry policy
+
+Defaults are conservative software-side limits, not account billing limits:
+
+| Variable | Default | Meaning |
+|---|---:|---|
+| LLM_BATCH_SIZE | 5 | Articles per Chat Completions request |
+| LLM_MAX_COMPLETION_TOKENS | 8000 | Completion token ceiling per request |
+| LLM_MAX_ATTEMPTS | 2 | Total attempts per batch, including the first |
+| MAX_LLM_CALLS_PER_RUN | 12 | Shared POST-attempt ceiling across the run and retries |
+| MAX_CANDIDATES_PER_RUN | 50 | New articles selected for evaluation |
+| MAX_CANDIDATES_PER_SOURCE | 10 | Per-source candidate ceiling |
+| LLM_TIMEOUT_SECONDS | 120 | HTTP timeout |
+
+Candidates are selected round-robin across sources; all arXiv feeds share one source group. Fresh dated articles are ordered newest first, while daily trend snapshots retain collection order. Candidates omitted by a source or run budget are not marked seen. There is no persistent queue for omitted candidates, so some may age out of the freshness window before the next run. These controls reduce exposure but do not guarantee complete news coverage or impose an account-wide monetary cap.
+
+Permanent 4xx responses and quota/billing errors are not retried. Recognized transient rate limits and 5xx responses may retry within the shared attempt ceiling. Retry-After is respected up to the local 60-second wait limit; longer waits stop the run. ConnectTimeout may retry within the attempt ceiling. ReadTimeout is ambiguous and is not retried automatically.
+
+### Usage reporting and optional estimate
+
+Each readable response records its batch, attempt, returned model, status, request ID, prompt/completion/total tokens, cached input tokens, and reasoning tokens when present. Missing usage is recorded as unknown, not zero. Cached input is not double-counted, and reasoning tokens are not added a second time to completion tokens.
+
+A USD estimate is shown only when all three owner-supplied rates are present and valid:
+
+- LLM_INPUT_USD_PER_1M
+- LLM_CACHED_INPUT_USD_PER_1M
+- LLM_OUTPUT_USD_PER_1M
+
+All are empty by default and must describe the actual selected model and service tier. The estimate is a simplified calculation, not an invoice: it excludes taxes, special pricing, credits, other projects, and unknown usage. Check actual OpenAI Usage and Billing separately. No claim is made that API use is free or included in a chat subscription.
+
+### GitHub Actions secrets and variables
+
+Add these repository Secrets under Settings → Secrets and variables → Actions:
+
 - LLM_API_KEY
 - TELEGRAM_BOT_TOKEN
 - TELEGRAM_CHAT_ID
 
-Optional repository variables:
-- `LLM_BASE_URL` (default: `https://api.gapgpt.app/v1`)
-- `LLM_MODEL` (default: `deepseek-v4.1-flash`)
+The workflow currently uses Telegram delivery. For a local email delivery, configure EMAIL_FROM, EMAIL_TO, and EMAIL_APP_PASSWORD in the environment; never commit them.
+
+Set repository Variables as needed:
+
+- LLM_MODEL — required exact model ID; no default.
+- LLM_BASE_URL — optional, official OpenAI base URL by default.
+- LLM_BATCH_SIZE, LLM_MAX_COMPLETION_TOKENS, LLM_MAX_ATTEMPTS
+- MAX_LLM_CALLS_PER_RUN, MAX_CANDIDATES_PER_RUN, MAX_CANDIDATES_PER_SOURCE
+- LLM_TIMEOUT_SECONDS, LLM_REASONING_EFFORT, MIN_IMPORTANCE_SCORE, LOOKBACK_HOURS
+- Optional estimate rates: LLM_INPUT_USD_PER_1M, LLM_CACHED_INPUT_USD_PER_1M, LLM_OUTPUT_USD_PER_1M
+- DIGEST_SCHEDULE_ENABLED — schedule gate; only the exact value true enables scheduled delivery.
 
 ### Troubleshooting missing secrets
-The workflow checks that all three repository secrets are present before installing dependencies or calling external APIs.
-Add them as **Repository secrets** (not Actions variables) in this exact repository:
+The workflow validates the LLM Secret for all modes and validates Telegram Secrets only for deliver. Preview and check-api do not require delivery credentials.
+Add the required values as **Repository secrets** (not Actions variables) in this exact repository:
 - `LLM_API_KEY`
 - `TELEGRAM_BOT_TOKEN`
 - `TELEGRAM_CHAT_ID`
@@ -94,15 +153,15 @@ Add them as **Repository secrets** (not Actions variables) in this exact reposit
 If a run reports a secret as missing, re-open each secret and confirm its **Name** exactly matches the spelling above. GitHub does not reveal saved secret values, so a blank value in the run log means the secret was not injected into that workflow run. Do not paste secret values into issues, commits, or chat.
 
 ### Test
-Open Actions → Tests. The test workflow also runs on pushes and pull requests.
-After adding secrets, open Actions → AI News Digest and choose Run workflow for a live Telegram test.
+Open Actions → Tests. The test workflow runs on pushes and pull requests with read-only repository permissions and no production Secrets.
+After an external review, run check-api or preview manually first. A manual deliver run is restricted to the default branch and requires confirm_delivery=true. Do not enable the schedule until the owner has reviewed model compatibility, actual usage, Persian output quality, and delivery.
 
 ## Tuning
 - MIN_IMPORTANCE_SCORE: default 7.0. Increase for fewer, higher-signal items.
 - LOOKBACK_HOURS: default 12, slightly longer than the 8-hour schedule to avoid gaps. All RSS/Atom news, AlphaSignal Latest stories, Reddit posts, and Hugging Face Papers without a valid date inside this window are discarded. Hugging Face Models and GitHub Trending are explicitly daily popularity snapshots, not dated releases.
-- LLM_BASE_URL: set the OpenAI-compatible API base URL as a repository variable.
-- LLM_MODEL: set the exact model ID as a repository variable (default: `deepseek-v4.1-flash`).
-- LLM_BATCH_SIZE: default `5`; recommended starting point. Use `3` for extra reliability with long excerpts, or `1` to troubleshoot provider limits.
+- LLM_BASE_URL: optional; must resolve to the official OpenAI API base URL.
+- LLM_MODEL: required exact model ID as a repository Variable; no default or fallback.
+- LLM_BATCH_SIZE: default `5`; preview hard-caps it at 5.
 - Personalized editorial profile and scoring policy are in EDITORIAL_PROMPT in digest.py. The Telegram digest shows three independent scores: personal relevance, technical depth, and industry impact. AI engineering/research and core software engineering both receive high priority; source reliability affects confidence and how claims are framed, not just popularity.
 
 ## Editorial scoring
@@ -115,7 +174,7 @@ After adding secrets, open Actions → AI News Digest and choose Run workflow fo
 ## Cost
 - GitHub Actions runs without an always-on server.
 - Public RSS feeds, Hugging Face public APIs, and GitHub Trending do not require paid API keys. Adding feeds does not add a subscription cost, but a larger pool of fresh candidates can increase LLM API token usage; the 12-hour freshness window, batch size, and quality threshold remain in place.
-- LLM API usage is billed according to the selected provider and model; check the provider's current pricing and balance.
+- OpenAI API usage may be billable according to the selected model and service tier. Software limits are not an account-wide billing cap; verify actual Usage and Billing in the OpenAI account.
 - Telegram Bot API is used for delivery.
 
 ## Development
@@ -124,6 +183,18 @@ Install dependencies and run:
     python -m pip install -r requirements.txt
     python -m compileall -q .
     python -m unittest discover -s tests -v
+
+## Checkpoints and recovery
+
+llm_state.json stores public per-article input snapshots, validated decisions, fingerprints, and one of four statuses: rejected, pending_delivery, delivered, or expired. seen.json remains the 45-day dedupe/delivery history. Both files are written atomically; malformed state stops a delivery run rather than being replaced with an empty history.
+
+A completed model batch is checkpointed immediately. Rejected decisions become seen only after the ledger write. Selected stories remain pending until their delivery is confirmed. Pending entries are recovered from their stored snapshots even when the feed no longer returns them, provided they are still fresh and their input/model/prompt/schema/generation fingerprint still matches. Delivered/rejected entries reconcile into seen.json on startup.
+
+Telegram messages are split only at story boundaries. After each confirmed chunk, only the stories in that chunk are marked delivered. If a later chunk fails, earlier chunks remain delivered and the rest remain pending. Email stories are marked delivered only after SMTP reports success.
+
+This is not exactly-once delivery. A process crash after Telegram accepts a message but before its checkpoint is durably written, or loss of the runner before state persistence, can still cause a duplicate. Ambiguous Telegram timeouts are not retried automatically.
+
+The digest job has read-only repository permissions and uploads only seen.json and llm_state.json after a deliver run, including ordinary Python failure. A separate persistence job receives write permission only for the default-branch state commit. The seven-day artifact remains available if that push fails. It is not restored automatically: an owner must download it, inspect it, and manually restore the state files to the default branch. Protection conflicts are not force-pushed or auto-resolved.
 
 ## Limitations
 - RSS/community endpoints can rate-limit or change; failed sources are logged and skipped.
