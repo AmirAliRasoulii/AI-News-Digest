@@ -662,6 +662,29 @@ def _recover_pending_stories(state, fresh_articles):
     return pending_stories, evaluation_candidates
 
 
+def _prune_delivery_state(state):
+    cutoff = datetime.now(timezone.utc) - timedelta(days=SEEN_RETENTION_DAYS)
+    changed = False
+    for key, entry in list(state["entries"].items()):
+        if entry.get("status") == "pending_delivery" and not _state_entry_is_fresh(entry):
+            entry["status"] = "expired"
+            entry["updated_at"] = datetime.now(timezone.utc).isoformat()
+            changed = True
+            continue
+        if entry.get("status") in {"delivered", "rejected", "expired"}:
+            try:
+                updated = datetime.fromisoformat(entry["updated_at"].replace("Z", "+00:00"))
+                if updated.tzinfo is None:
+                    updated = updated.replace(tzinfo=timezone.utc)
+            except (TypeError, ValueError, KeyError):
+                raise RuntimeError("State entry has an invalid updated_at timestamp") from None
+            if updated < cutoff:
+                del state["entries"][key]
+                changed = True
+    if changed:
+        state_store.save_state(LLM_STATE_FILE, state)
+
+
 def _reconcile_seen_from_state(state):
     links = [
         entry["canonical_link"]
@@ -1142,28 +1165,37 @@ def send_telegram_chunks(stories, on_chunk_delivered=None, limit=3900):
 def send_telegram(message):
     token, chat_id = os.environ["TELEGRAM_BOT_TOKEN"], os.environ["TELEGRAM_CHAT_ID"]
     endpoint = f"https://api.telegram.org/bot{token}/sendMessage"
-    for chunk in _chunk_message(message):
-        response = requests.post(
-            endpoint,
-            json={"chat_id": chat_id, "text": chunk, "parse_mode": "HTML",
-                  "disable_web_page_preview": True},
-            timeout=30,
-            allow_redirects=False,
-        )
-        response.raise_for_status()
-        payload = response.json()
-        if not isinstance(payload, dict) or not payload.get("ok"):
-            raise RuntimeError("Telegram API rejected the message")
-        time.sleep(0.5)
+    try:
+        for chunk in _chunk_message(message):
+            response = requests.post(
+                endpoint,
+                json={"chat_id": chat_id, "text": chunk, "parse_mode": "HTML",
+                      "disable_web_page_preview": True},
+                timeout=30,
+                allow_redirects=False,
+            )
+            status = getattr(response, "status_code", None)
+            if status is not None and 300 <= status < 400:
+                raise RuntimeError(f"Telegram redirected (HTTP {status})")
+            response.raise_for_status()
+            payload = response.json()
+            if not isinstance(payload, dict) or not payload.get("ok"):
+                raise RuntimeError("Telegram API rejected the message")
+            time.sleep(0.5)
+    except requests.RequestException:
+        raise RuntimeError("Telegram delivery failed; response details suppressed") from None
 
 
 def send_email(message):
     msg = MIMEText(message.replace("\n", "<br>"), "html", "utf-8")
     msg["Subject"] = f"AI & software digest — {datetime.now(timezone.utc):%Y-%m-%d}"
     msg["From"], msg["To"] = os.environ["EMAIL_FROM"], os.environ["EMAIL_TO"]
-    with smtplib.SMTP_SSL("smtp.gmail.com", 465) as server:
-        server.login(os.environ["EMAIL_FROM"], os.environ["EMAIL_APP_PASSWORD"])
-        server.send_message(msg)
+    try:
+        with smtplib.SMTP_SSL("smtp.gmail.com", 465, timeout=30) as server:
+            server.login(os.environ["EMAIL_FROM"], os.environ["EMAIL_APP_PASSWORD"])
+            server.send_message(msg)
+    except (smtplib.SMTPException, OSError):
+        raise RuntimeError("SMTP delivery failed; authentication and server details suppressed") from None
 
 
 def _validate_optional_rates():
@@ -1267,6 +1299,7 @@ def main(mode=None):
         state = state_store.load_state(LLM_STATE_FILE) if mode == "deliver" else None
         if state is not None:
             _reconcile_seen_from_state(state)
+            _prune_delivery_state(state)
 
         all_articles = fetch_articles()
         all_articles.extend(fetch_all_extra_articles(lookback_hours=LOOKBACK_HOURS))

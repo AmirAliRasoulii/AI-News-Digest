@@ -2,7 +2,7 @@ import json
 import os
 import tempfile
 import unittest
-from datetime import datetime, timezone
+from datetime import datetime, timezone, timedelta
 from unittest.mock import Mock, patch
 from urllib.parse import urlsplit
 
@@ -868,7 +868,7 @@ class DigestTests(unittest.TestCase):
                  patch.object(digest,"LLM_STATE_FILE",state_path),patch.object(digest,"SEEN_FILE",seen), \
                  patch.object(digest.requests,"post",post),patch.object(digest.time,"sleep"):
                 with self.assertRaisesRegex(RuntimeError,"chunk 2"):
-                    digest.send_telegram_chunks(stories,checkpoint,limit=2200)
+                    digest.send_telegram_chunks(stories,checkpoint,limit=3000)
             self.assertEqual(len(delivered),1)
             state=digest_state.load_state(state_path)
             statuses={x["canonical_link"]:x["status"] for x in state["entries"].values()}
@@ -885,6 +885,32 @@ class DigestTests(unittest.TestCase):
             with patch.object(digest,"SEEN_FILE",seen),self.assertRaisesRegex(RuntimeError,"seen.json"):
                 digest.update_seen_links(["https://example.com/new"])
             self.assertEqual(open(seen,"rb").read(),before)
+
+
+    def test_expired_pending_is_not_recovered_and_old_terminal_entries_are_pruned(self):
+        import digest_state
+        state=digest_state.empty_state()
+        now=datetime.now(timezone.utc)
+        old=(now-timedelta(days=60)).isoformat()
+        state["entries"]["old"]={
+            "canonical_link":"https://example.com/old","fingerprint":"f",
+            "input":{"title":"Old","link":"https://example.com/old","published":old,"item_kind":"news"},
+            "decision":{},"story":None,"status":"rejected","created_at":old,"updated_at":old,
+        }
+        state["entries"]["stale-pending"]={
+            "canonical_link":"https://example.com/stale","fingerprint":"f",
+            "input":{"title":"Stale","link":"https://example.com/stale","published":old,"item_kind":"news"},
+            "decision":{},"story":{"title":"Stale","link":"https://example.com/stale"},
+            "status":"pending_delivery","created_at":old,"updated_at":old,
+        }
+        with tempfile.TemporaryDirectory() as directory:
+            path=os.path.join(directory,"llm_state.json")
+            digest_state.save_state(path,state)
+            with patch.object(digest,"LLM_STATE_FILE",path):
+                digest._prune_delivery_state(state)
+            reloaded=digest_state.load_state(path)
+        self.assertNotIn("old",reloaded["entries"])
+        self.assertEqual(reloaded["entries"]["stale-pending"]["status"],"expired")
 
 
 if __name__ == "__main__":
