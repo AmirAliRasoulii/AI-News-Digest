@@ -58,8 +58,8 @@ jobs:
         if: env.RUN_MODE == 'deliver'
         shell: bash
         env:
-          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
-          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          TELEGRAM_BOT_TOKEN: ${{ env.RUN_MODE == 'deliver' && secrets.TELEGRAM_BOT_TOKEN || '' }}
+          TELEGRAM_CHAT_ID: ${{ env.RUN_MODE == 'deliver' && secrets.TELEGRAM_CHAT_ID || '' }}
         run: |
           missing=()
           for name in TELEGRAM_BOT_TOKEN TELEGRAM_CHAT_ID; do
@@ -116,15 +116,15 @@ jobs:
           MIN_IMPORTANCE_SCORE: "7.0"
           LOOKBACK_HOURS: "12"
           DELIVERY_METHOD: telegram
-          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
-          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
-          EMAIL_FROM: ${{ secrets.EMAIL_FROM }}
-          EMAIL_TO: ${{ secrets.EMAIL_TO }}
-          EMAIL_APP_PASSWORD: ${{ secrets.EMAIL_APP_PASSWORD }}
+          TELEGRAM_BOT_TOKEN: ${{ env.RUN_MODE == 'deliver' && secrets.TELEGRAM_BOT_TOKEN || '' }}
+          TELEGRAM_CHAT_ID: ${{ env.RUN_MODE == 'deliver' && secrets.TELEGRAM_CHAT_ID || '' }}
+          EMAIL_FROM: ${{ env.RUN_MODE == 'deliver' && secrets.EMAIL_FROM || '' }}
+          EMAIL_TO: ${{ env.RUN_MODE == 'deliver' && secrets.EMAIL_TO || '' }}
+          EMAIL_APP_PASSWORD: ${{ env.RUN_MODE == 'deliver' && secrets.EMAIL_APP_PASSWORD || '' }}
 
       - name: Persist production state
         id: persist_state
-        if: ${{ always() && !cancelled() && steps.run_digest.outcome != 'skipped' && env.RUN_MODE == 'deliver' && github.ref == 'refs/heads/main' }}
+        if: ${{ always() && !cancelled() && (steps.run_digest.outcome == 'success' || steps.run_digest.outcome == 'failure') && env.RUN_MODE == 'deliver' && github.ref == 'refs/heads/main' }}
         shell: bash
         run: |
           git config user.name "news-digest-bot"

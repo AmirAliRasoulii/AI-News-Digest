@@ -914,5 +914,29 @@ class DigestTests(unittest.TestCase):
         self.assertEqual(reloaded["entries"]["stale-pending"]["status"],"expired")
 
 
+    def test_workflow_gates_schedule_and_manual_delivery_and_persists_only_state_files(self):
+        with open(".github/workflows/news-digest.yml","r",encoding="utf-8") as file:
+            workflow=file.read()
+        self.assertIn("vars.DIGEST_SCHEDULE_ENABLED == 'true'",workflow)
+        self.assertIn("inputs.confirm_delivery == true",workflow)
+        self.assertIn("github.ref == 'refs/heads/main'",workflow)
+        self.assertIn("always() && !cancelled()",workflow)
+        self.assertIn("steps.run_digest.outcome == 'failure'",workflow)
+        self.assertIn("actions/upload-artifact@v4",workflow)
+        self.assertIn("retention-days: 7",workflow)
+        self.assertIn("git add -- seen.json",workflow)
+        self.assertIn("git add -- llm_state.json",workflow)
+        self.assertNotIn("git add .",workflow)
+        self.assertNotIn("api.gapgpt.app",workflow)
+        self.assertNotIn("deepseek-v4.1-flash",workflow)
+
+    def test_tests_workflow_is_read_only_and_does_not_inject_secrets(self):
+        with open(".github/workflows/tests.yml","r",encoding="utf-8") as file:
+            workflow=file.read()
+        self.assertIn("contents: read",workflow)
+        self.assertNotIn("secrets.",workflow)
+        self.assertIn("pull_request:",workflow)
+
+
 if __name__ == "__main__":
     unittest.main()
