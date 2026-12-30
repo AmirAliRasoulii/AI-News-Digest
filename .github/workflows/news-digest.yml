@@ -40,16 +40,16 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 60
     env:
-      RUN_MODE: \${{ github.event_name == 'schedule' && 'deliver' || inputs.mode || 'preview' }}
+      RUN_MODE: ${{ github.event_name == 'schedule' && 'deliver' || inputs.mode || 'preview' }}
     steps:
       - uses: actions/checkout@v4
 
       - name: Validate LLM secret
         shell: bash
         env:
-          LLM_API_KEY: \${{ secrets.LLM_API_KEY }}
+          LLM_API_KEY: ${{ secrets.LLM_API_KEY }}
         run: |
-          if [[ -z "\${LLM_API_KEY//[[:space:]]/}" ]]; then
+          if [[ -z "${LLM_API_KEY//[[:space:]]/}" ]]; then
             echo "::error title=Missing LLM secret::LLM_API_KEY is required"
             exit 1
           fi
@@ -58,26 +58,26 @@ jobs:
         if: env.RUN_MODE == 'deliver'
         shell: bash
         env:
-          TELEGRAM_BOT_TOKEN: \${{ secrets.TELEGRAM_BOT_TOKEN }}
-          TELEGRAM_CHAT_ID: \${{ secrets.TELEGRAM_CHAT_ID }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
         run: |
           missing=()
           for name in TELEGRAM_BOT_TOKEN TELEGRAM_CHAT_ID; do
-            value="\${!name:-}"
-            if [[ -z "\${value//[[:space:]]/}" ]]; then
+            value="${!name:-}"
+            if [[ -z "${value//[[:space:]]/}" ]]; then
               missing+=("$name")
             fi
           done
-          if (( \${#missing[@]} )); then
-            echo "::error title=Missing delivery secrets::Missing or empty: \${missing[*]}"
+          if (( ${#missing[@]} )); then
+            echo "::error title=Missing delivery secrets::Missing or empty: ${missing[*]}"
             exit 1
           fi
 
       - name: Enforce delivery branch
         shell: bash
         env:
-          RUN_MODE: \${{ env.RUN_MODE }}
-          REF: \${{ github.ref }}
+          RUN_MODE: ${{ env.RUN_MODE }}
+          REF: ${{ github.ref }}
         run: |
           if [[ "$RUN_MODE" == "deliver" && "$REF" != "refs/heads/main" ]]; then
             echo "::error::Delivery is allowed only on the default branch."
@@ -98,32 +98,32 @@ jobs:
         shell: bash
         run: python digest.py --mode "$RUN_MODE"
         env:
-          RUN_MODE: \${{ env.RUN_MODE }}
-          LLM_API_KEY: \${{ secrets.LLM_API_KEY }}
-          LLM_BASE_URL: \${{ vars.LLM_BASE_URL || 'https://api.openai.com/v1' }}
-          LLM_MODEL: \${{ vars.LLM_MODEL }}
-          LLM_BATCH_SIZE: \${{ vars.LLM_BATCH_SIZE || '5' }}
-          LLM_MAX_COMPLETION_TOKENS: \${{ vars.LLM_MAX_COMPLETION_TOKENS || '8000' }}
-          LLM_MAX_ATTEMPTS: \${{ vars.LLM_MAX_ATTEMPTS || '2' }}
-          MAX_LLM_CALLS_PER_RUN: \${{ vars.MAX_LLM_CALLS_PER_RUN || '12' }}
-          MAX_CANDIDATES_PER_RUN: \${{ vars.MAX_CANDIDATES_PER_RUN || '50' }}
-          MAX_CANDIDATES_PER_SOURCE: \${{ vars.MAX_CANDIDATES_PER_SOURCE || '10' }}
-          LLM_TIMEOUT_SECONDS: \${{ vars.LLM_TIMEOUT_SECONDS || '120' }}
-          LLM_REASONING_EFFORT: \${{ vars.LLM_REASONING_EFFORT }}
-          LLM_INPUT_USD_PER_1M: \${{ vars.LLM_INPUT_USD_PER_1M }}
-          LLM_CACHED_INPUT_USD_PER_1M: \${{ vars.LLM_CACHED_INPUT_USD_PER_1M }}
-          LLM_OUTPUT_USD_PER_1M: \${{ vars.LLM_OUTPUT_USD_PER_1M }}
+          RUN_MODE: ${{ env.RUN_MODE }}
+          LLM_API_KEY: ${{ secrets.LLM_API_KEY }}
+          LLM_BASE_URL: ${{ vars.LLM_BASE_URL || 'https://api.openai.com/v1' }}
+          LLM_MODEL: ${{ vars.LLM_MODEL }}
+          LLM_BATCH_SIZE: ${{ vars.LLM_BATCH_SIZE || '5' }}
+          LLM_MAX_COMPLETION_TOKENS: ${{ vars.LLM_MAX_COMPLETION_TOKENS || '8000' }}
+          LLM_MAX_ATTEMPTS: ${{ vars.LLM_MAX_ATTEMPTS || '2' }}
+          MAX_LLM_CALLS_PER_RUN: ${{ vars.MAX_LLM_CALLS_PER_RUN || '12' }}
+          MAX_CANDIDATES_PER_RUN: ${{ vars.MAX_CANDIDATES_PER_RUN || '50' }}
+          MAX_CANDIDATES_PER_SOURCE: ${{ vars.MAX_CANDIDATES_PER_SOURCE || '10' }}
+          LLM_TIMEOUT_SECONDS: ${{ vars.LLM_TIMEOUT_SECONDS || '120' }}
+          LLM_REASONING_EFFORT: ${{ vars.LLM_REASONING_EFFORT }}
+          LLM_INPUT_USD_PER_1M: ${{ vars.LLM_INPUT_USD_PER_1M }}
+          LLM_CACHED_INPUT_USD_PER_1M: ${{ vars.LLM_CACHED_INPUT_USD_PER_1M }}
+          LLM_OUTPUT_USD_PER_1M: ${{ vars.LLM_OUTPUT_USD_PER_1M }}
           MIN_IMPORTANCE_SCORE: "7.0"
           LOOKBACK_HOURS: "12"
           DELIVERY_METHOD: telegram
-          TELEGRAM_BOT_TOKEN: \${{ secrets.TELEGRAM_BOT_TOKEN }}
-          TELEGRAM_CHAT_ID: \${{ secrets.TELEGRAM_CHAT_ID }}
-          EMAIL_FROM: \${{ secrets.EMAIL_FROM }}
-          EMAIL_TO: \${{ secrets.EMAIL_TO }}
-          EMAIL_APP_PASSWORD: \${{ secrets.EMAIL_APP_PASSWORD }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          EMAIL_FROM: ${{ secrets.EMAIL_FROM }}
+          EMAIL_TO: ${{ secrets.EMAIL_TO }}
+          EMAIL_APP_PASSWORD: ${{ secrets.EMAIL_APP_PASSWORD }}
 
       - name: Persist seen state
-        if: \${{ always() && !cancelled() && steps.run_digest.outcome == 'success' && env.RUN_MODE == 'deliver' && github.ref == 'refs/heads/main' }}
+        if: ${{ always() && !cancelled() && steps.run_digest.outcome == 'success' && env.RUN_MODE == 'deliver' && github.ref == 'refs/heads/main' }}
         shell: bash
         run: |
           git config user.name "news-digest-bot"
