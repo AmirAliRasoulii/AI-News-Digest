@@ -2,8 +2,8 @@ name: AI News Digest
 
 on:
   schedule:
-    # 06:00, 14:00, and 22:00 Tehran time (UTC+03:30).
-    - cron: "30 2,10,18 * * *"
+    # Every 8 hours, anchored at 13:13 Tehran time (UTC+03:30).
+    - cron: "43 1,9,17 * * *"
   workflow_dispatch:
     inputs:
       mode:

@@ -4,7 +4,7 @@ A serverless personal news curator based on the original AI-News-Digest project.
 
 ## Behavior
 
-- Schedule: 06:00, 14:00, and 22:00 Tehran time (UTC+03:30); gated off unless the repository owner explicitly enables DIGEST_SCHEDULE_ENABLED=true.
+- Schedule: 05:13, 13:13, and 21:13 Tehran time (UTC+03:30), every 8 hours anchored at 13:13; gated off unless the repository owner explicitly enables DIGEST_SCHEDULE_ENABLED=true.
 - Candidates are evaluated together in synchronous batches of 5 per OpenAI API request (configurable), with separate strict decisions for every candidate. This shares prompt overhead without delaying fresh headlines for asynchronous Batch API's completion window. No fixed output-story limit.
 - No fixed output-story limit: only items passing the strict editorial threshold are sent.
 - Default editorial threshold is 6/10. The main score is personalized to the reader: new AI models, developer tools, AI coding, agents, frameworks, APIs, strong papers, and technical benchmarks receive priority when they offer real learning or practical value. A separate industry-impact score provides general context without suppressing a highly relevant niche release. Relevant stories scoring 7 or above receive a full technical briefing; stories scoring 6.0–6.99 are included only when they have a specific, evidence-backed practical or learning value for the reader, and also receive a full brief. Stories below 6 are rejected.
