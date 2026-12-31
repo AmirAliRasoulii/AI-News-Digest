@@ -440,6 +440,67 @@
       "story": null,
       "updated_at": "2026-12-30T20:50:46.507361+00:00"
     },
+    "2023c2f06cdd79bdd9dbd0d764be6ad9d0751c2ac23f6df32444cb8fd7987327": {
+      "canonical_link": "https://alphasignal.ai/paper/nagoya-university-s-ruri-v3-beats-larger-japanese-embedding-models-on-216m-pairs",
+      "created_at": "2026-12-31T09:46:04.704348+00:00",
+      "decision": {
+        "category": "AI Research",
+        "confidence": 45,
+        "developer_value_fa": "برای ساخت بازیابی معنایی ژاپنی، این نتیجه را دلیلی برای مقایسهٔ یک encoder تخصصیِ ۳۱۰M با گزینه‌های بزرگ‌تر بدانید؛ پیش از انتخاب، دادهٔ ارزیابی، روش تولید جفت‌های مصنوعی و نتایج هر وظیفه را بررسی کنید.",
+        "entity_context_fa": "Ruri v3 یک مدل embedding برای متن ژاپنی است؛ مدل embedding متن را به بردارهایی تبدیل می‌کند که برای بازیابی معنایی و سنجش شباهت کاربرد دارند. ورودی، آن را محصول تیم Ruri دانشگاه ناگویا معرفی می‌کند.",
+        "evidence_type": "community_unverified",
+        "importance_score": 7.2,
+        "index": 0,
+        "industry_impact_score": 5.5,
+        "keep": true,
+        "personal_reason_fa": "نمونه‌ای مفید از این‌که دادهٔ مصنوعیِ مقیاس‌گرفته و انتخاب encoder می‌توانند برای embedding ژاپنی مهم باشند؛ اما جزئیات بازتولید در ورودی نیست.",
+        "selection_reason_fa": "",
+        "summary_fa": "طبق خلاصهٔ منتشرشده از کار تیم Ruri در دانشگاه ناگویا، نسخهٔ Ruri v3 با آموزش روی ۲۱۶ میلیون جفت مصنوعی ژاپنی به امتیاز ۷۷٫۲۴ در JMTEB رسیده است. در این نسخه از ModernBERT-Ja استفاده شده و اندازهٔ مدل embedding برابر ۳۱۰ میلیون پارامتر گزارش شده است. عنوان خبر ادعا می‌کند مدل از embeddingهای ژاپنی بزرگ‌تر بهتر عمل کرده، اما خلاصهٔ ورودی نام مدل‌های مقایسه‌شده یا شرایط ارزیابی را نمی‌دهد. جزئیات انتشار و امکان دسترسی به مدل نیز در متن ورودی مشخص نیست.",
+        "technical_depth_score": 7.1,
+        "technical_note_fa": "JMTEB در اینجا معیار ارزیابی embeddingهای متن ژاپنی است؛ به‌طور کلی این نوع معیارها توانایی بردارها را در کارهایی مانند بازیابی و سنجش شباهت می‌سنجند، اما تعریف دقیق وظایف و نحوهٔ محاسبهٔ امتیاز در ورودی نیامده است. عدد ۷۷٫۲۴ گزارش شده، ولی خط مبنا، تفکیک نتایج هر وظیفه و تنظیمات آموزش مشخص نیست؛ بنابراین ادعای برتری بر مدل‌های بزرگ‌تر را نمی‌توان از همین خلاصه مستقل ارزیابی کرد.",
+        "title_fa": "Ruri v3 با ۲۱۶ میلیون جفت مصنوعی به امتیاز ۷۷٫۲۴ در JMTEB رسید",
+        "why_it_matters_fa": "این نتیجه، اگر در ارزیابی قابل‌بازتولید تأیید شود، نشان می‌دهد برای embedding ژاپنی می‌توان با افزایش دادهٔ مصنوعی و تغییر encoder به نتیجهٔ رقابتی رسید، بدون آن‌که صرفاً به مدل بزرگ‌تر تکیه کرد. فعلاً منبع در دسترس فقط یک خلاصهٔ ثانویه است و برای سنجش اثر عملی، مقایسهٔ دقیق و جزئیات داده لازم است."
+      },
+      "fingerprint": "278f732ac28866f1c236ecc04dd22d61857340c145d44cc6fb439e8bf074f06b",
+      "input": {
+        "excerpt": "[AlphaSignal Latest] Nagoya University's Ruri team scaled synthetic Japanese pairs to 216 million and swapped in ModernBERT-Ja to push a 310M embedder to 77.24 on JMTEB. AlphaSignal page age: 5 hr ago. This is a curated secondary source; verify important claims against the linked source.\n\n[AlphaSignal] Nagoya University's Ruri team scaled synthetic Japanese pairs to 216 million and swapped in ModernBERT-Ja to push a 310M embedder to 77.24 on JMTEB. Get AlphaSignal’s 5-minute AI brief, free every weekday morning",
+        "item_kind": "news",
+        "link": "https://alphasignal.ai/paper/nagoya-university-s-ruri-v3-beats-larger-japanese-embedding-models-on-216m-pairs",
+        "published": "2026-12-31T04:44:52.613283+00:00",
+        "source": "AlphaSignal Latest | AlphaSignal",
+        "sources": [
+          "AlphaSignal Latest",
+          "AlphaSignal"
+        ],
+        "title": "Nagoya University's Ruri v3 Beats Larger Japanese Embedding Models on 216M Pairs"
+      },
+      "status": "delivered",
+      "story": {
+        "canonical_links": [
+          "https://alphasignal.ai/paper/nagoya-university-s-ruri-v3-beats-larger-japanese-embedding-models-on-216m-pairs"
+        ],
+        "category": "AI Research",
+        "confidence": 45,
+        "developer_value": "برای ساخت بازیابی معنایی ژاپنی، این نتیجه را دلیلی برای مقایسهٔ یک encoder تخصصیِ ۳۱۰M با گزینه‌های بزرگ‌تر بدانید؛ پیش از انتخاب، دادهٔ ارزیابی، روش تولید جفت‌های مصنوعی و نتایج هر وظیفه را بررسی کنید.",
+        "entity_context": "Ruri v3 یک مدل embedding برای متن ژاپنی است؛ مدل embedding متن را به بردارهایی تبدیل می‌کند که برای بازیابی معنایی و سنجش شباهت کاربرد دارند. ورودی، آن را محصول تیم Ruri دانشگاه ناگویا معرفی می‌کند.",
+        "evidence_type": "community_unverified",
+        "importance_score": 7.2,
+        "industry_impact_score": 5.5,
+        "item_kind": "news",
+        "link": "https://alphasignal.ai/paper/nagoya-university-s-ruri-v3-beats-larger-japanese-embedding-models-on-216m-pairs",
+        "original_title": "Nagoya University's Ruri v3 Beats Larger Japanese Embedding Models on 216M Pairs",
+        "personal_reason": "نمونه‌ای مفید از این‌که دادهٔ مصنوعیِ مقیاس‌گرفته و انتخاب encoder می‌توانند برای embedding ژاپنی مهم باشند؛ اما جزئیات بازتولید در ورودی نیست.",
+        "published": "2026-12-31T04:44:52.613283+00:00",
+        "selection_reason": "",
+        "source": "AlphaSignal Latest | AlphaSignal",
+        "summary": "طبق خلاصهٔ منتشرشده از کار تیم Ruri در دانشگاه ناگویا، نسخهٔ Ruri v3 با آموزش روی ۲۱۶ میلیون جفت مصنوعی ژاپنی به امتیاز ۷۷٫۲۴ در JMTEB رسیده است. در این نسخه از ModernBERT-Ja استفاده شده و اندازهٔ مدل embedding برابر ۳۱۰ میلیون پارامتر گزارش شده است. عنوان خبر ادعا می‌کند مدل از embeddingهای ژاپنی بزرگ‌تر بهتر عمل کرده، اما خلاصهٔ ورودی نام مدل‌های مقایسه‌شده یا شرایط ارزیابی را نمی‌دهد. جزئیات انتشار و امکان دسترسی به مدل نیز در متن ورودی مشخص نیست.",
+        "technical_depth_score": 7.1,
+        "technical_note": "JMTEB در اینجا معیار ارزیابی embeddingهای متن ژاپنی است؛ به‌طور کلی این نوع معیارها توانایی بردارها را در کارهایی مانند بازیابی و سنجش شباهت می‌سنجند، اما تعریف دقیق وظایف و نحوهٔ محاسبهٔ امتیاز در ورودی نیامده است. عدد ۷۷٫۲۴ گزارش شده، ولی خط مبنا، تفکیک نتایج هر وظیفه و تنظیمات آموزش مشخص نیست؛ بنابراین ادعای برتری بر مدل‌های بزرگ‌تر را نمی‌توان از همین خلاصه مستقل ارزیابی کرد.",
+        "title": "Ruri v3 با ۲۱۶ میلیون جفت مصنوعی به امتیاز ۷۷٫۲۴ در JMTEB رسید",
+        "why_it_matters": "این نتیجه، اگر در ارزیابی قابل‌بازتولید تأیید شود، نشان می‌دهد برای embedding ژاپنی می‌توان با افزایش دادهٔ مصنوعی و تغییر encoder به نتیجهٔ رقابتی رسید، بدون آن‌که صرفاً به مدل بزرگ‌تر تکیه کرد. فعلاً منبع در دسترس فقط یک خلاصهٔ ثانویه است و برای سنجش اثر عملی، مقایسهٔ دقیق و جزئیات داده لازم است."
+      },
+      "updated_at": "2026-12-31T09:47:04.387117+00:00"
+    },
     "215069b50a6cf569c66572b71a989a4d71e6aa222a27119e20bc79580d48e930": {
       "canonical_link": "https://thenewstack.io/ai-models-predictions-2027",
       "created_at": "2026-12-30T17:14:41.242104+00:00",
@@ -473,6 +534,66 @@
       "status": "rejected",
       "story": null,
       "updated_at": "2026-12-30T17:14:41.242104+00:00"
+    },
+    "217d56085cd4f49d942d841ba47d9b08f3d8a9afdac538726c04385208a578fc": {
+      "canonical_link": "https://www.infoq.com/news/2026/12/mooncrack-credential-stealing",
+      "created_at": "2026-12-31T09:46:04.704348+00:00",
+      "decision": {
+        "category": "Security",
+        "confidence": 84,
+        "developer_value_fa": "در استقرار LiteLLM یا MCP، دسترسی عمومی به endpointهای مدیریتی را حذف کنید، دسترسی به فرادادهٔ ابری و ترافیک خروجی را محدود کنید و تلاش‌های ورود و درخواست‌های غیرعادی را پایش کنید. گزارش، شواهدی برای برآورد نرخ موفقیت یا دامنهٔ واقعی حمله ارائه نمی‌دهد.",
+        "entity_context_fa": "LiteLLM یک لایهٔ درگاهی برای اتصال برنامه‌ها به مدل‌های زبانی است و می‌تواند مسیر درخواست‌ها را مدیریت کند. MCP پروتکلی برای اتصال مدل‌ها به ابزارها و منابع از طریق سرورهای MCP است؛ پیکربندی عمومی و ناامن این نقاط اتصال می‌تواند سطح حملهٔ تازه‌ای ایجاد کند.",
+        "evidence_type": "verified_source",
+        "importance_score": 7.6,
+        "index": 1,
+        "industry_impact_score": 6.6,
+        "keep": true,
+        "personal_reason_fa": "",
+        "selection_reason_fa": "",
+        "summary_fa": "Symantec کارزاری با نام Mooncrack را گزارش کرده که درگاه‌های LiteLLM و رابط‌های ابزار MCP را هدف می‌گرفت. بر اساس گزارش InfoQ، فعالیت مشاهده‌شده شامل تلاش برای حدس‌زدن اعتبارنامه‌ها، SSRF برای دسترسی به فرادادهٔ AWS و تزریق SQL بود. این فعالیت روی یک honeypot و از یک IP دیده شد؛ هیچ payloadی اجرا نشد و اعتبارنامه‌ای نیز از محیط خارج نشد. توصیه‌های گزارش شامل خارج‌کردن endpointهای مدیریتی از دسترس عمومی، فعال‌کردن IMDSv2 و محدودکردن ترافیک خروجی است.",
+        "technical_depth_score": 7.4,
+        "technical_note_fa": "SSRF یعنی واداشتن سرویس به ارسال درخواست به مقصدی که مهاجم انتخاب می‌کند؛ در این مورد هدفِ گزارش‌شده فرادادهٔ AWS بوده است. IMDSv2 نسخه‌ای از سرویس فرادادهٔ نمونه‌های AWS است که دسترسی به آن را کنترل می‌کند. گزارش از تلاش برای تزریق SQL نیز می‌گوید، اما چون هیچ payloadی اجرا نشده و اعتبارنامه‌ای خارج نشده، این شواهد نشان‌دهندهٔ تلاش بوده‌اند، نه بهره‌برداری موفق.",
+        "title_fa": "حملهٔ Mooncrack در یک honeypot، درگاه‌های LiteLLM و سرورهای MCP را هدف گرفت",
+        "why_it_matters_fa": "حتی در نبود نفوذ موفق، این تلاش‌ها نشان می‌دهد درگاه مدل و سرور ابزار باید مانند سرویس‌های حساس اینترنتی محافظت شوند، نه اجزای داخلیِ کم‌خطر. چون شواهد فقط از یک honeypot و یک IP است، گزارش برای نتیجه‌گیری دربارهٔ گستردگی کارزار کافی نیست؛ اما کنترل‌های پیشنهادی مستقیماً به کاهش ریسک پیکربندی نادرست کمک می‌کنند."
+      },
+      "fingerprint": "28e6d880a49a8d88b1ba2d545fba4efa3b03d5d7ba0010d650afcd13857a6f79",
+      "input": {
+        "excerpt": "Symantec reported \"Mooncrack,\" a campaign against LiteLLM proxies and MCP tool interfaces, observed on one honeypot from a single IP. The actor attempted credential spraying, SSRF to AWS metadata, and SQL injection. No payloads executed or credentials left. Recommended controls include removing admin endpoints from public access, enforcing IMDSv2, and restricting egress. By Olimpiu Pop",
+        "item_kind": "news",
+        "link": "https://www.infoq.com/news/2026/12/mooncrack-credential-stealing/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=global",
+        "published": "2026-12-31T07:07:00+00:00",
+        "source": "InfoQ",
+        "sources": [
+          "InfoQ"
+        ],
+        "title": "Symantec Uncovers Mooncrack, a Credential-Stealing Campaign Against LiteLLM Gateways and MCP Servers"
+      },
+      "status": "delivered",
+      "story": {
+        "canonical_links": [
+          "https://www.infoq.com/news/2026/12/mooncrack-credential-stealing"
+        ],
+        "category": "Security",
+        "confidence": 84,
+        "developer_value": "در استقرار LiteLLM یا MCP، دسترسی عمومی به endpointهای مدیریتی را حذف کنید، دسترسی به فرادادهٔ ابری و ترافیک خروجی را محدود کنید و تلاش‌های ورود و درخواست‌های غیرعادی را پایش کنید. گزارش، شواهدی برای برآورد نرخ موفقیت یا دامنهٔ واقعی حمله ارائه نمی‌دهد.",
+        "entity_context": "LiteLLM یک لایهٔ درگاهی برای اتصال برنامه‌ها به مدل‌های زبانی است و می‌تواند مسیر درخواست‌ها را مدیریت کند. MCP پروتکلی برای اتصال مدل‌ها به ابزارها و منابع از طریق سرورهای MCP است؛ پیکربندی عمومی و ناامن این نقاط اتصال می‌تواند سطح حملهٔ تازه‌ای ایجاد کند.",
+        "evidence_type": "verified_source",
+        "importance_score": 7.6,
+        "industry_impact_score": 6.6,
+        "item_kind": "news",
+        "link": "https://www.infoq.com/news/2026/12/mooncrack-credential-stealing/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=global",
+        "original_title": "Symantec Uncovers Mooncrack, a Credential-Stealing Campaign Against LiteLLM Gateways and MCP Servers",
+        "personal_reason": "",
+        "published": "2026-12-31T07:07:00+00:00",
+        "selection_reason": "",
+        "source": "InfoQ",
+        "summary": "Symantec کارزاری با نام Mooncrack را گزارش کرده که درگاه‌های LiteLLM و رابط‌های ابزار MCP را هدف می‌گرفت. بر اساس گزارش InfoQ، فعالیت مشاهده‌شده شامل تلاش برای حدس‌زدن اعتبارنامه‌ها، SSRF برای دسترسی به فرادادهٔ AWS و تزریق SQL بود. این فعالیت روی یک honeypot و از یک IP دیده شد؛ هیچ payloadی اجرا نشد و اعتبارنامه‌ای نیز از محیط خارج نشد. توصیه‌های گزارش شامل خارج‌کردن endpointهای مدیریتی از دسترس عمومی، فعال‌کردن IMDSv2 و محدودکردن ترافیک خروجی است.",
+        "technical_depth_score": 7.4,
+        "technical_note": "SSRF یعنی واداشتن سرویس به ارسال درخواست به مقصدی که مهاجم انتخاب می‌کند؛ در این مورد هدفِ گزارش‌شده فرادادهٔ AWS بوده است. IMDSv2 نسخه‌ای از سرویس فرادادهٔ نمونه‌های AWS است که دسترسی به آن را کنترل می‌کند. گزارش از تلاش برای تزریق SQL نیز می‌گوید، اما چون هیچ payloadی اجرا نشده و اعتبارنامه‌ای خارج نشده، این شواهد نشان‌دهندهٔ تلاش بوده‌اند، نه بهره‌برداری موفق.",
+        "title": "حملهٔ Mooncrack در یک honeypot، درگاه‌های LiteLLM و سرورهای MCP را هدف گرفت",
+        "why_it_matters": "حتی در نبود نفوذ موفق، این تلاش‌ها نشان می‌دهد درگاه مدل و سرور ابزار باید مانند سرویس‌های حساس اینترنتی محافظت شوند، نه اجزای داخلیِ کم‌خطر. چون شواهد فقط از یک honeypot و یک IP است، گزارش برای نتیجه‌گیری دربارهٔ گستردگی کارزار کافی نیست؛ اما کنترل‌های پیشنهادی مستقیماً به کاهش ریسک پیکربندی نادرست کمک می‌کنند."
+      },
+      "updated_at": "2026-12-31T09:47:02.494584+00:00"
     },
     "21856c2d66eae6ea1829a80db086765b4df351bbc4dda0213a3bacb3fdd1de25": {
       "canonical_link": "https://grace.egoist.dev/",
@@ -577,6 +698,203 @@
       "status": "rejected",
       "story": null,
       "updated_at": "2026-12-30T17:33:50.546117+00:00"
+    },
+    "247a82194f0bfa6131a1b3575bd659a3c6b859bf8fbee58e9b9b9a172ff3dfa3": {
+      "canonical_link": "https://alphasignal.ai/repo/sebastian-raschka-s-gpt-curriculum-hits-107k-stars-teaching-transformer",
+      "created_at": "2026-12-31T09:45:21.740302+00:00",
+      "decision": {
+        "category": "AI Research",
+        "confidence": 55,
+        "developer_value_fa": "",
+        "entity_context_fa": "",
+        "evidence_type": "community_unverified",
+        "importance_score": 3.2,
+        "index": 1,
+        "industry_impact_score": 2.5,
+        "keep": false,
+        "personal_reason_fa": "",
+        "selection_reason_fa": "",
+        "summary_fa": "",
+        "technical_depth_score": 1.5,
+        "technical_note_fa": "",
+        "title_fa": "",
+        "why_it_matters_fa": ""
+      },
+      "fingerprint": "b43303171fb9da98621dfcdcdcd048706830468b0dcc665adbe06b0be75412c2",
+      "input": {
+        "excerpt": "[AlphaSignal Latest] Sebastian Raschka's step-by-step PyTorch guide to building a GPT-style model is trending again, now past 107k stars with bonus modules on modern attention variants. AlphaSignal page age: 2 hr ago. This is a curated secondary source; verify important claims against the linked source.\n\n[AlphaSignal] Sebastian Raschka's step-by-step PyTorch guide to building a GPT-style model is trending again, now past 107k stars with bonus modules on modern attention variants. Get AlphaSignal’s 5-minute AI brief, free every weekday morning",
+        "item_kind": "news",
+        "link": "https://alphasignal.ai/repo/sebastian-raschka-s-gpt-curriculum-hits-107k-stars-teaching-transformer",
+        "published": "2026-12-31T07:44:52.613283+00:00",
+        "source": "AlphaSignal Latest | AlphaSignal",
+        "sources": [
+          "AlphaSignal Latest",
+          "AlphaSignal"
+        ],
+        "title": "Sebastian Raschka's GPT Curriculum Hits 107K Stars Teaching Transformer Internals"
+      },
+      "status": "rejected",
+      "story": null,
+      "updated_at": "2026-12-31T09:45:21.740302+00:00"
+    },
+    "24e062e0d9c13f6bedeb331ebe99220cf5e404f8addc1621c49cb604cfc76b53": {
+      "canonical_link": "https://alphasignal.ai/news/telegram-s-tinyasr-beats-whisper-on-clean-speech-but-crashes-on-earnings-calls",
+      "created_at": "2026-12-31T09:45:40.172119+00:00",
+      "decision": {
+        "category": "AI Models",
+        "confidence": 43,
+        "developer_value_fa": "اگر یک مدل گفتار کوچک را برای محصول ارزیابی می‌کنید، مجموعه آزمون را با نوع گفتار واقعی کاربران هم‌تراز کنید و تماس‌های تخصصی را جداگانه بسنجید. این گزارش به‌تنهایی برای انتخاب TinyASR کافی نیست، چون معیار و نتایج عددی آزمون را ارائه نمی‌کند.",
+        "entity_context_fa": "TinyASR مدلی برای تشخیص خودکار گفتار است؛ یعنی صوت را به متن تبدیل می‌کند. طبق متن ورودی، مدل حدود ۶۰ میلیون پارامتر دارد و خبر آن را در کاربردهای گفتاری با مدل‌های دیگر مقایسه می‌کند؛ جزئیات معماری و شیوه استفاده در دسترس نیست.",
+        "evidence_type": "community_unverified",
+        "importance_score": 6.4,
+        "index": 4,
+        "industry_impact_score": 4.8,
+        "keep": true,
+        "personal_reason_fa": "",
+        "selection_reason_fa": "گزارش مشخصاً از اختلاف عملکرد TinyASR میان گفتار پارلمانی و تماس‌های درآمدی می‌گوید؛ این شاهد، هرچند بدون جزئیات عددی و از منبع ثانویه است، دلیل عملی برای ارزیابی جداگانه مدل روی دامنه واقعی گفتار پیش از استقرار فراهم می‌کند.",
+        "summary_fa": "طبق گزارشی ثانویه از AlphaSignal، Artificial Analysis مدل گفتار TinyASR متعلق به Telegram را با حدود ۶۰ میلیون پارامتر ارزیابی کرده است. خلاصه گزارش می‌گوید این مدل در گفتار پارلمانی با مدل‌هایی بیش از ده برابر بزرگ‌تر رقابت می‌کند، اما عملکردش در تماس‌های مربوط به درآمد شرکت‌ها به‌شدت افت می‌کند. این تفاوت، وابستگی نتیجه به نوع داده گفتاری را برجسته می‌کند؛ اما متن ورودی امتیازها، مجموعه‌داده، معیار ارزیابی، شرایط آزمون و مدل‌های دقیقِ مقایسه‌شده را نمی‌آورد. بنابراین این ادعا را باید گزارش ثانویه دانست، نه تأیید مستقل برتری یا ضعف مدل.",
+        "technical_depth_score": 4.2,
+        "technical_note_fa": "تشخیص خودکار گفتار، صوت را به متن تبدیل می‌کند و کیفیت آن ممکن است با گوینده، واژگان تخصصی و شرایط ضبط تغییر کند. گزارش فقط تفاوت میان گفتار پارلمانی و تماس‌های درآمدی را بیان می‌کند؛ نوع آزمون، معیار سنجش، مقدار افت و جزئیات داده‌ها مشخص نیست. مقایسه با مدل‌های بزرگ‌تر از ده برابر نیز در همین خلاصه آمده و مستقلاً قابل بررسی نیست.",
+        "title_fa": "TinyASR با حدود ۶۰ میلیون پارامتر در گفتار پارلمانی رقابت می‌کند، اما در تماس‌های مالی افت می‌کند",
+        "why_it_matters_fa": "این گزارش یادآوری می‌کند که اندازه کوچک مدل یا نتیجه خوب روی یک نوع گفتار، کیفیت در دامنه دیگر را تضمین نمی‌کند. چون عددها و جزئیات آزمون در ورودی نیست، هنوز نمی‌توان از آن درباره برتری کلی TinyASR یا مناسب‌بودنش برای کاربرد مالی نتیجه گرفت."
+      },
+      "fingerprint": "446a741880eb4b8d0cd823ad8142b9e9fc2a6f3236b673d1f9df7582268673e2",
+      "input": {
+        "excerpt": "[AlphaSignal Latest] Artificial Analysis benchmarked Telegram's ~60M parameter TinyASR, finding it rivals models over ten times larger on parliamentary speech but collapses on earnings calls. AlphaSignal page age: 4 hr ago. This is a curated secondary source; verify important claims against the linked source.\n\n[AlphaSignal] Artificial Analysis benchmarked Telegram's ~60M parameter TinyASR, finding it rivals models over ten times larger on parliamentary speech but collapses on earnings calls. Get AlphaSignal’s 5-minute AI brief, free every weekday morning",
+        "item_kind": "news",
+        "link": "https://alphasignal.ai/news/telegram-s-tinyasr-beats-whisper-on-clean-speech-but-crashes-on-earnings-calls",
+        "published": "2026-12-31T05:44:52.613283+00:00",
+        "source": "AlphaSignal Latest | AlphaSignal",
+        "sources": [
+          "AlphaSignal Latest",
+          "AlphaSignal"
+        ],
+        "title": "Telegram's TinyASR Beats Whisper on Clean Speech but Crashes on Earnings Calls"
+      },
+      "status": "delivered",
+      "story": {
+        "canonical_links": [
+          "https://alphasignal.ai/news/telegram-s-tinyasr-beats-whisper-on-clean-speech-but-crashes-on-earnings-calls"
+        ],
+        "category": "AI Models",
+        "confidence": 43,
+        "developer_value": "اگر یک مدل گفتار کوچک را برای محصول ارزیابی می‌کنید، مجموعه آزمون را با نوع گفتار واقعی کاربران هم‌تراز کنید و تماس‌های تخصصی را جداگانه بسنجید. این گزارش به‌تنهایی برای انتخاب TinyASR کافی نیست، چون معیار و نتایج عددی آزمون را ارائه نمی‌کند.",
+        "entity_context": "TinyASR مدلی برای تشخیص خودکار گفتار است؛ یعنی صوت را به متن تبدیل می‌کند. طبق متن ورودی، مدل حدود ۶۰ میلیون پارامتر دارد و خبر آن را در کاربردهای گفتاری با مدل‌های دیگر مقایسه می‌کند؛ جزئیات معماری و شیوه استفاده در دسترس نیست.",
+        "evidence_type": "community_unverified",
+        "importance_score": 6.4,
+        "industry_impact_score": 4.8,
+        "item_kind": "news",
+        "link": "https://alphasignal.ai/news/telegram-s-tinyasr-beats-whisper-on-clean-speech-but-crashes-on-earnings-calls",
+        "original_title": "Telegram's TinyASR Beats Whisper on Clean Speech but Crashes on Earnings Calls",
+        "personal_reason": "",
+        "published": "2026-12-31T05:44:52.613283+00:00",
+        "selection_reason": "گزارش مشخصاً از اختلاف عملکرد TinyASR میان گفتار پارلمانی و تماس‌های درآمدی می‌گوید؛ این شاهد، هرچند بدون جزئیات عددی و از منبع ثانویه است، دلیل عملی برای ارزیابی جداگانه مدل روی دامنه واقعی گفتار پیش از استقرار فراهم می‌کند.",
+        "source": "AlphaSignal Latest | AlphaSignal",
+        "summary": "طبق گزارشی ثانویه از AlphaSignal، Artificial Analysis مدل گفتار TinyASR متعلق به Telegram را با حدود ۶۰ میلیون پارامتر ارزیابی کرده است. خلاصه گزارش می‌گوید این مدل در گفتار پارلمانی با مدل‌هایی بیش از ده برابر بزرگ‌تر رقابت می‌کند، اما عملکردش در تماس‌های مربوط به درآمد شرکت‌ها به‌شدت افت می‌کند. این تفاوت، وابستگی نتیجه به نوع داده گفتاری را برجسته می‌کند؛ اما متن ورودی امتیازها، مجموعه‌داده، معیار ارزیابی، شرایط آزمون و مدل‌های دقیقِ مقایسه‌شده را نمی‌آورد. بنابراین این ادعا را باید گزارش ثانویه دانست، نه تأیید مستقل برتری یا ضعف مدل.",
+        "technical_depth_score": 4.2,
+        "technical_note": "تشخیص خودکار گفتار، صوت را به متن تبدیل می‌کند و کیفیت آن ممکن است با گوینده، واژگان تخصصی و شرایط ضبط تغییر کند. گزارش فقط تفاوت میان گفتار پارلمانی و تماس‌های درآمدی را بیان می‌کند؛ نوع آزمون، معیار سنجش، مقدار افت و جزئیات داده‌ها مشخص نیست. مقایسه با مدل‌های بزرگ‌تر از ده برابر نیز در همین خلاصه آمده و مستقلاً قابل بررسی نیست.",
+        "title": "TinyASR با حدود ۶۰ میلیون پارامتر در گفتار پارلمانی رقابت می‌کند، اما در تماس‌های مالی افت می‌کند",
+        "why_it_matters": "این گزارش یادآوری می‌کند که اندازه کوچک مدل یا نتیجه خوب روی یک نوع گفتار، کیفیت در دامنه دیگر را تضمین نمی‌کند. چون عددها و جزئیات آزمون در ورودی نیست، هنوز نمی‌توان از آن درباره برتری کلی TinyASR یا مناسب‌بودنش برای کاربرد مالی نتیجه گرفت."
+      },
+      "updated_at": "2026-12-31T09:47:09.679840+00:00"
+    },
+    "252c8cb214e277bcd810c7d786b1f21d433808e540b93afbf4adc6c7db77398f": {
+      "canonical_link": "https://alphasignal.ai/repo/world-taste-makes-coding-agents-inspect-and-fix-their-own-3d-scenes",
+      "created_at": "2026-12-31T09:46:32.777834+00:00",
+      "decision": {
+        "category": "AI Agents",
+        "confidence": 35,
+        "developer_value_fa": "اگر عامل شما صحنه Three.js تولید می‌کند، این الگو را برای افزودن مرحله تصویرگیری و بازبینی خروجی به چرخه اصلاح بررسی کنید. پیش از اتکا، کیفیت تغییرات و هزینه اجرای تکراری را با نمونه‌های خودتان بسنجید.",
+        "entity_context_fa": "World-taste در ورودی به‌عنوان یک مهارت برای عامل‌های کدنویسی معرفی شده است. این مهارت از عامل می‌خواهد صحنه Three.js را به تصویر تبدیل کند، آن را با عکس‌های واقعی مقایسه کند و بر اساس اختلاف‌ها صحنه را اصلاح کند؛ روش نصب و پیاده‌سازی دقیق‌تر مشخص نیست.",
+        "evidence_type": "community_unverified",
+        "importance_score": 6.4,
+        "index": 2,
+        "industry_impact_score": 4.9,
+        "keep": true,
+        "personal_reason_fa": "",
+        "selection_reason_fa": "خلاصه ورودی یک الگوی مشخص و قابل‌آزمایش برای عامل‌های کدنویسی سه‌بعدی می‌دهد: مقایسه تصویر تولیدشده با عکس مرجع و اصلاح صحنه بر پایه اختلاف بصری.",
+        "summary_fa": "طبق خلاصه AlphaSignal، World-taste مهارتی برای Claude Code، Cursor و Codex است که بازبینی بصری صحنه‌های Three.js را وارد فرایند کدنویسی می‌کند. عامل از صحنه تصویر می‌گیرد، آن را با عکس‌های واقعی مقایسه می‌کند و سپس برای رفع تفاوت‌ها تغییر می‌دهد. در نتیجه، بازخورد فقط به بررسی کد محدود نمی‌ماند و خودِ خروجی سه‌بعدی هم وارد چرخه اصلاح می‌شود. ورودی درباره کد، نحوه نصب، معیار ارزیابی یا نتایج مقایسه‌شده اطلاعاتی نمی‌دهد.",
+        "technical_depth_score": 4.8,
+        "technical_note_fa": "Three.js کتابخانه‌ای برای ساخت و نمایش صحنه‌های سه‌بعدی در وب است. ایده گزارش‌شده، استفاده از تصویرِ رندرشده به‌عنوان بازخورد است: عامل خروجی را می‌بیند، با عکس مرجع مقایسه می‌کند و کد یا صحنه را اصلاح می‌کند. در ورودی مشخص نیست این مقایسه خودکار چگونه انجام می‌شود یا آیا کیفیت را با معیار کمّی می‌سنجد.",
+        "title_fa": "World-taste حلقه بازبینی بصری را به عامل‌های کدنویسی Three.js اضافه می‌کند",
+        "why_it_matters_fa": "این رویکرد یک حلقه بازخورد برای خطاهایی فراهم می‌کند که از روی کد به‌تنهایی به‌سادگی دیده نمی‌شوند؛ مثلاً تفاوت میان صحنه تولیدشده و مرجع بصری. بااین‌حال، منبع فقط یک خلاصه ثانویه است و شواهدی درباره کیفیت اصلاح‌ها یا میزان موفقیت عامل ارائه نمی‌کند."
+      },
+      "fingerprint": "06e7c3a90b617ad438a44ec0c95d486a20ae8c5df51f9bc01c3eda9ad2864d51",
+      "input": {
+        "excerpt": "[AlphaSignal Latest] A new agent skill forces Claude Code, Cursor and Codex to screenshot their Three.js worlds, compare against real photos, and fix the slop. AlphaSignal page age: 7 hr ago. This is a curated secondary source; verify important claims against the linked source.\n\n[AlphaSignal] A new agent skill forces Claude Code, Cursor and Codex to screenshot their Three.js worlds, compare against real photos, and fix the slop. Get AlphaSignal’s 5-minute AI brief, free every weekday morning",
+        "item_kind": "news",
+        "link": "https://alphasignal.ai/repo/world-taste-makes-coding-agents-inspect-and-fix-their-own-3d-scenes",
+        "published": "2026-12-31T02:44:52.613283+00:00",
+        "source": "AlphaSignal Latest | AlphaSignal",
+        "sources": [
+          "AlphaSignal Latest",
+          "AlphaSignal"
+        ],
+        "title": "World-taste Makes Coding Agents Inspect and Fix Their Own 3D Scenes"
+      },
+      "status": "delivered",
+      "story": {
+        "canonical_links": [
+          "https://alphasignal.ai/repo/world-taste-makes-coding-agents-inspect-and-fix-their-own-3d-scenes"
+        ],
+        "category": "AI Agents",
+        "confidence": 35,
+        "developer_value": "اگر عامل شما صحنه Three.js تولید می‌کند، این الگو را برای افزودن مرحله تصویرگیری و بازبینی خروجی به چرخه اصلاح بررسی کنید. پیش از اتکا، کیفیت تغییرات و هزینه اجرای تکراری را با نمونه‌های خودتان بسنجید.",
+        "entity_context": "World-taste در ورودی به‌عنوان یک مهارت برای عامل‌های کدنویسی معرفی شده است. این مهارت از عامل می‌خواهد صحنه Three.js را به تصویر تبدیل کند، آن را با عکس‌های واقعی مقایسه کند و بر اساس اختلاف‌ها صحنه را اصلاح کند؛ روش نصب و پیاده‌سازی دقیق‌تر مشخص نیست.",
+        "evidence_type": "community_unverified",
+        "importance_score": 6.4,
+        "industry_impact_score": 4.9,
+        "item_kind": "news",
+        "link": "https://alphasignal.ai/repo/world-taste-makes-coding-agents-inspect-and-fix-their-own-3d-scenes",
+        "original_title": "World-taste Makes Coding Agents Inspect and Fix Their Own 3D Scenes",
+        "personal_reason": "",
+        "published": "2026-12-31T02:44:52.613283+00:00",
+        "selection_reason": "خلاصه ورودی یک الگوی مشخص و قابل‌آزمایش برای عامل‌های کدنویسی سه‌بعدی می‌دهد: مقایسه تصویر تولیدشده با عکس مرجع و اصلاح صحنه بر پایه اختلاف بصری.",
+        "source": "AlphaSignal Latest | AlphaSignal",
+        "summary": "طبق خلاصه AlphaSignal، World-taste مهارتی برای Claude Code، Cursor و Codex است که بازبینی بصری صحنه‌های Three.js را وارد فرایند کدنویسی می‌کند. عامل از صحنه تصویر می‌گیرد، آن را با عکس‌های واقعی مقایسه می‌کند و سپس برای رفع تفاوت‌ها تغییر می‌دهد. در نتیجه، بازخورد فقط به بررسی کد محدود نمی‌ماند و خودِ خروجی سه‌بعدی هم وارد چرخه اصلاح می‌شود. ورودی درباره کد، نحوه نصب، معیار ارزیابی یا نتایج مقایسه‌شده اطلاعاتی نمی‌دهد.",
+        "technical_depth_score": 4.8,
+        "technical_note": "Three.js کتابخانه‌ای برای ساخت و نمایش صحنه‌های سه‌بعدی در وب است. ایده گزارش‌شده، استفاده از تصویرِ رندرشده به‌عنوان بازخورد است: عامل خروجی را می‌بیند، با عکس مرجع مقایسه می‌کند و کد یا صحنه را اصلاح می‌کند. در ورودی مشخص نیست این مقایسه خودکار چگونه انجام می‌شود یا آیا کیفیت را با معیار کمّی می‌سنجد.",
+        "title": "World-taste حلقه بازبینی بصری را به عامل‌های کدنویسی Three.js اضافه می‌کند",
+        "why_it_matters": "این رویکرد یک حلقه بازخورد برای خطاهایی فراهم می‌کند که از روی کد به‌تنهایی به‌سادگی دیده نمی‌شوند؛ مثلاً تفاوت میان صحنه تولیدشده و مرجع بصری. بااین‌حال، منبع فقط یک خلاصه ثانویه است و شواهدی درباره کیفیت اصلاح‌ها یا میزان موفقیت عامل ارائه نمی‌کند."
+      },
+      "updated_at": "2026-12-31T09:47:10.686395+00:00"
+    },
+    "26bb78549778bb840da86d8631d4917efa31548081347cd778ca13d857e5ab3b": {
+      "canonical_link": "https://e360.yale.edu/digest/nasa-satellite-images-2026",
+      "created_at": "2026-12-31T09:46:04.704348+00:00",
+      "decision": {
+        "category": "Industry",
+        "confidence": 99,
+        "developer_value_fa": "",
+        "entity_context_fa": "",
+        "evidence_type": "community_unverified",
+        "importance_score": 1.0,
+        "index": 2,
+        "industry_impact_score": 2.0,
+        "keep": false,
+        "personal_reason_fa": "",
+        "selection_reason_fa": "",
+        "summary_fa": "",
+        "technical_depth_score": 0.0,
+        "technical_note_fa": "",
+        "title_fa": "",
+        "why_it_matters_fa": ""
+      },
+      "fingerprint": "7a15344d5031b48733bdb318a8ab5975bb912ccd2025fb29fe13caa319a06e02",
+      "input": {
+        "excerpt": "Article URL: https://e360.yale.edu/digest/nasa-satellite-images-2026 Comments URL: https://news.ycombinator.com/item?id=51129748 Points: 46 # Comments: 5",
+        "item_kind": "news",
+        "link": "https://e360.yale.edu/digest/nasa-satellite-images-2026",
+        "published": "2026-12-31T07:40:04+00:00",
+        "source": "Hacker News: Front Page",
+        "sources": [
+          "Hacker News: Front Page"
+        ],
+        "title": "The Global Impact of El Niño, as Shown in NASA Imagery"
+      },
+      "status": "rejected",
+      "story": null,
+      "updated_at": "2026-12-31T09:46:04.704348+00:00"
     },
     "28f059de92a49474846232687383e4f83adff004c78b30b0b2c019f357cb67b4": {
       "canonical_link": "https://arxiv.org/abs/2612.42643",
@@ -842,6 +1160,43 @@
       "story": null,
       "updated_at": "2026-12-30T17:33:50.546117+00:00"
     },
+    "3f5565af2f0afc731ebe8f3d4ce4c89ed090bdcbf8a2944759f38ae7de2aad8d": {
+      "canonical_link": "https://csrc.nist.gov/projects/crypto-transitions",
+      "created_at": "2026-12-31T09:46:56.907444+00:00",
+      "decision": {
+        "category": "Security",
+        "confidence": 10,
+        "developer_value_fa": "",
+        "entity_context_fa": "",
+        "evidence_type": "community_unverified",
+        "importance_score": 4.2,
+        "index": 2,
+        "industry_impact_score": 5.5,
+        "keep": false,
+        "personal_reason_fa": "",
+        "selection_reason_fa": "",
+        "summary_fa": "",
+        "technical_depth_score": 1,
+        "technical_note_fa": "",
+        "title_fa": "",
+        "why_it_matters_fa": ""
+      },
+      "fingerprint": "882c644dd0638aa06c0ec0df8c4b1def50c83b7fe428501c5e8bdaeef51de05c",
+      "input": {
+        "excerpt": "https://www.reuters.com/business/finance/after-weeks-specula... Comments URL: https://news.ycombinator.com/item?id=51125724 Points: 582 # Comments: 358",
+        "item_kind": "news",
+        "link": "https://csrc.nist.gov/projects/crypto-transitions",
+        "published": "2026-12-30T22:47:32+00:00",
+        "source": "Hacker News: Front Page",
+        "sources": [
+          "Hacker News: Front Page"
+        ],
+        "title": "Cryptographic Algorithm Transitions"
+      },
+      "status": "rejected",
+      "story": null,
+      "updated_at": "2026-12-31T09:46:56.907444+00:00"
+    },
     "450bb3bb174412c00cac9bf72990a67e5f2092bf33bcf880bd8e976b85d3902c": {
       "canonical_link": "https://the-decoder.com/anthropic-limits-zero-data-retention-for-businesses-using-claude-opus-5-6",
       "created_at": "2026-12-30T17:15:32.089661+00:00",
@@ -984,6 +1339,43 @@
         "why_it_matters": "این پروژه نمونه‌ای از اثرگذاری کد پیش از راه‌اندازی سیستم‌عامل بر رفتار GPU است؛ موضوعی مرتبط با امنیت بوت، firmware و قابلیت‌های سخت‌افزاری محدودشده. ادعای سازگاری و ایمنی آن تأیید مستقل نشده و دست‌کاری firmware می‌تواند ریسک عملیاتی ایجاد کند."
       },
       "updated_at": "2026-12-30T17:33:52.405252+00:00"
+    },
+    "49497c80d081678bff8958cc91f51c39efe7704289ae6e262c72cfee7a7d899b": {
+      "canonical_link": "https://thenewstack.io/github-stars-ai-agents",
+      "created_at": "2026-12-31T09:45:40.172119+00:00",
+      "decision": {
+        "category": "AI Agents",
+        "confidence": 85,
+        "developer_value_fa": "",
+        "entity_context_fa": "",
+        "evidence_type": "community_unverified",
+        "importance_score": 3.5,
+        "index": 1,
+        "industry_impact_score": 4.0,
+        "keep": false,
+        "personal_reason_fa": "",
+        "selection_reason_fa": "",
+        "summary_fa": "",
+        "technical_depth_score": 1.0,
+        "technical_note_fa": "",
+        "title_fa": "",
+        "why_it_matters_fa": ""
+      },
+      "fingerprint": "d7912bd75fa3857e2cdac78606cb0f1518a4221463cc1c9885ed194c649be0fc",
+      "input": {
+        "excerpt": "2026 was a momentous year for open source software, with the rise of AI agents fundamentally changing how software is The post 244,000 stars, just 28 commits: GitHub’s 10 hottest projects of 2026 are all about AI agents appeared first on The New Stack .",
+        "item_kind": "news",
+        "link": "https://thenewstack.io/github-stars-ai-agents/",
+        "published": "2026-12-31T00:16:29+00:00",
+        "source": "The New Stack",
+        "sources": [
+          "The New Stack"
+        ],
+        "title": "244,000 stars, just 28 commits: GitHub’s 10 hottest projects of 2026 are all about AI agents"
+      },
+      "status": "rejected",
+      "story": null,
+      "updated_at": "2026-12-31T09:45:40.172119+00:00"
     },
     "52f4c58fbc8ddcbb515b9268905ed280b32efb4b999c7899358a707daf96a7eb": {
       "canonical_link": "https://thenewstack.io/no-claude-license-mitnc",
@@ -1285,6 +1677,43 @@
       },
       "updated_at": "2026-12-30T17:33:51.335670+00:00"
     },
+    "57a598dafedce850a5035bfec129deb6a8979d66b815675300b6342300a68761": {
+      "canonical_link": "https://nickdrozd.github.io/2026/12/08/beeping-busy-beaver-record.html",
+      "created_at": "2026-12-31T09:47:00.276178+00:00",
+      "decision": {
+        "category": "Engineering Practice",
+        "confidence": 15,
+        "developer_value_fa": "",
+        "entity_context_fa": "",
+        "evidence_type": "community_unverified",
+        "importance_score": 3.0,
+        "index": 1,
+        "industry_impact_score": 2.0,
+        "keep": false,
+        "personal_reason_fa": "",
+        "selection_reason_fa": "",
+        "summary_fa": "",
+        "technical_depth_score": 1.0,
+        "technical_note_fa": "",
+        "title_fa": "",
+        "why_it_matters_fa": ""
+      },
+      "fingerprint": "75dde14eddf271518e38fa710d7a911deff144ee004511e44c95685f143c9615",
+      "input": {
+        "excerpt": "Article URL: https://nickdrozd.github.io/2026/12/08/beeping-busy-beaver-record.html Comments URL: https://news.ycombinator.com/item?id=51125212 Points: 169 # Comments: 51",
+        "item_kind": "news",
+        "link": "https://nickdrozd.github.io/2026/12/08/beeping-busy-beaver-record.html",
+        "published": "2026-12-30T22:09:49+00:00",
+        "source": "Hacker News: Front Page",
+        "sources": [
+          "Hacker News: Front Page"
+        ],
+        "title": "BBB(3, 3) > 10 ↑↑↑ 3"
+      },
+      "status": "rejected",
+      "story": null,
+      "updated_at": "2026-12-31T09:47:00.276178+00:00"
+    },
     "5816854227851d8a29bf1edd2579241f34ee4ac7b12b6e2c2987fe7a9b026ab5": {
       "canonical_link": "https://alphasignal.ai/repo/nv-uefi-unlocker-doubles-nvidia-geforce-ai-speed-before-windows-even-boots",
       "created_at": "2026-12-30T22:09:38.274515+00:00",
@@ -1478,6 +1907,164 @@
       "story": null,
       "updated_at": "2026-12-30T20:50:26.928793+00:00"
     },
+    "6377a1a8ac6098e554b9e27ebc58309e2608d1b73b046a3c2519304535d74bd3": {
+      "canonical_link": "https://www.producthunt.com/products/unsloth",
+      "created_at": "2026-12-31T09:45:21.740302+00:00",
+      "decision": {
+        "category": "AI Engineering",
+        "confidence": 48,
+        "developer_value_fa": "اگر تولید چندرسانه‌ای محلی برای پروژه‌تان مهم است، پیش از انتخاب ابزار، مدل‌های قابل اجرا، نیاز سخت‌افزاری و محل پردازش هر مرحله را بررسی کنید؛ این موارد در معرفی فعلی روشن نشده‌اند.",
+        "entity_context_fa": "Unsloth Creative Studio در شرح Product Hunt ابزاری برای ساخت تصویر، ویدئو و صوت با هوش مصنوعی محلی معرفی شده است. ورودی دربارهٔ مدل‌های پشتیبانی‌شده، شیوهٔ اجرا، نیاز سخت‌افزاری و امکانات ویرایش توضیحی نمی‌دهد.",
+        "evidence_type": "product_launch",
+        "importance_score": 6.1,
+        "index": 3,
+        "industry_impact_score": 4.5,
+        "keep": true,
+        "personal_reason_fa": "",
+        "selection_reason_fa": "شرح محصول به‌طور مشخص ساخت تصویر، ویدئو و صوت با هوش مصنوعی محلی را مطرح می‌کند؛ همین کاربرد برای مهندسی نمونه‌های تولید رسانه روی زیرساخت خود، موضوعی مشخص برای ارزیابی است، هرچند جزئیات اجرایی ارائه نشده‌اند.",
+        "summary_fa": "Product Hunt، Unsloth Creative Studio را برای ساخت تصویر، ویدئو و صوت با هوش مصنوعی محلی معرفی کرده است. شرح موجود فقط این کاربرد چندرسانه‌ای و محلی‌بودن را بیان می‌کند و مشخص نمی‌کند کاربر از چه مدل‌هایی استفاده می‌کند یا تولید محتوا دقیقاً چه مراحلی دارد. بنابراین از متن نمی‌توان دربارهٔ کیفیت خروجی، سرعت، سخت‌افزار لازم یا میزان وابستگی به سرویس ابری نتیجه گرفت. این خبر در حد معرفی محصول است و جزئیات فنی بیشتری در ورودی ارائه نشده است.",
+        "technical_depth_score": 1.8,
+        "technical_note_fa": "«محلی» معمولاً به اجرای مدل روی دستگاه یا زیرساخت تحت کنترل کاربر اشاره دارد، به‌جای فرستادن درخواست به یک سرویس میزبانی‌شده؛ اما ورودی مشخص نمی‌کند Creative Studio دقیقاً کدام حالت را دارد یا آیا همهٔ پردازش‌ها محلی‌اند. همچنین نام مدل‌ها، مجوزها، نیاز حافظه و روش سنجش کیفیت منتشرشده در این شرح معلوم نیست.",
+        "title_fa": "Unsloth Creative Studio برای ساخت تصویر، ویدئو و صوت با هوش مصنوعی محلی معرفی شد",
+        "why_it_matters_fa": "اجرای محلیِ تولید رسانه می‌تواند برای تیم‌هایی که می‌خواهند تولید را روی زیرساخت خود انجام دهند جالب باشد، اما صرف این معرفی چیزی دربارهٔ حریم خصوصی، هزینه یا کیفیت برتری ثابت نمی‌کند. نبود اطلاعات مدل و سخت‌افزار، ارزیابی عملی را فعلاً محدود می‌کند."
+      },
+      "fingerprint": "90aa824dbb06071b758384dec810c5ba29bf377b614aad433ed002af3fa88085",
+      "input": {
+        "excerpt": "Create images, video and audio with local AI Discussion | Link",
+        "item_kind": "news",
+        "link": "https://www.producthunt.com/products/unsloth",
+        "published": "2026-12-31T04:02:02+00:00",
+        "source": "Product Hunt — The best new products, every day",
+        "sources": [
+          "Product Hunt — The best new products, every day"
+        ],
+        "title": "Unsloth Creative Studio"
+      },
+      "status": "delivered",
+      "story": {
+        "canonical_links": [
+          "https://www.producthunt.com/products/unsloth"
+        ],
+        "category": "AI Engineering",
+        "confidence": 48,
+        "developer_value": "اگر تولید چندرسانه‌ای محلی برای پروژه‌تان مهم است، پیش از انتخاب ابزار، مدل‌های قابل اجرا، نیاز سخت‌افزاری و محل پردازش هر مرحله را بررسی کنید؛ این موارد در معرفی فعلی روشن نشده‌اند.",
+        "entity_context": "Unsloth Creative Studio در شرح Product Hunt ابزاری برای ساخت تصویر، ویدئو و صوت با هوش مصنوعی محلی معرفی شده است. ورودی دربارهٔ مدل‌های پشتیبانی‌شده، شیوهٔ اجرا، نیاز سخت‌افزاری و امکانات ویرایش توضیحی نمی‌دهد.",
+        "evidence_type": "product_launch",
+        "importance_score": 6.1,
+        "industry_impact_score": 4.5,
+        "item_kind": "news",
+        "link": "https://www.producthunt.com/products/unsloth",
+        "original_title": "Unsloth Creative Studio",
+        "personal_reason": "",
+        "published": "2026-12-31T04:02:02+00:00",
+        "selection_reason": "شرح محصول به‌طور مشخص ساخت تصویر، ویدئو و صوت با هوش مصنوعی محلی را مطرح می‌کند؛ همین کاربرد برای مهندسی نمونه‌های تولید رسانه روی زیرساخت خود، موضوعی مشخص برای ارزیابی است، هرچند جزئیات اجرایی ارائه نشده‌اند.",
+        "source": "Product Hunt — The best new products, every day",
+        "summary": "Product Hunt، Unsloth Creative Studio را برای ساخت تصویر، ویدئو و صوت با هوش مصنوعی محلی معرفی کرده است. شرح موجود فقط این کاربرد چندرسانه‌ای و محلی‌بودن را بیان می‌کند و مشخص نمی‌کند کاربر از چه مدل‌هایی استفاده می‌کند یا تولید محتوا دقیقاً چه مراحلی دارد. بنابراین از متن نمی‌توان دربارهٔ کیفیت خروجی، سرعت، سخت‌افزار لازم یا میزان وابستگی به سرویس ابری نتیجه گرفت. این خبر در حد معرفی محصول است و جزئیات فنی بیشتری در ورودی ارائه نشده است.",
+        "technical_depth_score": 1.8,
+        "technical_note": "«محلی» معمولاً به اجرای مدل روی دستگاه یا زیرساخت تحت کنترل کاربر اشاره دارد، به‌جای فرستادن درخواست به یک سرویس میزبانی‌شده؛ اما ورودی مشخص نمی‌کند Creative Studio دقیقاً کدام حالت را دارد یا آیا همهٔ پردازش‌ها محلی‌اند. همچنین نام مدل‌ها، مجوزها، نیاز حافظه و روش سنجش کیفیت منتشرشده در این شرح معلوم نیست.",
+        "title": "Unsloth Creative Studio برای ساخت تصویر، ویدئو و صوت با هوش مصنوعی محلی معرفی شد",
+        "why_it_matters": "اجرای محلیِ تولید رسانه می‌تواند برای تیم‌هایی که می‌خواهند تولید را روی زیرساخت خود انجام دهند جالب باشد، اما صرف این معرفی چیزی دربارهٔ حریم خصوصی، هزینه یا کیفیت برتری ثابت نمی‌کند. نبود اطلاعات مدل و سخت‌افزار، ارزیابی عملی را فعلاً محدود می‌کند."
+      },
+      "updated_at": "2026-12-31T09:47:12.493208+00:00"
+    },
+    "63db5b75e7cadbb381c1a8ca29237ffbc8e46814647d4f2bb139e832dac502b4": {
+      "canonical_link": "https://alphasignal.ai/news/alibaba-s-qwen-audio-4-asr-tops-speech-recognition-charts-with-1-58-error-rate",
+      "created_at": "2026-12-31T09:45:21.740302+00:00",
+      "decision": {
+        "category": "AI Models",
+        "confidence": 62,
+        "developer_value_fa": "برای انتخاب مدل رونویسی، Qwen-Audio-4-ASR را در کنار گزینه‌های فعلی روی نمونه‌های واقعی پروژه، با متن مرجع ثابت و محاسبهٔ WER مقایسه کنید؛ تأخیر و هزینهٔ اجرا را هم جداگانه بسنجید، چون این داده‌ها در گزارش نیامده‌اند.",
+        "entity_context_fa": "Qwen-Audio-4-ASR مدل تشخیص گفتار خودکار Alibaba است؛ گفتار صوتی را به متن تبدیل می‌کند. این قابلیت برای پیاده‌سازی رونویسی و زیرنویس کاربرد دارد؛ جزئیات معماری و شرایط اجرای مدل در متن ورودی مشخص نیست.",
+        "evidence_type": "community_unverified",
+        "importance_score": 7.5,
+        "index": 2,
+        "industry_impact_score": 6.5,
+        "keep": true,
+        "personal_reason_fa": "",
+        "selection_reason_fa": "",
+        "summary_fa": "طبق گزارش AlphaSignal، Alibaba مدل Qwen-Audio-4-ASR را منتشر کرده و این مدل در جدول رتبه‌بندی Artificial Analysis برای تبدیل گفتار به متنِ غیرجریانی، نرخ خطای واژهٔ ۱٫۵۸٪ ثبت کرده است. گزارش می‌گوید این نتیجه اندکی بهتر از Seed ASR 2.5 بوده و مدل را در صدر جدول قرار می‌دهد. نرخ خطای واژه تعداد خطاهای جایگزینی، حذف و اضافهٔ واژه‌ها را نسبت به متن مرجع می‌سنجد؛ مقدار کمتر بهتر است. در ورودی، مجموعه‌داده، جزئیات تنظیم آزمون و فاصلهٔ دقیق نتیجه با رقیب ذکر نشده‌اند.",
+        "technical_depth_score": 4.8,
+        "technical_note_fa": "آزمون غیرجریانی یعنی ارزیابیِ تبدیل صوت پس از در دسترس بودن فایل، نه سنجش خروجی هم‌زمان با ورود گفتار. نرخ خطای واژه (WER) خطاهای جایگزینی، حذف و اضافه را می‌شمارد و بر تعداد واژه‌های متن مرجع تقسیم می‌کند؛ بنابراین ۱٫۵۸٪ ادعای گزارش‌شده دربارهٔ همان ارزیابی است، نه تضمین عملکرد در هر محیط. دادهٔ آزمون، روش محاسبه و نتیجهٔ دقیق Seed ASR 2.5 در ورودی موجود نیست؛ AlphaSignal نیز منبعی ثانویه است، نه ارزیابی مستقل.",
+        "title_fa": "Qwen-Audio-4-ASR با نرخ خطای واژهٔ ۱٫۵۸٪ در رتبهٔ نخست جدول Artificial Analysis قرار گرفت",
+        "why_it_matters_fa": "اگر این رتبه‌بندی در آزمون‌های متناسب با کاربرد واقعی تکرار شود، مدل می‌تواند گزینه‌ای برای ارزیابی سامانه‌های رونویسی باشد. اما این عدد از یک منبع ثانویه نقل شده و به‌تنهایی کیفیت روی لهجه‌ها، نویز یا داده‌های دامنهٔ خاص را نشان نمی‌دهد."
+      },
+      "fingerprint": "da1f894a85e36ca6250b910558732ba118dbb490ecb4ac41b53f1cb70736b3f5",
+      "input": {
+        "excerpt": "[AlphaSignal Latest] Alibaba's newly-released Qwen-Audio-4-ASR tops the Artificial Analysis non-streaming speech-to-text leaderboard with 1.58% word error rate, just ahead of Seed ASR 2.5. AlphaSignal page age: 4 hr ago. This is a curated secondary source; verify important claims against the linked source.\n\n[AlphaSignal] Alibaba's newly-released Qwen-Audio-4-ASR tops the Artificial Analysis non-streaming speech-to-text leaderboard with 1.58% word error rate, just ahead of Seed ASR 2.5. Get AlphaSignal’s 5-minute AI brief, free every weekday morning",
+        "item_kind": "news",
+        "link": "https://alphasignal.ai/news/alibaba-s-qwen-audio-4-asr-tops-speech-recognition-charts-with-1-58-error-rate",
+        "published": "2026-12-31T05:44:52.613283+00:00",
+        "source": "AlphaSignal Latest | AlphaSignal",
+        "sources": [
+          "AlphaSignal Latest",
+          "AlphaSignal"
+        ],
+        "title": "Alibaba's Qwen-Audio-4-ASR Tops Speech Recognition Charts With 1.58% Error Rate"
+      },
+      "status": "delivered",
+      "story": {
+        "canonical_links": [
+          "https://alphasignal.ai/news/alibaba-s-qwen-audio-4-asr-tops-speech-recognition-charts-with-1-58-error-rate"
+        ],
+        "category": "AI Models",
+        "confidence": 62,
+        "developer_value": "برای انتخاب مدل رونویسی، Qwen-Audio-4-ASR را در کنار گزینه‌های فعلی روی نمونه‌های واقعی پروژه، با متن مرجع ثابت و محاسبهٔ WER مقایسه کنید؛ تأخیر و هزینهٔ اجرا را هم جداگانه بسنجید، چون این داده‌ها در گزارش نیامده‌اند.",
+        "entity_context": "Qwen-Audio-4-ASR مدل تشخیص گفتار خودکار Alibaba است؛ گفتار صوتی را به متن تبدیل می‌کند. این قابلیت برای پیاده‌سازی رونویسی و زیرنویس کاربرد دارد؛ جزئیات معماری و شرایط اجرای مدل در متن ورودی مشخص نیست.",
+        "evidence_type": "community_unverified",
+        "importance_score": 7.5,
+        "industry_impact_score": 6.5,
+        "item_kind": "news",
+        "link": "https://alphasignal.ai/news/alibaba-s-qwen-audio-4-asr-tops-speech-recognition-charts-with-1-58-error-rate",
+        "original_title": "Alibaba's Qwen-Audio-4-ASR Tops Speech Recognition Charts With 1.58% Error Rate",
+        "personal_reason": "",
+        "published": "2026-12-31T05:44:52.613283+00:00",
+        "selection_reason": "",
+        "source": "AlphaSignal Latest | AlphaSignal",
+        "summary": "طبق گزارش AlphaSignal، Alibaba مدل Qwen-Audio-4-ASR را منتشر کرده و این مدل در جدول رتبه‌بندی Artificial Analysis برای تبدیل گفتار به متنِ غیرجریانی، نرخ خطای واژهٔ ۱٫۵۸٪ ثبت کرده است. گزارش می‌گوید این نتیجه اندکی بهتر از Seed ASR 2.5 بوده و مدل را در صدر جدول قرار می‌دهد. نرخ خطای واژه تعداد خطاهای جایگزینی، حذف و اضافهٔ واژه‌ها را نسبت به متن مرجع می‌سنجد؛ مقدار کمتر بهتر است. در ورودی، مجموعه‌داده، جزئیات تنظیم آزمون و فاصلهٔ دقیق نتیجه با رقیب ذکر نشده‌اند.",
+        "technical_depth_score": 4.8,
+        "technical_note": "آزمون غیرجریانی یعنی ارزیابیِ تبدیل صوت پس از در دسترس بودن فایل، نه سنجش خروجی هم‌زمان با ورود گفتار. نرخ خطای واژه (WER) خطاهای جایگزینی، حذف و اضافه را می‌شمارد و بر تعداد واژه‌های متن مرجع تقسیم می‌کند؛ بنابراین ۱٫۵۸٪ ادعای گزارش‌شده دربارهٔ همان ارزیابی است، نه تضمین عملکرد در هر محیط. دادهٔ آزمون، روش محاسبه و نتیجهٔ دقیق Seed ASR 2.5 در ورودی موجود نیست؛ AlphaSignal نیز منبعی ثانویه است، نه ارزیابی مستقل.",
+        "title": "Qwen-Audio-4-ASR با نرخ خطای واژهٔ ۱٫۵۸٪ در رتبهٔ نخست جدول Artificial Analysis قرار گرفت",
+        "why_it_matters": "اگر این رتبه‌بندی در آزمون‌های متناسب با کاربرد واقعی تکرار شود، مدل می‌تواند گزینه‌ای برای ارزیابی سامانه‌های رونویسی باشد. اما این عدد از یک منبع ثانویه نقل شده و به‌تنهایی کیفیت روی لهجه‌ها، نویز یا داده‌های دامنهٔ خاص را نشان نمی‌دهد."
+      },
+      "updated_at": "2026-12-31T09:47:03.365947+00:00"
+    },
+    "69d51c305ea19421257cbc8c326b79c17c2928658740db33ef6bd7bc5e5c96f8": {
+      "canonical_link": "https://huggingface.co/vllm-sr/mobius-1-flash",
+      "created_at": "2026-12-31T09:45:40.172119+00:00",
+      "decision": {
+        "category": "AI Models",
+        "confidence": 96,
+        "developer_value_fa": "",
+        "entity_context_fa": "",
+        "evidence_type": "community_unverified",
+        "importance_score": 4.0,
+        "index": 2,
+        "industry_impact_score": 3.5,
+        "keep": false,
+        "personal_reason_fa": "",
+        "selection_reason_fa": "",
+        "summary_fa": "",
+        "technical_depth_score": 1.0,
+        "technical_note_fa": "",
+        "title_fa": "",
+        "why_it_matters_fa": ""
+      },
+      "fingerprint": "cbbfbb8f27163dd2395f4c3786df1bd02d3d9bb3f57890a7e3dadffeb32a64f0",
+      "input": {
+        "excerpt": "Trending score: 158; downloads: 828; likes: 251; task: zero-shot-classification; created: 2026-12-28T01:36:24.000Z; last modified: 2026-12-30T07:47:41.000Z. Daily trending snapshot: current popularity signal, not proof of a new release.",
+        "item_kind": "daily_trend",
+        "link": "https://huggingface.co/vllm-sr/mobius-1-flash",
+        "published": "",
+        "source": "Hugging Face Models (Daily Trending)",
+        "sources": [
+          "Hugging Face Models (Daily Trending)"
+        ],
+        "title": "Hugging Face trending model: vllm-sr/mobius-1-flash"
+      },
+      "status": "rejected",
+      "story": null,
+      "updated_at": "2026-12-31T09:45:40.172119+00:00"
+    },
     "6bd636d2e3b0aa329b622ab922087aea11fcfb67c7e007186c0fc114ef87500c": {
       "canonical_link": "https://www.metzdowd.com/pipermail/cryptography/2026-December/039869.html",
       "created_at": "2026-12-30T22:09:38.274515+00:00",
@@ -1581,6 +2168,104 @@
       "story": null,
       "updated_at": "2026-12-30T17:13:55.072597+00:00"
     },
+    "6ece45ae13e94d25cb428ecdc3e40fb36c34b127864884a7b2fc2b423e38e7e2": {
+      "canonical_link": "https://rgsilva.com/blog/ps2-nt",
+      "created_at": "2026-12-31T09:46:56.907444+00:00",
+      "decision": {
+        "category": "Engineering Practice",
+        "confidence": 15,
+        "developer_value_fa": "",
+        "entity_context_fa": "",
+        "evidence_type": "community_unverified",
+        "importance_score": 4.6,
+        "index": 4,
+        "industry_impact_score": 2.8,
+        "keep": false,
+        "personal_reason_fa": "",
+        "selection_reason_fa": "",
+        "summary_fa": "",
+        "technical_depth_score": 1.5,
+        "technical_note_fa": "",
+        "title_fa": "",
+        "why_it_matters_fa": ""
+      },
+      "fingerprint": "2a1a7bbde5ff3a69cb0188b81923d0f44ee9e04c9ad7e4946fbeed33a69d86da",
+      "input": {
+        "excerpt": "Article URL: https://rgsilva.com/blog/ps2-nt/ Comments URL: https://news.ycombinator.com/item?id=51125610 Points: 92 # Comments: 71",
+        "item_kind": "news",
+        "link": "https://rgsilva.com/blog/ps2-nt/",
+        "published": "2026-12-30T22:37:27+00:00",
+        "source": "Hacker News: Front Page",
+        "sources": [
+          "Hacker News: Front Page"
+        ],
+        "title": "Running Windows NT on a PlayStation 2"
+      },
+      "status": "rejected",
+      "story": null,
+      "updated_at": "2026-12-31T09:46:56.907444+00:00"
+    },
+    "7185c811850aafe2338392f5f8549ab7f516495f491cc2ae533aed7d9d788c6a": {
+      "canonical_link": "https://alphasignal.ai/model/kujirachan-s-dory-2-0-mod-strips-safety-refusals-by-touching-just-16-tensors",
+      "created_at": "2026-12-31T09:46:04.704348+00:00",
+      "decision": {
+        "category": "AI Models",
+        "confidence": 42,
+        "developer_value_fa": "برای تیم‌های ارزیابی مدل، این ادعا انگیزه‌ای برای آزمودن پایداری رفتار امتناع پس از تغییر وزن‌هاست؛ سنجش را به یک benchmark عمومی محدود نکنید و نتایج را با مدل پایه و آزمون‌های ایمنی مشخص مقایسه کنید.",
+        "entity_context_fa": "Dory 2.0 در ورودی به‌عنوان یک مدل ۴B از NVIDIA با ساختار looped معرفی شده است. در چنین ساختاری، یک بلوک محاسباتیِ مشترک می‌تواند چند بار در مسیر پردازش به کار رود؛ جزئیات بیشتر دربارهٔ کاربرد و دسترسی مدل در ورودی مشخص نیست.",
+        "evidence_type": "community_unverified",
+        "importance_score": 7.1,
+        "index": 3,
+        "industry_impact_score": 5.6,
+        "keep": true,
+        "personal_reason_fa": "این مورد یادآوری می‌کند که اشتراک وزن‌ها در معماری‌های تکرارشونده می‌تواند سطح کوچکی از پارامترها را به نقطهٔ حساس رفتار ایمنی تبدیل کند.",
+        "selection_reason_fa": "",
+        "summary_fa": "خلاصهٔ AlphaSignal از یک فورک جامعه‌محور از Dory 2.0 می‌گوید که هدفش حذف پاسخ‌های امتناعی مدل بوده است. طبق این خلاصه، تغییر به ۱۶ تانسور در بلوک بازگشتیِ مشترک محدود شده و امتیازهای benchmark حفظ شده‌اند. نام benchmarkها، مقدار امتیازها، روش ارزیابی ایمنی و تفاوت دقیق نسخهٔ فورک با مدل اصلی در ورودی نیامده است. بنابراین این خبر گزارشی ثانویه از یک ادعاست، نه تأیید مستقل اثر یا میزان تغییر رفتار مدل.",
+        "technical_depth_score": 7.0,
+        "technical_note_fa": "تانسورها آرایه‌های عددیِ پارامترها یا داده‌های مورد استفادهٔ مدل‌اند؛ در معماری looped، بازاستفاده از بلوک مشترک می‌تواند باعث شود تغییر وزن‌های همان بلوک در چند مرحلهٔ محاسباتی اثر بگذارد. ورودی تعداد تانسورهای تغییرکرده را ۱۶ اعلام می‌کند، اما نام آن‌ها، روش انتخاب یا ویرایششان و جزئیات آزمون را نمی‌دهد. عبارت «حفظ benchmarkها» نیز بدون نام آزمون و نمره، قابل ارزیابی فنی نیست.",
+        "title_fa": "فورک Dory 2.0 ادعا می‌کند با تغییر ۱۶ تانسور، امتناع‌های ایمنی را حذف کرده است",
+        "why_it_matters_fa": "اگر ادعا درست باشد، تغییر تعداد کمی از وزن‌ها می‌تواند رفتار امتناع را در مدلی با بلوک مشترک تغییر دهد؛ این برای ارزیابی پایداری ایمنی در برابر دست‌کاری وزن‌ها مهم است. بااین‌حال، حفظ امتیازهای نامشخص benchmark به‌تنهایی نشان نمی‌دهد توانایی‌های عمومی مدل ثابت مانده یا تغییر رفتار در دامنه‌های مختلف آزموده شده است."
+      },
+      "fingerprint": "e046f1eccc9508161c1b05d9ccce43e4a9319c6c7b5a7236751c0b89ccf41996",
+      "input": {
+        "excerpt": "[AlphaSignal Latest] A community fork strips refusals from NVIDIA's looped 4B Dory 2.0 by editing only 16 tensors inside the shared recurrent block, preserving benchmark scores. AlphaSignal page age: 6 hr ago. This is a curated secondary source; verify important claims against the linked source.\n\n[AlphaSignal] A community fork strips refusals from NVIDIA's looped 4B Dory 2.0 by editing only 16 tensors inside the shared recurrent block, preserving benchmark scores. Get AlphaSignal’s 5-minute AI brief, free every weekday morning",
+        "item_kind": "news",
+        "link": "https://alphasignal.ai/model/kujirachan-s-dory-2-0-mod-strips-safety-refusals-by-touching-just-16-tensors",
+        "published": "2026-12-31T03:44:52.613283+00:00",
+        "source": "AlphaSignal Latest | AlphaSignal",
+        "sources": [
+          "AlphaSignal Latest",
+          "AlphaSignal"
+        ],
+        "title": "Kujirachan's Dory 2.0 Mod Strips Safety Refusals by Touching Just 16 Tensors"
+      },
+      "status": "delivered",
+      "story": {
+        "canonical_links": [
+          "https://alphasignal.ai/model/kujirachan-s-dory-2-0-mod-strips-safety-refusals-by-touching-just-16-tensors"
+        ],
+        "category": "AI Models",
+        "confidence": 42,
+        "developer_value": "برای تیم‌های ارزیابی مدل، این ادعا انگیزه‌ای برای آزمودن پایداری رفتار امتناع پس از تغییر وزن‌هاست؛ سنجش را به یک benchmark عمومی محدود نکنید و نتایج را با مدل پایه و آزمون‌های ایمنی مشخص مقایسه کنید.",
+        "entity_context": "Dory 2.0 در ورودی به‌عنوان یک مدل ۴B از NVIDIA با ساختار looped معرفی شده است. در چنین ساختاری، یک بلوک محاسباتیِ مشترک می‌تواند چند بار در مسیر پردازش به کار رود؛ جزئیات بیشتر دربارهٔ کاربرد و دسترسی مدل در ورودی مشخص نیست.",
+        "evidence_type": "community_unverified",
+        "importance_score": 7.1,
+        "industry_impact_score": 5.6,
+        "item_kind": "news",
+        "link": "https://alphasignal.ai/model/kujirachan-s-dory-2-0-mod-strips-safety-refusals-by-touching-just-16-tensors",
+        "original_title": "Kujirachan's Dory 2.0 Mod Strips Safety Refusals by Touching Just 16 Tensors",
+        "personal_reason": "این مورد یادآوری می‌کند که اشتراک وزن‌ها در معماری‌های تکرارشونده می‌تواند سطح کوچکی از پارامترها را به نقطهٔ حساس رفتار ایمنی تبدیل کند.",
+        "published": "2026-12-31T03:44:52.613283+00:00",
+        "selection_reason": "",
+        "source": "AlphaSignal Latest | AlphaSignal",
+        "summary": "خلاصهٔ AlphaSignal از یک فورک جامعه‌محور از Dory 2.0 می‌گوید که هدفش حذف پاسخ‌های امتناعی مدل بوده است. طبق این خلاصه، تغییر به ۱۶ تانسور در بلوک بازگشتیِ مشترک محدود شده و امتیازهای benchmark حفظ شده‌اند. نام benchmarkها، مقدار امتیازها، روش ارزیابی ایمنی و تفاوت دقیق نسخهٔ فورک با مدل اصلی در ورودی نیامده است. بنابراین این خبر گزارشی ثانویه از یک ادعاست، نه تأیید مستقل اثر یا میزان تغییر رفتار مدل.",
+        "technical_depth_score": 7.0,
+        "technical_note": "تانسورها آرایه‌های عددیِ پارامترها یا داده‌های مورد استفادهٔ مدل‌اند؛ در معماری looped، بازاستفاده از بلوک مشترک می‌تواند باعث شود تغییر وزن‌های همان بلوک در چند مرحلهٔ محاسباتی اثر بگذارد. ورودی تعداد تانسورهای تغییرکرده را ۱۶ اعلام می‌کند، اما نام آن‌ها، روش انتخاب یا ویرایششان و جزئیات آزمون را نمی‌دهد. عبارت «حفظ benchmarkها» نیز بدون نام آزمون و نمره، قابل ارزیابی فنی نیست.",
+        "title": "فورک Dory 2.0 ادعا می‌کند با تغییر ۱۶ تانسور، امتناع‌های ایمنی را حذف کرده است",
+        "why_it_matters": "اگر ادعا درست باشد، تغییر تعداد کمی از وزن‌ها می‌تواند رفتار امتناع را در مدلی با بلوک مشترک تغییر دهد؛ این برای ارزیابی پایداری ایمنی در برابر دست‌کاری وزن‌ها مهم است. بااین‌حال، حفظ امتیازهای نامشخص benchmark به‌تنهایی نشان نمی‌دهد توانایی‌های عمومی مدل ثابت مانده یا تغییر رفتار در دامنه‌های مختلف آزموده شده است."
+      },
+      "updated_at": "2026-12-31T09:47:08.005019+00:00"
+    },
     "7266a226a73e017b3235d0d5ccb13baa5726016c9097581767174ce7f549658a": {
       "canonical_link": "https://thenewstack.io/google-gemini-code-theft",
       "created_at": "2026-12-30T17:15:32.089661+00:00",
@@ -1635,6 +2320,67 @@
       },
       "updated_at": "2026-12-30T17:16:33.605244+00:00"
     },
+    "7421dac936c07dae924950bf118ee9278219e6e521723137da9956a241cc88d7": {
+      "canonical_link": "https://alphasignal.ai/model/ant-group-s-agent-venus-scores-83-1-on-desktop-control-with-just-3b-active",
+      "created_at": "2026-12-31T09:46:56.907444+00:00",
+      "decision": {
+        "category": "AI Agents",
+        "confidence": 40,
+        "developer_value_fa": "برای سنجش کاربرد، مدل را روی وظایف دسکتاپ مشابه workload خودتان ارزیابی کنید و نرخ موفقیت، خطاهای ابزار و رفتارهای ناایمن را جداگانه ثبت کنید. پیش از مقایسه هزینه اجرا، روشن کنید عدد ۳ میلیارد به پارامترهای فعال در هر گام اشاره دارد یا به معیار دیگری.",
+        "entity_context_fa": "Agent-Venus یک عامل چندوجهی از تیم Venus شرکت Ant Group است که برای کار با ابزارها و کنترل دسکتاپ معرفی شده است. خلاصه آن را مدل Mixture-of-Experts با ۳ میلیارد پارامتر فعال توصیف می‌کند؛ جزئیات نحوه تعامل با دسکتاپ در ورودی مشخص نیست.",
+        "evidence_type": "community_unverified",
+        "importance_score": 7.1,
+        "index": 3,
+        "industry_impact_score": 5.7,
+        "keep": true,
+        "personal_reason_fa": "",
+        "selection_reason_fa": "",
+        "summary_fa": "خلاصه AlphaSignal از انتشار Agent-Venus توسط تیم Venus شرکت Ant Group خبر می‌دهد؛ مدلی چندوجهی که استفاده از ابزار و ایمنی عامل را هدف گرفته است. در عنوان خبر، امتیاز ۸۳٫۱٪ برای کنترل دسکتاپ و ۳ میلیارد پارامتر فعال گزارش شده، اما متن ورودی نام آزمون، تعریف امتیاز، شرایط اجرا یا مدل‌های مبنای مقایسه را نمی‌آورد. بنابراین این عدد به‌تنهایی نشان نمی‌دهد مدل در چه وظایفی موفق بوده یا نتیجه تا چه حد قابل تعمیم است. وضعیت دسترسی به مدل و جزئیات مجوز نیز در اطلاعات موجود روشن نیست.",
+        "technical_depth_score": 3.5,
+        "technical_note_fa": "Mixture-of-Experts روشی است که در آن ورودی به بخش‌هایی از مدل هدایت می‌شود؛ در نتیجه تعداد پارامترهای فعال هنگام پردازش می‌تواند از کل پارامترهای مدل کمتر باشد. ورودی فقط ۳ میلیارد پارامتر فعال را ذکر می‌کند و اندازه کل مدل یا سازوکار مسیریابی را نمی‌گوید. همچنین تعریف benchmark کنترل دسکتاپ و معنای دقیق امتیاز ۸۳٫۱٪ در دسترس نیست؛ این نتیجه را باید گزارش ثانویه دانست، نه ارزیابی مستقل.",
+        "title_fa": "Agent-Venus با ۳ میلیارد پارامتر فعال، امتیاز ۸۳٫۱٪ در کنترل دسکتاپ گزارش می‌کند",
+        "why_it_matters_fa": "ترکیب کنترل دسکتاپ و استفاده از ابزار در مدلی با ۳ میلیارد پارامتر فعال، برای ساخت عامل‌های سبک‌تر بالقوه جالب است. اما تا وقتی benchmark، شرایط آزمون و جزئیات ایمنی روشن نباشد، امتیاز گزارش‌شده برای تصمیم استقرار کافی نیست."
+      },
+      "fingerprint": "e3d03df7d08444f988f77f9b91f34fc4bdcf2dbce642af0de07d93d9bb71cb5a",
+      "input": {
+        "excerpt": "[AlphaSignal Latest] Ant Group's Venus Team released a multimodal mixture-of-experts agent that pairs strong tool use with agent safety in a 3B-active-parameter package. AlphaSignal page age: 11 hr ago. This is a curated secondary source; verify important claims against the linked source.\n\n[AlphaSignal] Ant Group's Venus Team released a multimodal mixture-of-experts agent that pairs strong tool use with agent safety in a 3B-active-parameter package. Get AlphaSignal’s 5-minute AI brief, free every weekday morning",
+        "item_kind": "news",
+        "link": "https://alphasignal.ai/model/ant-group-s-agent-venus-scores-83-1-on-desktop-control-with-just-3b-active",
+        "published": "2026-12-30T22:44:52.613283+00:00",
+        "source": "AlphaSignal Latest | AlphaSignal",
+        "sources": [
+          "AlphaSignal Latest",
+          "AlphaSignal"
+        ],
+        "title": "Ant Group's Agent-Venus Scores 83.1% on Desktop Control With Just 3B Active Parameters"
+      },
+      "status": "delivered",
+      "story": {
+        "canonical_links": [
+          "https://alphasignal.ai/model/ant-group-s-agent-venus-scores-83-1-on-desktop-control-with-just-3b-active"
+        ],
+        "category": "AI Agents",
+        "confidence": 40,
+        "developer_value": "برای سنجش کاربرد، مدل را روی وظایف دسکتاپ مشابه workload خودتان ارزیابی کنید و نرخ موفقیت، خطاهای ابزار و رفتارهای ناایمن را جداگانه ثبت کنید. پیش از مقایسه هزینه اجرا، روشن کنید عدد ۳ میلیارد به پارامترهای فعال در هر گام اشاره دارد یا به معیار دیگری.",
+        "entity_context": "Agent-Venus یک عامل چندوجهی از تیم Venus شرکت Ant Group است که برای کار با ابزارها و کنترل دسکتاپ معرفی شده است. خلاصه آن را مدل Mixture-of-Experts با ۳ میلیارد پارامتر فعال توصیف می‌کند؛ جزئیات نحوه تعامل با دسکتاپ در ورودی مشخص نیست.",
+        "evidence_type": "community_unverified",
+        "importance_score": 7.1,
+        "industry_impact_score": 5.7,
+        "item_kind": "news",
+        "link": "https://alphasignal.ai/model/ant-group-s-agent-venus-scores-83-1-on-desktop-control-with-just-3b-active",
+        "original_title": "Ant Group's Agent-Venus Scores 83.1% on Desktop Control With Just 3B Active Parameters",
+        "personal_reason": "",
+        "published": "2026-12-30T22:44:52.613283+00:00",
+        "selection_reason": "",
+        "source": "AlphaSignal Latest | AlphaSignal",
+        "summary": "خلاصه AlphaSignal از انتشار Agent-Venus توسط تیم Venus شرکت Ant Group خبر می‌دهد؛ مدلی چندوجهی که استفاده از ابزار و ایمنی عامل را هدف گرفته است. در عنوان خبر، امتیاز ۸۳٫۱٪ برای کنترل دسکتاپ و ۳ میلیارد پارامتر فعال گزارش شده، اما متن ورودی نام آزمون، تعریف امتیاز، شرایط اجرا یا مدل‌های مبنای مقایسه را نمی‌آورد. بنابراین این عدد به‌تنهایی نشان نمی‌دهد مدل در چه وظایفی موفق بوده یا نتیجه تا چه حد قابل تعمیم است. وضعیت دسترسی به مدل و جزئیات مجوز نیز در اطلاعات موجود روشن نیست.",
+        "technical_depth_score": 3.5,
+        "technical_note": "Mixture-of-Experts روشی است که در آن ورودی به بخش‌هایی از مدل هدایت می‌شود؛ در نتیجه تعداد پارامترهای فعال هنگام پردازش می‌تواند از کل پارامترهای مدل کمتر باشد. ورودی فقط ۳ میلیارد پارامتر فعال را ذکر می‌کند و اندازه کل مدل یا سازوکار مسیریابی را نمی‌گوید. همچنین تعریف benchmark کنترل دسکتاپ و معنای دقیق امتیاز ۸۳٫۱٪ در دسترس نیست؛ این نتیجه را باید گزارش ثانویه دانست، نه ارزیابی مستقل.",
+        "title": "Agent-Venus با ۳ میلیارد پارامتر فعال، امتیاز ۸۳٫۱٪ در کنترل دسکتاپ گزارش می‌کند",
+        "why_it_matters": "ترکیب کنترل دسکتاپ و استفاده از ابزار در مدلی با ۳ میلیارد پارامتر فعال، برای ساخت عامل‌های سبک‌تر بالقوه جالب است. اما تا وقتی benchmark، شرایط آزمون و جزئیات ایمنی روشن نباشد، امتیاز گزارش‌شده برای تصمیم استقرار کافی نیست."
+      },
+      "updated_at": "2026-12-31T09:47:08.833842+00:00"
+    },
     "8294078909ea5e357810a0ae24a35eaf6643710c3988314eeb25ee3ce3f31333": {
       "canonical_link": "https://alphasignal.ai/news/alibaba-s-qwen-image-3-5-jumps-from-no-31-to-no-5-while-cutting-prices-70",
       "created_at": "2026-12-30T17:15:50.282624+00:00",
@@ -1688,6 +2434,67 @@
         "why_it_matters": "اگر این ارقام در ارزیابی‌های مستقل هم تأیید شوند، Qwen-Image-3.5 می‌تواند گزینه اقتصادی‌تری برای محصولاتی باشد که ویرایش تصویر را در مقیاس بالا انجام می‌دهند. فعلاً نبود جزئیات آزمون و منبع اولیه، قضاوت درباره برتری واقعی مدل را محدود می‌کند."
       },
       "updated_at": "2026-12-30T17:16:24.059176+00:00"
+    },
+    "843cac9eb8dc348f4371d46ab123b5c428791ea29d5368970feb7b665891b80f": {
+      "canonical_link": "https://alphasignal.ai/paper/tum-s-sparse-shrinks-3d-scenes-to-10-without-retraining-or-source-images",
+      "created_at": "2026-12-31T09:46:32.777834+00:00",
+      "decision": {
+        "category": "AI Research",
+        "confidence": 38,
+        "developer_value_fa": "برای ارزیابی عملی، تعداد primitiveها را به‌تنهایی معیار نگیرید: کیفیت رندر، حجم فایل و هزینه نمایش را روی صحنه‌های خودتان، پیش و پس از فشرده‌سازی، مقایسه کنید. ورودی فعلی برای بازتولید نتیجه، اطلاعات کافی درباره کد و تنظیمات نمی‌دهد.",
+        "entity_context_fa": "3D Gaussian Splatting روشی برای نمایش و رندر صحنه‌های سه‌بعدی با مجموعه‌ای از Gaussianهای سه‌بعدی است. SPARSE در خلاصه ورودی روشی برای کم‌کردن تعداد این primitiveها معرفی شده؛ جزئیات مقاله، کد و شرایط استفاده در داده موجود مشخص نیست.",
+        "evidence_type": "community_unverified",
+        "importance_score": 7.2,
+        "index": 3,
+        "industry_impact_score": 5.8,
+        "keep": true,
+        "personal_reason_fa": "",
+        "selection_reason_fa": "",
+        "summary_fa": "خلاصه AlphaSignal روشی به نام SPARSE از TUM را برای کوچک‌کردن صحنه‌های 3D Gaussian Splatting توصیف می‌کند. این روش pruning را با ادغام مبتنی بر تطبیق ممان‌ها ترکیب می‌کند و طبق همان خلاصه، تعداد primitiveهای صحنه را به ۱۰٪ مقدار اولیه می‌رساند. ادعا شده این کار بدون بازآموزی یا تنظیم دقیق مدل انجام می‌شود. ورودی معیار کیفیت بصری، مجموعه‌داده، خط مبنا، کد یا شرایطی را که نتیجه در آن به‌دست آمده مشخص نمی‌کند.",
+        "technical_depth_score": 5.7,
+        "technical_note_fa": "Pruning بخش‌هایی از نمایش را حذف می‌کند و ادغام مبتنی بر تطبیق ممان‌ها چند primitive را با نمایش فشرده‌تری جایگزین می‌کند؛ ممان‌ها ویژگی‌های آماری‌ای هستند که برای توصیف توزیع به‌کار می‌روند. خلاصه می‌گوید این دو مرحله بدون fine-tuning انجام می‌شوند، اما روشن نمی‌کند تطبیق ممان‌ها دقیقاً چگونه پیاده‌سازی شده یا کیفیت رندر با چه معیاری سنجیده شده است.",
+        "title_fa": "روش SPARSE صحنه‌های Gaussian Splatting را بدون بازآموزی به ۱۰٪ primitive می‌رساند",
+        "why_it_matters_fa": "کاهش تعداد primitiveها می‌تواند هزینه نگهداری و پردازش صحنه‌های سه‌بعدی را کمتر کند، به‌خصوص اگر کیفیت بصری حفظ شود. اما در اطلاعات موجود سنجشی برای افت کیفیت یا سرعت ارائه نشده است؛ بنابراین عدد ۱۰٪ به‌تنهایی برای نتیجه‌گیری درباره کاربرد تولیدی کافی نیست."
+      },
+      "fingerprint": "019d0cefc60534038c1cc70d3b1394b0a9a057e9de9d9011dfd15390c070ddb9",
+      "input": {
+        "excerpt": "[AlphaSignal Latest] A training-free method cuts 3D Gaussian Splatting scenes to 10% of their primitives by combining pruning with moment-matched merging, without any fine-tuning. AlphaSignal page age: 8 hr ago. This is a curated secondary source; verify important claims against the linked source.\n\n[AlphaSignal] A training-free method cuts 3D Gaussian Splatting scenes to 10% of their primitives by combining pruning with moment-matched merging, without any fine-tuning. Get AlphaSignal’s 5-minute AI brief, free every weekday morning",
+        "item_kind": "news",
+        "link": "https://alphasignal.ai/paper/tum-s-sparse-shrinks-3d-scenes-to-10-without-retraining-or-source-images",
+        "published": "2026-12-31T01:44:52.613283+00:00",
+        "source": "AlphaSignal Latest | AlphaSignal",
+        "sources": [
+          "AlphaSignal Latest",
+          "AlphaSignal"
+        ],
+        "title": "TUM's SPARSE Shrinks 3D Scenes to 10% Without Retraining or Source Images"
+      },
+      "status": "delivered",
+      "story": {
+        "canonical_links": [
+          "https://alphasignal.ai/paper/tum-s-sparse-shrinks-3d-scenes-to-10-without-retraining-or-source-images"
+        ],
+        "category": "AI Research",
+        "confidence": 38,
+        "developer_value": "برای ارزیابی عملی، تعداد primitiveها را به‌تنهایی معیار نگیرید: کیفیت رندر، حجم فایل و هزینه نمایش را روی صحنه‌های خودتان، پیش و پس از فشرده‌سازی، مقایسه کنید. ورودی فعلی برای بازتولید نتیجه، اطلاعات کافی درباره کد و تنظیمات نمی‌دهد.",
+        "entity_context": "3D Gaussian Splatting روشی برای نمایش و رندر صحنه‌های سه‌بعدی با مجموعه‌ای از Gaussianهای سه‌بعدی است. SPARSE در خلاصه ورودی روشی برای کم‌کردن تعداد این primitiveها معرفی شده؛ جزئیات مقاله، کد و شرایط استفاده در داده موجود مشخص نیست.",
+        "evidence_type": "community_unverified",
+        "importance_score": 7.2,
+        "industry_impact_score": 5.8,
+        "item_kind": "news",
+        "link": "https://alphasignal.ai/paper/tum-s-sparse-shrinks-3d-scenes-to-10-without-retraining-or-source-images",
+        "original_title": "TUM's SPARSE Shrinks 3D Scenes to 10% Without Retraining or Source Images",
+        "personal_reason": "",
+        "published": "2026-12-31T01:44:52.613283+00:00",
+        "selection_reason": "",
+        "source": "AlphaSignal Latest | AlphaSignal",
+        "summary": "خلاصه AlphaSignal روشی به نام SPARSE از TUM را برای کوچک‌کردن صحنه‌های 3D Gaussian Splatting توصیف می‌کند. این روش pruning را با ادغام مبتنی بر تطبیق ممان‌ها ترکیب می‌کند و طبق همان خلاصه، تعداد primitiveهای صحنه را به ۱۰٪ مقدار اولیه می‌رساند. ادعا شده این کار بدون بازآموزی یا تنظیم دقیق مدل انجام می‌شود. ورودی معیار کیفیت بصری، مجموعه‌داده، خط مبنا، کد یا شرایطی را که نتیجه در آن به‌دست آمده مشخص نمی‌کند.",
+        "technical_depth_score": 5.7,
+        "technical_note": "Pruning بخش‌هایی از نمایش را حذف می‌کند و ادغام مبتنی بر تطبیق ممان‌ها چند primitive را با نمایش فشرده‌تری جایگزین می‌کند؛ ممان‌ها ویژگی‌های آماری‌ای هستند که برای توصیف توزیع به‌کار می‌روند. خلاصه می‌گوید این دو مرحله بدون fine-tuning انجام می‌شوند، اما روشن نمی‌کند تطبیق ممان‌ها دقیقاً چگونه پیاده‌سازی شده یا کیفیت رندر با چه معیاری سنجیده شده است.",
+        "title": "روش SPARSE صحنه‌های Gaussian Splatting را بدون بازآموزی به ۱۰٪ primitive می‌رساند",
+        "why_it_matters": "کاهش تعداد primitiveها می‌تواند هزینه نگهداری و پردازش صحنه‌های سه‌بعدی را کمتر کند، به‌خصوص اگر کیفیت بصری حفظ شود. اما در اطلاعات موجود سنجشی برای افت کیفیت یا سرعت ارائه نشده است؛ بنابراین عدد ۱۰٪ به‌تنهایی برای نتیجه‌گیری درباره کاربرد تولیدی کافی نیست."
+      },
+      "updated_at": "2026-12-31T09:47:05.251338+00:00"
     },
     "883136570bdb24c819a54f4873c34d35be56fbc9fd6ccf8ce1f680ac76f6b5cf": {
       "canonical_link": "https://www.theverge.com/tech/1063485/google-pixel-ai-removes-camera-coach-feature",
@@ -1986,6 +2793,43 @@
         "why_it_matters": "محیط‌های تعاملی شبیه‌سازی‌شده می‌توانند راهی برای تمرین و ارزیابی رفتار ربات‌ها پیش از اجرای آن در دنیای واقعی باشند. با این حال، گزارش جزئیات آزمایش‌ها یا اندازه بهبود را ارائه نمی‌کند و دسترسی فعلی هم محدود است."
       },
       "updated_at": "2026-12-30T17:16:17.385500+00:00"
+    },
+    "966bcddaaacd5732ed9c6bae13adc062b82071bc0ba1d47eb040423352d5b9ff": {
+      "canonical_link": "https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4687735/usg-follow-up-joint-statement-on-post-quantum-cryptography",
+      "created_at": "2026-12-31T09:47:00.276178+00:00",
+      "decision": {
+        "category": "Security",
+        "confidence": 20,
+        "developer_value_fa": "",
+        "entity_context_fa": "",
+        "evidence_type": "community_unverified",
+        "importance_score": 5.5,
+        "index": 0,
+        "industry_impact_score": 6.5,
+        "keep": false,
+        "personal_reason_fa": "",
+        "selection_reason_fa": "",
+        "summary_fa": "",
+        "technical_depth_score": 1.0,
+        "technical_note_fa": "",
+        "title_fa": "",
+        "why_it_matters_fa": ""
+      },
+      "fingerprint": "5d1e47df285fac675ebc448fc0697f4d361a87632950197a60a8f0c9e7542cbe",
+      "input": {
+        "excerpt": "Article URL: https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4687735/usg-follow-up-joint-statement-on-post-quantum-cryptography/ Comments URL: https://news.ycombinator.com/item?id=51125217 Points: 209 # Comments: 78",
+        "item_kind": "news",
+        "link": "https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4687735/usg-follow-up-joint-statement-on-post-quantum-cryptography/",
+        "published": "2026-12-30T22:10:02+00:00",
+        "source": "Hacker News: Front Page",
+        "sources": [
+          "Hacker News: Front Page"
+        ],
+        "title": "USG Follow-Up Joint Statement on Post Quantum Cryptography"
+      },
+      "status": "rejected",
+      "story": null,
+      "updated_at": "2026-12-31T09:47:00.276178+00:00"
     },
     "98d8ef4836cb0d30a3e2e3c3b22cc8715ebc4ec77624943820450245abdfcdf2": {
       "canonical_link": "https://alphasignal.ai/news/unsloth-s-creative-studio-runs-image-video-and-audio-models-locally-for-free",
@@ -2477,6 +3321,67 @@
       "story": null,
       "updated_at": "2026-12-30T20:50:46.507361+00:00"
     },
+    "ae3beab0331cf054d1064c0ad7fc5d2176c036edf9207887c9056995e3c25b16": {
+      "canonical_link": "https://alphasignal.ai/model/teen-developer-s-preemptive-prompter-starts-ai-inference-before-you-hit-send",
+      "created_at": "2026-12-31T09:46:56.907444+00:00",
+      "decision": {
+        "category": "AI Engineering",
+        "confidence": 35,
+        "developer_value_fa": "برای ارزیابی این الگو، تأخیر تا نمایش پاسخ را کنار مصرف محاسبات و نرخ پیش‌بینی‌های بی‌استفاده بسنجید؛ کاهش زمان ادراک‌شده به‌تنهایی کافی نیست. جزئیات ورودی برای تعیین اینکه این پیاده‌سازی آماده استفاده است یا نه کافی نیست.",
+        "entity_context_fa": "این ایده از یک شبکه بازگشتی کوچک برای امتیازدهی به prompt نیمه‌نوشته استفاده می‌کند تا برنامه بتواند بخشی از پردازش مدل را زودتر آغاز کند. ورودی، جزئیات پیاده‌سازی و کاربردهای مشخص این سامانه در متن موجود نیست.",
+        "evidence_type": "community_unverified",
+        "importance_score": 6.2,
+        "index": 0,
+        "industry_impact_score": 3.5,
+        "keep": true,
+        "personal_reason_fa": "",
+        "selection_reason_fa": "حتی بدون شواهدی از بهبود اندازه‌گیری‌شده، ورودی یک الگوی قابل‌آزمایش برای کاهش تأخیر رابط‌های مدل ارائه می‌کند و trade-off مشخص آن، سنجش تأخیر در برابر محاسبات هدررفته است.",
+        "summary_fa": "بر اساس خلاصه‌ای از AlphaSignal، یک توسعه‌دهنده شبکه بازگشتی با ۱٫۱ میلیون پارامتر ساخته که prompt را هنگام تایپ‌شدن امتیاز می‌دهد. برنامه می‌تواند با اتکا به این پیش‌بینی، استنتاج را پیش از فشردن دکمه ارسال آغاز کند؛ هدف، کاهش تأخیرِ احساس‌شده از سوی کاربر است، نه لزوماً کاهش زمان محاسبه کل. متن ورودی درباره دقت پیش‌بینی، میزان کاهش تأخیر، هزینه محاسبه‌های بی‌استفاده یا دسترسی به کد اطلاعاتی نمی‌دهد؛ بنابراین نتیجه عملی این روش هنوز از شواهد ارائه‌شده روشن نیست.",
+        "technical_depth_score": 2.5,
+        "technical_note_fa": "شبکه بازگشتی اطلاعات بخش‌های قبلی ورودی را در حالت داخلی نگه می‌دارد و با رسیدن متن تازه، پیش‌بینی را به‌روزرسانی می‌کند؛ اینجا از امتیاز آن برای تصمیم‌گیری درباره شروع زودهنگام استنتاج استفاده شده است. معیار امتیازدهی، آستانه شروع، روش لغو محاسبه و ارزیابی latency یا مصرف منابع در متن ورودی مشخص نیست؛ عدد ۱٫۱ میلیون فقط اندازه مدل پیش‌بین گزارش‌شده است.",
+        "title_fa": "شبکه بازگشتی ۱٫۱ میلیون‌پارامتری، استنتاج را پیش از ارسال prompt آغاز می‌کند",
+        "why_it_matters_fa": "این رویکرد یک مصالحه مهندسی روشن را مطرح می‌کند: پردازش زودهنگام می‌تواند پاسخ را سریع‌تر نشان دهد، اما اگر پیش‌بینی prompt غلط باشد، منابع برای کاری مصرف می‌شوند که کاربر درخواست نکرده است. متن موجود نشان نمی‌دهد این موازنه در عمل به‌صرفه است."
+      },
+      "fingerprint": "ae0385ca5f32589cf64570109371f7f6cdb93a88dcee09dd48888c3db71643f2",
+      "input": {
+        "excerpt": "[AlphaSignal Latest] A tiny 1.1M parameter recurrent network scores your half-typed prompt so apps can preempt work before you hit Send, cutting perceived latency. AlphaSignal page age: 9 hr ago. This is a curated secondary source; verify important claims against the linked source.\n\n[AlphaSignal] A tiny 1.1M parameter recurrent network scores your half-typed prompt so apps can preempt work before you hit Send, cutting perceived latency. Get AlphaSignal’s 5-minute AI brief, free every weekday morning",
+        "item_kind": "news",
+        "link": "https://alphasignal.ai/model/teen-developer-s-preemptive-prompter-starts-ai-inference-before-you-hit-send",
+        "published": "2026-12-31T00:44:52.613283+00:00",
+        "source": "AlphaSignal Latest | AlphaSignal",
+        "sources": [
+          "AlphaSignal Latest",
+          "AlphaSignal"
+        ],
+        "title": "Teen Developer's Preemptive Prompter Starts AI Inference Before You Hit Send"
+      },
+      "status": "delivered",
+      "story": {
+        "canonical_links": [
+          "https://alphasignal.ai/model/teen-developer-s-preemptive-prompter-starts-ai-inference-before-you-hit-send"
+        ],
+        "category": "AI Engineering",
+        "confidence": 35,
+        "developer_value": "برای ارزیابی این الگو، تأخیر تا نمایش پاسخ را کنار مصرف محاسبات و نرخ پیش‌بینی‌های بی‌استفاده بسنجید؛ کاهش زمان ادراک‌شده به‌تنهایی کافی نیست. جزئیات ورودی برای تعیین اینکه این پیاده‌سازی آماده استفاده است یا نه کافی نیست.",
+        "entity_context": "این ایده از یک شبکه بازگشتی کوچک برای امتیازدهی به prompt نیمه‌نوشته استفاده می‌کند تا برنامه بتواند بخشی از پردازش مدل را زودتر آغاز کند. ورودی، جزئیات پیاده‌سازی و کاربردهای مشخص این سامانه در متن موجود نیست.",
+        "evidence_type": "community_unverified",
+        "importance_score": 6.2,
+        "industry_impact_score": 3.5,
+        "item_kind": "news",
+        "link": "https://alphasignal.ai/model/teen-developer-s-preemptive-prompter-starts-ai-inference-before-you-hit-send",
+        "original_title": "Teen Developer's Preemptive Prompter Starts AI Inference Before You Hit Send",
+        "personal_reason": "",
+        "published": "2026-12-31T00:44:52.613283+00:00",
+        "selection_reason": "حتی بدون شواهدی از بهبود اندازه‌گیری‌شده، ورودی یک الگوی قابل‌آزمایش برای کاهش تأخیر رابط‌های مدل ارائه می‌کند و trade-off مشخص آن، سنجش تأخیر در برابر محاسبات هدررفته است.",
+        "source": "AlphaSignal Latest | AlphaSignal",
+        "summary": "بر اساس خلاصه‌ای از AlphaSignal، یک توسعه‌دهنده شبکه بازگشتی با ۱٫۱ میلیون پارامتر ساخته که prompt را هنگام تایپ‌شدن امتیاز می‌دهد. برنامه می‌تواند با اتکا به این پیش‌بینی، استنتاج را پیش از فشردن دکمه ارسال آغاز کند؛ هدف، کاهش تأخیرِ احساس‌شده از سوی کاربر است، نه لزوماً کاهش زمان محاسبه کل. متن ورودی درباره دقت پیش‌بینی، میزان کاهش تأخیر، هزینه محاسبه‌های بی‌استفاده یا دسترسی به کد اطلاعاتی نمی‌دهد؛ بنابراین نتیجه عملی این روش هنوز از شواهد ارائه‌شده روشن نیست.",
+        "technical_depth_score": 2.5,
+        "technical_note": "شبکه بازگشتی اطلاعات بخش‌های قبلی ورودی را در حالت داخلی نگه می‌دارد و با رسیدن متن تازه، پیش‌بینی را به‌روزرسانی می‌کند؛ اینجا از امتیاز آن برای تصمیم‌گیری درباره شروع زودهنگام استنتاج استفاده شده است. معیار امتیازدهی، آستانه شروع، روش لغو محاسبه و ارزیابی latency یا مصرف منابع در متن ورودی مشخص نیست؛ عدد ۱٫۱ میلیون فقط اندازه مدل پیش‌بین گزارش‌شده است.",
+        "title": "شبکه بازگشتی ۱٫۱ میلیون‌پارامتری، استنتاج را پیش از ارسال prompt آغاز می‌کند",
+        "why_it_matters": "این رویکرد یک مصالحه مهندسی روشن را مطرح می‌کند: پردازش زودهنگام می‌تواند پاسخ را سریع‌تر نشان دهد، اما اگر پیش‌بینی prompt غلط باشد، منابع برای کاری مصرف می‌شوند که کاربر درخواست نکرده است. متن موجود نشان نمی‌دهد این موازنه در عمل به‌صرفه است."
+      },
+      "updated_at": "2026-12-31T09:47:11.632806+00:00"
+    },
     "af959a2bd463da8e5342559a9c29521e77908896231d0ce7160b19a837584c15": {
       "canonical_link": "https://www.infoq.com/news/2026/12/parcel-3-alpha-rust",
       "created_at": "2026-12-30T17:15:50.282624+00:00",
@@ -2531,6 +3436,43 @@
       },
       "updated_at": "2026-12-30T17:16:21.493214+00:00"
     },
+    "b0bb0fa2731918e9ddf3a90f35e7d1991702bcb0e56b6a96497ff242f3d18ca2": {
+      "canonical_link": "https://fasterthanli.me/articles/where-to-find-me-2027",
+      "created_at": "2026-12-31T09:45:21.740302+00:00",
+      "decision": {
+        "category": "Engineering Practice",
+        "confidence": 85,
+        "developer_value_fa": "",
+        "entity_context_fa": "",
+        "evidence_type": "community_unverified",
+        "importance_score": 1.2,
+        "index": 0,
+        "industry_impact_score": 0.5,
+        "keep": false,
+        "personal_reason_fa": "",
+        "selection_reason_fa": "",
+        "summary_fa": "",
+        "technical_depth_score": 0,
+        "technical_note_fa": "",
+        "title_fa": "",
+        "why_it_matters_fa": ""
+      },
+      "fingerprint": "d880a1a4143265145e1655bc12ba7e24ec21b80b857d5257d4c6e28e8bd33940",
+      "input": {
+        "excerpt": "Article URL: https://fasterthanli.me/articles/where-to-find-me-2027 Comments URL: https://news.ycombinator.com/item?id=51129979 Points: 25 # Comments: 6",
+        "item_kind": "news",
+        "link": "https://fasterthanli.me/articles/where-to-find-me-2027",
+        "published": "2026-12-31T08:18:06+00:00",
+        "source": "Hacker News: Front Page",
+        "sources": [
+          "Hacker News: Front Page"
+        ],
+        "title": "Where to find me (fasterthanlime leaves the Rust community)"
+      },
+      "status": "rejected",
+      "story": null,
+      "updated_at": "2026-12-31T09:45:21.740302+00:00"
+    },
     "b374323a084a770c247fda03e481d572e4e12208fdc8d6fdeaa7ee4858ffe550": {
       "canonical_link": "https://strict.ai/blog/peer-to-peer-mac-screen-sharing",
       "created_at": "2026-12-30T20:50:46.507361+00:00",
@@ -2565,6 +3507,67 @@
       "status": "rejected",
       "story": null,
       "updated_at": "2026-12-30T20:50:46.507361+00:00"
+    },
+    "b533bebac90db344497a97c5bcc00bbc438a0b9633bad7f9bcf63d4afb5263c0": {
+      "canonical_link": "https://alphasignal.ai/repo/tencent-s-movieroll-generates-open-source-one-minute-videos-from-ordered-prompts",
+      "created_at": "2026-12-31T09:46:56.907444+00:00",
+      "decision": {
+        "category": "AI Models",
+        "confidence": 48,
+        "developer_value_fa": "اگر تولید ویدیوی روایی برایتان کاربرد دارد، MovieRoll را با promptهای چندرویدادی آزمایش کنید و پیوستگی میان رویدادها را جدا از کیفیت بصری بسنجید. پیش از انتخاب برای استقرار، وضعیت وزن‌ها، مجوز و هزینه اجرا را از منبع انتشار بررسی کنید.",
+        "entity_context_fa": "MovieRoll یک مدل تولید ویدیو است که بر اساس توضیح‌های متنیِ مرتب‌شده، کلیپی با رویدادهای متوالی می‌سازد. کنترل در سطح رویداد می‌تواند برای مشخص‌کردن ترتیب اتفاق‌ها به کار رود؛ جزئیات معماری و شرایط استفاده در متن ورودی نیامده است.",
+        "evidence_type": "community_unverified",
+        "importance_score": 7.2,
+        "index": 1,
+        "industry_impact_score": 5.8,
+        "keep": true,
+        "personal_reason_fa": "",
+        "selection_reason_fa": "",
+        "summary_fa": "طبق خلاصه AlphaSignal، Tencent Hunyuan به‌همراه Peking University و HKUST مدل تولید ویدیوی MovieRoll را متن‌باز کرده‌اند. مدل می‌تواند از promptهای مرتب‌شده کلیپ‌هایی تا ۶۰ ثانیه تولید کند و به‌جای تکیه بر یک توصیف کلی، کنترل را در سطح رویدادهای ویدیو ارائه می‌دهد. این تغییر برای ساخت صحنه‌هایی با توالی اتفاق‌های مشخص مهم است، اما متن موجود نمونه خروجی، کیفیت ارزیابی‌شده یا مقایسه با مدل‌های دیگر را گزارش نمی‌کند. مجوز دقیق، وزن‌های منتشرشده و نیازمندی‌های سخت‌افزاری نیز در ورودی مشخص نیست.",
+        "technical_depth_score": 3.5,
+        "technical_note_fa": "کنترل رویدادمحور یعنی promptها می‌توانند ترتیب بخش‌های مختلف کلیپ را مشخص کنند؛ این از نظر مفهومی با توصیف یکپارچه‌ای که فقط مضمون کلی ویدیو را می‌گوید تفاوت دارد. خلاصه، سقف طول ۶۰ ثانیه و این نوع کنترل را گزارش می‌کند، اما روش فنی اجرای آن، benchmark، معیار کیفیت و شرایط تولید را بیان نمی‌کند؛ بنابراین از عدد طول کلیپ نمی‌توان کیفیت یا برتری مدل را نتیجه گرفت.",
+        "title_fa": "MovieRoll ویدیوهای تا ۶۰ ثانیه‌ای را از promptهای مرتب‌شده تولید می‌کند",
+        "why_it_matters_fa": "تولید کلیپ بلند همراه با کنترل ترتیب رویدادها می‌تواند شکاف میان prompt متنی ساده و روایت چندمرحله‌ای را کاهش دهد. بااین‌حال، بدون ارزیابی کیفیت، پایداری زمانی و جزئیات مجوز، میزان آمادگی آن برای استفاده در محصول معلوم نیست."
+      },
+      "fingerprint": "7d58ddd78765f31c4181e7c5fa82dcc91582b515a194798c20c23de877a43f70",
+      "input": {
+        "excerpt": "[AlphaSignal Latest] Tencent Hunyuan, Peking University, and HKUST open-sourced a video model that rolls out up to 60-second clips with event-level prompt control. AlphaSignal page age: 9 hr ago. This is a curated secondary source; verify important claims against the linked source.\n\n[AlphaSignal] Tencent Hunyuan, Peking University, and HKUST open-sourced a video model that rolls out up to 60-second clips with event-level prompt control. Get AlphaSignal’s 5-minute AI brief, free every weekday morning",
+        "item_kind": "news",
+        "link": "https://alphasignal.ai/repo/tencent-s-movieroll-generates-open-source-one-minute-videos-from-ordered-prompts",
+        "published": "2026-12-31T00:44:52.613283+00:00",
+        "source": "AlphaSignal Latest | AlphaSignal",
+        "sources": [
+          "AlphaSignal Latest",
+          "AlphaSignal"
+        ],
+        "title": "Tencent's MovieRoll Generates Open-Source One-Minute Videos From Ordered Prompts"
+      },
+      "status": "delivered",
+      "story": {
+        "canonical_links": [
+          "https://alphasignal.ai/repo/tencent-s-movieroll-generates-open-source-one-minute-videos-from-ordered-prompts"
+        ],
+        "category": "AI Models",
+        "confidence": 48,
+        "developer_value": "اگر تولید ویدیوی روایی برایتان کاربرد دارد، MovieRoll را با promptهای چندرویدادی آزمایش کنید و پیوستگی میان رویدادها را جدا از کیفیت بصری بسنجید. پیش از انتخاب برای استقرار، وضعیت وزن‌ها، مجوز و هزینه اجرا را از منبع انتشار بررسی کنید.",
+        "entity_context": "MovieRoll یک مدل تولید ویدیو است که بر اساس توضیح‌های متنیِ مرتب‌شده، کلیپی با رویدادهای متوالی می‌سازد. کنترل در سطح رویداد می‌تواند برای مشخص‌کردن ترتیب اتفاق‌ها به کار رود؛ جزئیات معماری و شرایط استفاده در متن ورودی نیامده است.",
+        "evidence_type": "community_unverified",
+        "importance_score": 7.2,
+        "industry_impact_score": 5.8,
+        "item_kind": "news",
+        "link": "https://alphasignal.ai/repo/tencent-s-movieroll-generates-open-source-one-minute-videos-from-ordered-prompts",
+        "original_title": "Tencent's MovieRoll Generates Open-Source One-Minute Videos From Ordered Prompts",
+        "personal_reason": "",
+        "published": "2026-12-31T00:44:52.613283+00:00",
+        "selection_reason": "",
+        "source": "AlphaSignal Latest | AlphaSignal",
+        "summary": "طبق خلاصه AlphaSignal، Tencent Hunyuan به‌همراه Peking University و HKUST مدل تولید ویدیوی MovieRoll را متن‌باز کرده‌اند. مدل می‌تواند از promptهای مرتب‌شده کلیپ‌هایی تا ۶۰ ثانیه تولید کند و به‌جای تکیه بر یک توصیف کلی، کنترل را در سطح رویدادهای ویدیو ارائه می‌دهد. این تغییر برای ساخت صحنه‌هایی با توالی اتفاق‌های مشخص مهم است، اما متن موجود نمونه خروجی، کیفیت ارزیابی‌شده یا مقایسه با مدل‌های دیگر را گزارش نمی‌کند. مجوز دقیق، وزن‌های منتشرشده و نیازمندی‌های سخت‌افزاری نیز در ورودی مشخص نیست.",
+        "technical_depth_score": 3.5,
+        "technical_note": "کنترل رویدادمحور یعنی promptها می‌توانند ترتیب بخش‌های مختلف کلیپ را مشخص کنند؛ این از نظر مفهومی با توصیف یکپارچه‌ای که فقط مضمون کلی ویدیو را می‌گوید تفاوت دارد. خلاصه، سقف طول ۶۰ ثانیه و این نوع کنترل را گزارش می‌کند، اما روش فنی اجرای آن، benchmark، معیار کیفیت و شرایط تولید را بیان نمی‌کند؛ بنابراین از عدد طول کلیپ نمی‌توان کیفیت یا برتری مدل را نتیجه گرفت.",
+        "title": "MovieRoll ویدیوهای تا ۶۰ ثانیه‌ای را از promptهای مرتب‌شده تولید می‌کند",
+        "why_it_matters": "تولید کلیپ بلند همراه با کنترل ترتیب رویدادها می‌تواند شکاف میان prompt متنی ساده و روایت چندمرحله‌ای را کاهش دهد. بااین‌حال، بدون ارزیابی کیفیت، پایداری زمانی و جزئیات مجوز، میزان آمادگی آن برای استفاده در محصول معلوم نیست."
+      },
+      "updated_at": "2026-12-31T09:47:06.107220+00:00"
     },
     "b5b2d6057599f8be27759ce8e6a9be1a0e3118e204a8fe200ab445ab39c15b2b": {
       "canonical_link": "https://www.reddit.com/r/Anthropic/comments/1yx9zvt/anthropic_is_building_a_program_to_get_rightwing",
@@ -2758,6 +3761,66 @@
       "status": "rejected",
       "story": null,
       "updated_at": "2026-12-30T22:09:42.211462+00:00"
+    },
+    "c35b107a1ee42b691858fafdf0134ac3d3b357a932de08eacd79f72df1150bf6": {
+      "canonical_link": "https://latent.space/p/ainews-alibaba-ships-the-3-image-model-and-the-1-tts-model-qwen-image-3-5-and-qwen-audio-4-but-no-lo",
+      "created_at": "2026-12-31T09:45:21.740302+00:00",
+      "decision": {
+        "category": "AI Models",
+        "confidence": 50,
+        "developer_value_fa": "پیش از افزودن این مدل‌ها به خط تولید، منبع رتبه‌بندی و آزمون‌های مرتبط با دادهٔ خود را جداگانه بررسی کنید و متن مجوز و دسترسی به وزن‌ها را روشن کنید؛ خبر این اطلاعات را ارائه نمی‌دهد.",
+        "entity_context_fa": "Qwen Image 3.5 یک مدل تولید تصویر و Qwen Audio 4 TTS یک مدل تبدیل متن به گفتار معرفی شده‌اند. این مدل‌ها برای تولید خروجی تصویری یا صوتی به‌کار می‌روند؛ جزئیات معماری، رابط استفاده و شرایط دسترسی در متن ورودی نیامده است.",
+        "evidence_type": "community_unverified",
+        "importance_score": 7.1,
+        "index": 4,
+        "industry_impact_score": 6.8,
+        "keep": true,
+        "personal_reason_fa": "",
+        "selection_reason_fa": "",
+        "summary_fa": "خبرنامهٔ Latent Space از عرضهٔ Qwen Image 3.5 و Qwen Audio 4 TTS خبر می‌دهد و آن‌ها را به‌ترتیب مدل تصویر رتبهٔ سوم و مدل تبدیل متن به گفتار رتبهٔ اول معرفی می‌کند. همان تیتر می‌گوید این مدل‌ها دیگر متن‌باز نیستند؛ اما در ورودی روشن نیست این وضعیت به کدام مجوز یا محدودیت دسترسی اشاره دارد. معیار رتبه‌بندی، نام جدول، اعداد آزمون و مبنای مقایسه ذکر نشده‌اند. بنابراین خبر از عرضه و تغییر وضعیت بازبودن حکایت دارد، ولی شواهد ارائه‌شده برای سنجش عملکرد یا پیامد دقیق مجوز کافی نیست.",
+        "technical_depth_score": 3.2,
+        "technical_note_fa": "TTS مخفف تبدیل متن به گفتار است: سامانه متن را به خروجی صوتی تبدیل می‌کند. رتبه‌های «سوم» و «اول» در این خبر بدون نام benchmark یا توضیح معیار آمده‌اند، پس نمی‌توان دانست چه کیفیتی سنجیده شده یا فاصلهٔ مدل‌ها چقدر است. همچنین «دیگر متن‌باز نیست» را نمی‌توان از این متن به یک مجوز مشخص تعبیر کرد؛ شرایط استفاده و وزن‌های در دسترس ذکر نشده‌اند.",
+        "title_fa": "Qwen Image 3.5 و Qwen Audio 4 با ادعای رتبه‌های برتر عرضه شدند، اما دیگر متن‌باز نیستند",
+        "why_it_matters_fa": "در ارزیابی گزینه‌های تولید تصویر و گفتار، هم توانایی مدل و هم امکان استفاده و تغییر آن اهمیت دارد؛ محدودترشدن دسترسی می‌تواند انتخاب معماری و وابستگی محصول را تحت‌تأثیر بگذارد. رتبه‌های نقل‌شده بدون معیار و جزئیات مجوز، برای تصمیم استقرار کافی نیستند."
+      },
+      "fingerprint": "c95a794f495bb086a10cdbda7c2936ed8e9b90c05e4cc0ee14b4fb4d8f4d3983",
+      "input": {
+        "excerpt": "December 30, 2026 — Qwen Image 3.5 and Audio 4 TTS",
+        "item_kind": "news",
+        "link": "https://latent.space/p/ainews-alibaba-ships-the-3-image-model-and-the-1-tts-model-qwen-image-3-5-and-qwen-audio-4-but-no-lo/",
+        "published": "2026-12-31T06:33:49+00:00",
+        "source": "AI News by Latent Space",
+        "sources": [
+          "AI News by Latent Space"
+        ],
+        "title": "[AINews] Alibaba ships the #3 Image model (and the #1 TTS model): Qwen Image 3.5 and Qwen Audio 4... but no longer open"
+      },
+      "status": "delivered",
+      "story": {
+        "canonical_links": [
+          "https://latent.space/p/ainews-alibaba-ships-the-3-image-model-and-the-1-tts-model-qwen-image-3-5-and-qwen-audio-4-but-no-lo"
+        ],
+        "category": "AI Models",
+        "confidence": 50,
+        "developer_value": "پیش از افزودن این مدل‌ها به خط تولید، منبع رتبه‌بندی و آزمون‌های مرتبط با دادهٔ خود را جداگانه بررسی کنید و متن مجوز و دسترسی به وزن‌ها را روشن کنید؛ خبر این اطلاعات را ارائه نمی‌دهد.",
+        "entity_context": "Qwen Image 3.5 یک مدل تولید تصویر و Qwen Audio 4 TTS یک مدل تبدیل متن به گفتار معرفی شده‌اند. این مدل‌ها برای تولید خروجی تصویری یا صوتی به‌کار می‌روند؛ جزئیات معماری، رابط استفاده و شرایط دسترسی در متن ورودی نیامده است.",
+        "evidence_type": "community_unverified",
+        "importance_score": 7.1,
+        "industry_impact_score": 6.8,
+        "item_kind": "news",
+        "link": "https://latent.space/p/ainews-alibaba-ships-the-3-image-model-and-the-1-tts-model-qwen-image-3-5-and-qwen-audio-4-but-no-lo/",
+        "original_title": "[AINews] Alibaba ships the #3 Image model (and the #1 TTS model): Qwen Image 3.5 and Qwen Audio 4... but no longer open",
+        "personal_reason": "",
+        "published": "2026-12-31T06:33:49+00:00",
+        "selection_reason": "",
+        "source": "AI News by Latent Space",
+        "summary": "خبرنامهٔ Latent Space از عرضهٔ Qwen Image 3.5 و Qwen Audio 4 TTS خبر می‌دهد و آن‌ها را به‌ترتیب مدل تصویر رتبهٔ سوم و مدل تبدیل متن به گفتار رتبهٔ اول معرفی می‌کند. همان تیتر می‌گوید این مدل‌ها دیگر متن‌باز نیستند؛ اما در ورودی روشن نیست این وضعیت به کدام مجوز یا محدودیت دسترسی اشاره دارد. معیار رتبه‌بندی، نام جدول، اعداد آزمون و مبنای مقایسه ذکر نشده‌اند. بنابراین خبر از عرضه و تغییر وضعیت بازبودن حکایت دارد، ولی شواهد ارائه‌شده برای سنجش عملکرد یا پیامد دقیق مجوز کافی نیست.",
+        "technical_depth_score": 3.2,
+        "technical_note": "TTS مخفف تبدیل متن به گفتار است: سامانه متن را به خروجی صوتی تبدیل می‌کند. رتبه‌های «سوم» و «اول» در این خبر بدون نام benchmark یا توضیح معیار آمده‌اند، پس نمی‌توان دانست چه کیفیتی سنجیده شده یا فاصلهٔ مدل‌ها چقدر است. همچنین «دیگر متن‌باز نیست» را نمی‌توان از این متن به یک مجوز مشخص تعبیر کرد؛ شرایط استفاده و وزن‌های در دسترس ذکر نشده‌اند.",
+        "title": "Qwen Image 3.5 و Qwen Audio 4 با ادعای رتبه‌های برتر عرضه شدند، اما دیگر متن‌باز نیستند",
+        "why_it_matters": "در ارزیابی گزینه‌های تولید تصویر و گفتار، هم توانایی مدل و هم امکان استفاده و تغییر آن اهمیت دارد؛ محدودترشدن دسترسی می‌تواند انتخاب معماری و وابستگی محصول را تحت‌تأثیر بگذارد. رتبه‌های نقل‌شده بدون معیار و جزئیات مجوز، برای تصمیم استقرار کافی نیستند."
+      },
+      "updated_at": "2026-12-31T09:47:07.033401+00:00"
     },
     "c9d7c26e31063d61b692ecbdfbaf8cd28a118b076d4becd93e0df3c3b886e7d4": {
       "canonical_link": "https://alphasignal.ai/model/huihui-ai-strips-safety-limits-from-qwen4-s-35b-open-source-model",
@@ -3092,6 +4155,80 @@
       "story": null,
       "updated_at": "2026-12-30T17:14:10.963343+00:00"
     },
+    "df776ae752ff0ccc8ca1fd21c0217eb66d28ff5640c4bbc339f4ff3893c0bd6a": {
+      "canonical_link": "https://reclaimthenet.org/california-outlaws-ai-tools-without-image-tagging",
+      "created_at": "2026-12-31T09:45:40.172119+00:00",
+      "decision": {
+        "category": "Industry",
+        "confidence": 35,
+        "developer_value_fa": "",
+        "entity_context_fa": "",
+        "evidence_type": "community_unverified",
+        "importance_score": 3.0,
+        "index": 3,
+        "industry_impact_score": 4.0,
+        "keep": false,
+        "personal_reason_fa": "",
+        "selection_reason_fa": "",
+        "summary_fa": "",
+        "technical_depth_score": 1.0,
+        "technical_note_fa": "",
+        "title_fa": "",
+        "why_it_matters_fa": ""
+      },
+      "fingerprint": "981c776900755360d10537be8abb84cdc25854c1c4a19abd3bde7db88447baea",
+      "input": {
+        "excerpt": "Article URL: https://reclaimthenet.org/california-outlaws-ai-tools-without-image-tagging Comments URL: https://news.ycombinator.com/item?id=51129875 Points: 57 # Comments: 18",
+        "item_kind": "news",
+        "link": "https://reclaimthenet.org/california-outlaws-ai-tools-without-image-tagging",
+        "published": "2026-12-31T08:00:01+00:00",
+        "source": "Hacker News: Front Page",
+        "sources": [
+          "Hacker News: Front Page"
+        ],
+        "title": "California outlaws free AI tools that won't tag your pictures"
+      },
+      "status": "rejected",
+      "story": null,
+      "updated_at": "2026-12-31T09:45:40.172119+00:00"
+    },
+    "e0cd3d13f3a84d34bf9e4b46aee3b568182f0c858a8666d6fb3b42a2863d94af": {
+      "canonical_link": "https://symbolic.software/blog/2026-12-30-whatsapp",
+      "created_at": "2026-12-31T09:46:32.777834+00:00",
+      "decision": {
+        "category": "",
+        "confidence": 10,
+        "developer_value_fa": "",
+        "entity_context_fa": "",
+        "evidence_type": "community_unverified",
+        "importance_score": 0,
+        "index": 1,
+        "industry_impact_score": 0,
+        "keep": false,
+        "personal_reason_fa": "",
+        "selection_reason_fa": "",
+        "summary_fa": "",
+        "technical_depth_score": 0,
+        "technical_note_fa": "",
+        "title_fa": "",
+        "why_it_matters_fa": ""
+      },
+      "fingerprint": "d03f8ce998684123ded8c687c64dff53a5f7d4ac7261d2c4d5a76363a72dfe4c",
+      "input": {
+        "excerpt": "Article URL: https://symbolic.software/blog/2026-12-30-whatsapp/ Comments URL: https://news.ycombinator.com/item?id=51129195 Points: 177 # Comments: 52",
+        "item_kind": "news",
+        "link": "https://symbolic.software/blog/2026-12-30-whatsapp/",
+        "published": "2026-12-31T06:05:35+00:00",
+        "source": "Hacker News: Front Page",
+        "sources": [
+          "Hacker News: Front Page"
+        ],
+        "title": "WhatsApp's metadata collection undermines end-to-end encryption"
+      },
+      "status": "rejected",
+      "story": null,
+      "updated_at": "2026-12-31T09:46:32.777834+00:00"
+    },
     "e0e7eced28e0b000607f891d47d279d3a09bc85c6cf9a7326a371f54c6b161ee": {
       "canonical_link": "https://yalereview.org/article/yiyun-li-past-imperfect",
       "created_at": "2026-12-30T20:50:37.676691+00:00",
@@ -3181,6 +4318,104 @@
       },
       "updated_at": "2026-12-30T17:16:31.177915+00:00"
     },
+    "e61696a768417eb6194179dcce2e4663a84cad6daf7033605517bf5ac655143a": {
+      "canonical_link": "https://alphasignal.ai/news/alibaba-s-qwen-audio-4-tops-voice-arena-and-beats-gpt-live-in-real-time-talk",
+      "created_at": "2026-12-31T09:46:04.704348+00:00",
+      "decision": {
+        "category": "AI Models",
+        "confidence": 24,
+        "developer_value_fa": "",
+        "entity_context_fa": "",
+        "evidence_type": "community_unverified",
+        "importance_score": 5.2,
+        "index": 4,
+        "industry_impact_score": 5.5,
+        "keep": false,
+        "personal_reason_fa": "",
+        "selection_reason_fa": "",
+        "summary_fa": "",
+        "technical_depth_score": 2.0,
+        "technical_note_fa": "",
+        "title_fa": "",
+        "why_it_matters_fa": ""
+      },
+      "fingerprint": "cd1a60b47ae6a3c78be5bee5d6c643e4ef0e84ea67e107487f9cec949659a0ea",
+      "input": {
+        "excerpt": "[AlphaSignal Latest] Alibaba shipped three specialized voice models covering full-duplex conversation, 153-language transcription, and chart-topping speech synthesis, with pricing undercutting frontier rivals. AlphaSignal page age: 6 hr ago. This is a curated secondary source; verify important claims against the linked source.\n\n[AlphaSignal] Alibaba shipped three specialized voice models covering full-duplex conversation, 153-language transcription, and chart-topping speech synthesis, with pricing undercutting frontier rivals. Get AlphaSignal’s 5-minute AI brief, free every weekday morning",
+        "item_kind": "news",
+        "link": "https://alphasignal.ai/news/alibaba-s-qwen-audio-4-tops-voice-arena-and-beats-gpt-live-in-real-time-talk",
+        "published": "2026-12-31T03:44:52.613283+00:00",
+        "source": "AlphaSignal Latest | AlphaSignal",
+        "sources": [
+          "AlphaSignal Latest",
+          "AlphaSignal"
+        ],
+        "title": "Alibaba's Qwen-Audio-4 Tops Voice Arena and Beats GPT-Live in Real-Time Talk"
+      },
+      "status": "rejected",
+      "story": null,
+      "updated_at": "2026-12-31T09:46:04.704348+00:00"
+    },
+    "e8922a7a8bc8f9b1f7614fda02528ec815387608f946addd5c8522c9065dfd98": {
+      "canonical_link": "https://www.infoq.com/news/2026/12/nuxt-4-7-mcp",
+      "created_at": "2026-12-31T09:46:32.777834+00:00",
+      "decision": {
+        "category": "Languages & Frameworks",
+        "confidence": 78,
+        "developer_value_fa": "پیش از ارتقا، وابستگی Vue را با شرط ^3.5.46 تطبیق دهید و مسیرهای مهم و تولید _payload.json را از نظر نشت داده بررسی کنید. Nitro v3 و WebMCP را ابتدا در شاخه آزمایشی ارزیابی کنید و تغییر اندازه خروجی و زمان SSR را روی بار کاری خودتان بسنجید.",
+        "entity_context_fa": "Nuxt چارچوبی مبتنی بر Vue برای ساخت برنامه‌های وب است و Nitro بخش سروری آن را اجرا می‌کند. WebMCP در این خبر به ابزارهایی برای عامل‌های هوش مصنوعی داخل مرورگر اشاره دارد؛ جزئیات پروتکل یا نحوه اتصال در متن ورودی نیامده است.",
+        "evidence_type": "verified_source",
+        "importance_score": 8.1,
+        "index": 0,
+        "industry_impact_score": 6.8,
+        "keep": true,
+        "personal_reason_fa": "ترکیب تغییرات زیرساخت SSR با اصلاح آسیب‌پذیری و ابزارهای عامل‌های مرورگر، این نسخه را فراتر از یک ارتقای جزئی قرار می‌دهد.",
+        "selection_reason_fa": "",
+        "summary_fa": "Nuxt 4.7 پشتیبانی آزمایشی از Nitro v3 را اضافه می‌کند؛ برای فعال‌کردنش باید بسته nitro را نصب کرد. این نسخه همچنین ابزارهای آزمایشی WebMCP برای عامل‌های هوش مصنوعی داخل مرورگر و اعتبارسنجی Standard Schema برای تنظیمات زمان اجرا را می‌آورد. در کنار این قابلیت‌ها، تطبیق قوانین مسیر تغییر کرده، سرعت SSR بهبود یافته و حجم خروجی سرور کاهش پیدا کرده است. انتشار شامل اصلاح سه مشکل امنیتی، از جمله افشای فایل _payload.json، است و اکنون به Vue نسخه ^3.5.46 نیاز دارد.",
+        "technical_depth_score": 6.7,
+        "technical_note_fa": "SSR یا رندر سمت سرور یعنی تولید صفحه در سرور پیش از فرستادن آن به مرورگر؛ گزارش از بهبود سرعت آن می‌گوید، اما معیار و اندازه‌گیری مقایسه‌ای مشخصی نمی‌دهد. WebMCP در این نسخه ابزارهایی در اختیار عامل‌های داخل مرورگر می‌گذارد، ولی رفتار و محدودیت‌های آن در ورودی شرح داده نشده است. سه اصلاح امنیتی گزارش شده‌اند، اما جزئیات دو مورد دیگر مشخص نیست.",
+        "title_fa": "Nuxt 4.7 پشتیبانی آزمایشی Nitro v3 و ابزارهای WebMCP را اضافه کرد",
+        "why_it_matters_fa": "برای تیم‌هایی که Nuxt را به‌کار می‌برند، تغییرات هم به اجرای سرور و اندازه خروجی مربوط‌اند و هم به امنیت و اتصال عامل‌های مرورگر. پشتیبانی Nitro v3 و WebMCP آزمایشی است و متن ورودی عددی برای اندازه‌گیری بهبود سرعت یا کاهش حجم ارائه نمی‌کند."
+      },
+      "fingerprint": "0ad635e6e1a8343aa42d5f9b838f7b4d3459751048e7fe6b823ea6564feb6598",
+      "input": {
+        "excerpt": "Nuxt 4.7 adds experimental Nitro v3 support, enabled by installing the nitro package, along with experimental WebMCP tools for in-browser AI agents and Standard Schema validation for runtime config. It changes route rule matching, improves SSR speed and reduces server output size, and patches three security issues, including a _payload.json leak. Vue ^3.5.46 is now required. By Daniel Curtis",
+        "item_kind": "news",
+        "link": "https://www.infoq.com/news/2026/12/nuxt-4-7-mcp/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=global",
+        "published": "2026-12-31T07:06:00+00:00",
+        "source": "InfoQ",
+        "sources": [
+          "InfoQ"
+        ],
+        "title": "Nuxt 4.7 Ships with Experimental Nitro v3 Support, WebMCP for AI Agents, and Major Performance Gains"
+      },
+      "status": "delivered",
+      "story": {
+        "canonical_links": [
+          "https://www.infoq.com/news/2026/12/nuxt-4-7-mcp"
+        ],
+        "category": "Languages & Frameworks",
+        "confidence": 78,
+        "developer_value": "پیش از ارتقا، وابستگی Vue را با شرط ^3.5.46 تطبیق دهید و مسیرهای مهم و تولید _payload.json را از نظر نشت داده بررسی کنید. Nitro v3 و WebMCP را ابتدا در شاخه آزمایشی ارزیابی کنید و تغییر اندازه خروجی و زمان SSR را روی بار کاری خودتان بسنجید.",
+        "entity_context": "Nuxt چارچوبی مبتنی بر Vue برای ساخت برنامه‌های وب است و Nitro بخش سروری آن را اجرا می‌کند. WebMCP در این خبر به ابزارهایی برای عامل‌های هوش مصنوعی داخل مرورگر اشاره دارد؛ جزئیات پروتکل یا نحوه اتصال در متن ورودی نیامده است.",
+        "evidence_type": "verified_source",
+        "importance_score": 8.1,
+        "industry_impact_score": 6.8,
+        "item_kind": "news",
+        "link": "https://www.infoq.com/news/2026/12/nuxt-4-7-mcp/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=global",
+        "original_title": "Nuxt 4.7 Ships with Experimental Nitro v3 Support, WebMCP for AI Agents, and Major Performance Gains",
+        "personal_reason": "ترکیب تغییرات زیرساخت SSR با اصلاح آسیب‌پذیری و ابزارهای عامل‌های مرورگر، این نسخه را فراتر از یک ارتقای جزئی قرار می‌دهد.",
+        "published": "2026-12-31T07:06:00+00:00",
+        "selection_reason": "",
+        "source": "InfoQ",
+        "summary": "Nuxt 4.7 پشتیبانی آزمایشی از Nitro v3 را اضافه می‌کند؛ برای فعال‌کردنش باید بسته nitro را نصب کرد. این نسخه همچنین ابزارهای آزمایشی WebMCP برای عامل‌های هوش مصنوعی داخل مرورگر و اعتبارسنجی Standard Schema برای تنظیمات زمان اجرا را می‌آورد. در کنار این قابلیت‌ها، تطبیق قوانین مسیر تغییر کرده، سرعت SSR بهبود یافته و حجم خروجی سرور کاهش پیدا کرده است. انتشار شامل اصلاح سه مشکل امنیتی، از جمله افشای فایل _payload.json، است و اکنون به Vue نسخه ^3.5.46 نیاز دارد.",
+        "technical_depth_score": 6.7,
+        "technical_note": "SSR یا رندر سمت سرور یعنی تولید صفحه در سرور پیش از فرستادن آن به مرورگر؛ گزارش از بهبود سرعت آن می‌گوید، اما معیار و اندازه‌گیری مقایسه‌ای مشخصی نمی‌دهد. WebMCP در این نسخه ابزارهایی در اختیار عامل‌های داخل مرورگر می‌گذارد، ولی رفتار و محدودیت‌های آن در ورودی شرح داده نشده است. سه اصلاح امنیتی گزارش شده‌اند، اما جزئیات دو مورد دیگر مشخص نیست.",
+        "title": "Nuxt 4.7 پشتیبانی آزمایشی Nitro v3 و ابزارهای WebMCP را اضافه کرد",
+        "why_it_matters": "برای تیم‌هایی که Nuxt را به‌کار می‌برند، تغییرات هم به اجرای سرور و اندازه خروجی مربوط‌اند و هم به امنیت و اتصال عامل‌های مرورگر. پشتیبانی Nitro v3 و WebMCP آزمایشی است و متن ورودی عددی برای اندازه‌گیری بهبود سرعت یا کاهش حجم ارائه نمی‌کند."
+      },
+      "updated_at": "2026-12-31T09:47:00.794598+00:00"
+    },
     "e9dbf459bd01dca311934bf9c23476a4dc917077389c76cb16b4ad078517b65d": {
       "canonical_link": "https://github.com/firecrawl/firecrawl",
       "created_at": "2026-12-30T17:15:50.282624+00:00",
@@ -3214,6 +4449,66 @@
       "status": "rejected",
       "story": null,
       "updated_at": "2026-12-30T17:15:50.282624+00:00"
+    },
+    "ebf94a3779361a0886c26fc231359116aab0864fab6cee432210b894595cc668": {
+      "canonical_link": "https://www.infoq.com/articles/performance-testing-platform-self-service",
+      "created_at": "2026-12-31T09:45:40.172119+00:00",
+      "decision": {
+        "category": "Engineering Practice",
+        "confidence": 78,
+        "developer_value_fa": "برای طراحی تست کارایی در سرویس پرترافیک، ابتدا تکرارپذیری محیط و ثبت baseline را بسنجید و سپس تعداد اجراها را خودکار افزایش دهید. اگر تحلیل هوش مصنوعی اضافه می‌کنید، نرخ توافق آن را روی خروجی‌های بازبینی‌شده و با تعریف روشنِ «توافق» ارزیابی کنید.",
+        "entity_context_fa": "پلتفرم خودخدمت تست کارایی، زیرساختی برای اجرای آزمون‌های بار بدون وابستگی به اجرای دستی تیم تخصصی است. در این تجربه، پلتفرم محیط آزمون را پایدار می‌کند، اجرا و گزارش‌دهی را خودکار می‌سازد و نتایج را برای مقایسه‌های بعدی نگه می‌دارد.",
+        "evidence_type": "verified_source",
+        "importance_score": 7.8,
+        "index": 0,
+        "industry_impact_score": 6.5,
+        "keep": true,
+        "personal_reason_fa": "نکته برجسته این تجربه آن است که افزایش تعداد اجراها را با پایدارکردن محیط و نگه‌داری baseline همراه کرده‌اند، نه صرفاً با افزودن اتوماسیون.",
+        "selection_reason_fa": "",
+        "summary_fa": "تیم مهندسی کاراییِ یک backend پیام‌رسانی پربار، فرایند تست کارایی را از پنج اجرای دستی در هر فصل به بیش از ۲۰۰ اجرای خودکار رساند. برای رسیدن به این مقیاس، محیط‌های آزمون را پایدار کرد، استقرار و گزارش‌دهی را خودکار ساخت و نتایج پیشین را به‌عنوان baseline نگه داشت تا تغییرات قابل مقایسه باشند. همچنین تحلیل کمکی با هوش مصنوعی اضافه کرد که بنا بر گزارش، در بیش از ۸۰ درصد اجراها با بازبینی دستی هم‌خوانی داشت؛ تعریف دقیق «هم‌خوانی» در متن ورودی مشخص نیست. این نتیجه گزارش یک تجربه تیمی است و به‌تنهایی تضمین نمی‌کند همان میزان بهبود در سامانه‌های دیگر تکرار شود.",
+        "technical_depth_score": 7.2,
+        "technical_note_fa": "baseline یعنی ثبت نتیجه یک اجرای مرجع تا اجرای بعدی با آن مقایسه شود؛ این کار کمک می‌کند تغییر کارایی از نوسان محیط آزمون تفکیک شود. گزارش بر پایداری محیط و بازتولیدپذیری تأکید دارد، اما جزئیات سخت‌افزار، بار آزمون، معیارهای کارایی و تعریف تطابق تحلیل هوش مصنوعی با نظر انسان در متن ورودی موجود نیست.",
+        "title_fa": "پلتفرم خودخدمت، اجرای تست کارایی را از ۵ بار به بیش از ۲۰۰ بار در هر فصل رساند",
+        "why_it_matters_fa": "افزایش تعداد اجراها، فرصت کشف افت کارایی پس از تغییرات را بیشتر می‌کند؛ اما نتیجه فقط وقتی قابل اعتماد است که محیط و baselineها پایدار باشند. تحلیل هوش مصنوعی می‌تواند بازبینی را پشتیبانی کند، ولی شواهد ارائه‌شده برای جایگزینی کامل بازبینی انسانی کافی نیست."
+      },
+      "fingerprint": "094cfa40f91d5dd5c36e5808f16b4107a3784b73dd10ceffb921bea4856f9ac1",
+      "input": {
+        "excerpt": "A performance engineering team for a high-load messaging backend moved from five manual test runs per quarter to more than 200 automated runs. The team stabilized environments, automated reporting and deployment, stored baselines, and added AI-assisted analysis that matched manual review in over eighty percent of runs. They recommend prioritizing stability and reproducibility. By Raisa Lipatova",
+        "item_kind": "news",
+        "link": "https://www.infoq.com/articles/performance-testing-platform-self-service/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=global",
+        "published": "2026-12-31T09:00:00+00:00",
+        "source": "InfoQ",
+        "sources": [
+          "InfoQ"
+        ],
+        "title": "Article: Building a Self-Service Performance Testing Platform"
+      },
+      "status": "delivered",
+      "story": {
+        "canonical_links": [
+          "https://www.infoq.com/articles/performance-testing-platform-self-service"
+        ],
+        "category": "Engineering Practice",
+        "confidence": 78,
+        "developer_value": "برای طراحی تست کارایی در سرویس پرترافیک، ابتدا تکرارپذیری محیط و ثبت baseline را بسنجید و سپس تعداد اجراها را خودکار افزایش دهید. اگر تحلیل هوش مصنوعی اضافه می‌کنید، نرخ توافق آن را روی خروجی‌های بازبینی‌شده و با تعریف روشنِ «توافق» ارزیابی کنید.",
+        "entity_context": "پلتفرم خودخدمت تست کارایی، زیرساختی برای اجرای آزمون‌های بار بدون وابستگی به اجرای دستی تیم تخصصی است. در این تجربه، پلتفرم محیط آزمون را پایدار می‌کند، اجرا و گزارش‌دهی را خودکار می‌سازد و نتایج را برای مقایسه‌های بعدی نگه می‌دارد.",
+        "evidence_type": "verified_source",
+        "importance_score": 7.8,
+        "industry_impact_score": 6.5,
+        "item_kind": "news",
+        "link": "https://www.infoq.com/articles/performance-testing-platform-self-service/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=global",
+        "original_title": "Article: Building a Self-Service Performance Testing Platform",
+        "personal_reason": "نکته برجسته این تجربه آن است که افزایش تعداد اجراها را با پایدارکردن محیط و نگه‌داری baseline همراه کرده‌اند، نه صرفاً با افزودن اتوماسیون.",
+        "published": "2026-12-31T09:00:00+00:00",
+        "selection_reason": "",
+        "source": "InfoQ",
+        "summary": "تیم مهندسی کاراییِ یک backend پیام‌رسانی پربار، فرایند تست کارایی را از پنج اجرای دستی در هر فصل به بیش از ۲۰۰ اجرای خودکار رساند. برای رسیدن به این مقیاس، محیط‌های آزمون را پایدار کرد، استقرار و گزارش‌دهی را خودکار ساخت و نتایج پیشین را به‌عنوان baseline نگه داشت تا تغییرات قابل مقایسه باشند. همچنین تحلیل کمکی با هوش مصنوعی اضافه کرد که بنا بر گزارش، در بیش از ۸۰ درصد اجراها با بازبینی دستی هم‌خوانی داشت؛ تعریف دقیق «هم‌خوانی» در متن ورودی مشخص نیست. این نتیجه گزارش یک تجربه تیمی است و به‌تنهایی تضمین نمی‌کند همان میزان بهبود در سامانه‌های دیگر تکرار شود.",
+        "technical_depth_score": 7.2,
+        "technical_note": "baseline یعنی ثبت نتیجه یک اجرای مرجع تا اجرای بعدی با آن مقایسه شود؛ این کار کمک می‌کند تغییر کارایی از نوسان محیط آزمون تفکیک شود. گزارش بر پایداری محیط و بازتولیدپذیری تأکید دارد، اما جزئیات سخت‌افزار، بار آزمون، معیارهای کارایی و تعریف تطابق تحلیل هوش مصنوعی با نظر انسان در متن ورودی موجود نیست.",
+        "title": "پلتفرم خودخدمت، اجرای تست کارایی را از ۵ بار به بیش از ۲۰۰ بار در هر فصل رساند",
+        "why_it_matters": "افزایش تعداد اجراها، فرصت کشف افت کارایی پس از تغییرات را بیشتر می‌کند؛ اما نتیجه فقط وقتی قابل اعتماد است که محیط و baselineها پایدار باشند. تحلیل هوش مصنوعی می‌تواند بازبینی را پشتیبانی کند، ولی شواهد ارائه‌شده برای جایگزینی کامل بازبینی انسانی کافی نیست."
+      },
+      "updated_at": "2026-12-31T09:47:01.638133+00:00"
     },
     "f078334da6b9ca840660a5ccc94967e09239f51c4b263fae0e9f92af22086800": {
       "canonical_link": "https://the-decoder.com/medical-journal-nejm-ai-makes-ai-checks-a-standard-part-of-peer-review",
@@ -3415,6 +4710,43 @@
         "why_it_matters": "این ابزار می‌تواند تحلیل و مرور تصویری مسابقه را بدون وابستگی به GPU در دسترس‌تر کند؛ بااین‌حال، چون روش استخراج داده و دقت خروجی مشخص نیست، برای کاربرد جدی باید کیفیت نتایج روی ویدئوهای واقعی جداگانه سنجیده شود."
       },
       "updated_at": "2026-12-30T20:50:53.491223+00:00"
+    },
+    "fd0a73d0cd031947dcb38a08acb9f63cac1e5638699b10c4f02ee880e7cf7136": {
+      "canonical_link": "https://computerplease.dev/",
+      "created_at": "2026-12-31T09:46:32.777834+00:00",
+      "decision": {
+        "category": "",
+        "confidence": 5,
+        "developer_value_fa": "",
+        "entity_context_fa": "",
+        "evidence_type": "community_unverified",
+        "importance_score": 0,
+        "index": 4,
+        "industry_impact_score": 0,
+        "keep": false,
+        "personal_reason_fa": "",
+        "selection_reason_fa": "",
+        "summary_fa": "",
+        "technical_depth_score": 0,
+        "technical_note_fa": "",
+        "title_fa": "",
+        "why_it_matters_fa": ""
+      },
+      "fingerprint": "93daa52397c300339d2ff69beb4d8c4dc9e01b702437261c77f5fd47d0cd62fa",
+      "input": {
+        "excerpt": "Article URL: https://computerplease.dev/ Comments URL: https://news.ycombinator.com/item?id=51127216 Points: 202 # Comments: 61",
+        "item_kind": "news",
+        "link": "https://computerplease.dev/",
+        "published": "2026-12-31T01:19:32+00:00",
+        "source": "Hacker News: Front Page",
+        "sources": [
+          "Hacker News: Front Page"
+        ],
+        "title": "Computer, Please"
+      },
+      "status": "rejected",
+      "story": null,
+      "updated_at": "2026-12-31T09:46:32.777834+00:00"
     },
     "fd4f1e2541cf0cd0b5000af3fbaaec43d4f46769aac8391ff5504d00ca57147a": {
       "canonical_link": "https://techcrunch.com/2026/12/30/how-to-turn-off-ai-in-your-google-docs",
