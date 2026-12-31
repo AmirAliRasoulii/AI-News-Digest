@@ -300,6 +300,11 @@ class DigestTests(unittest.TestCase):
         self.assertNotIn("deepseek-v4.1-flash",workflow)
         self.assertIn("timeout-minutes: 60",workflow)
         self.assertIn('cron: "43 1,9,17 * * *"',workflow)
+        persist = workflow.split("  persist:\n", 1)[1]
+        self.assertIn("ref: main", persist)
+        self.assertIn("git fetch origin main", persist)
+        self.assertIn("git rebase FETCH_HEAD", persist)
+        self.assertIn("git push origin HEAD:main", persist)
     def test_duplicate_and_malformed_llm_items_reject_the_entire_batch(self):
         for rows,count in (
             ([make_item(0,keep=True),make_item(0,keep=True)],2),
