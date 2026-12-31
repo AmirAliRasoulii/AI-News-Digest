@@ -299,7 +299,7 @@ class DigestTests(unittest.TestCase):
         self.assertNotIn("api.gapgpt.app",workflow)
         self.assertNotIn("deepseek-v4.1-flash",workflow)
         self.assertIn("timeout-minutes: 60",workflow)
-        self.assertIn('cron: "30 2,10,18 * * *"',workflow)
+        self.assertIn('cron: "43 1,9,17 * * *"',workflow)
     def test_duplicate_and_malformed_llm_items_reject_the_entire_batch(self):
         for rows,count in (
             ([make_item(0,keep=True),make_item(0,keep=True)],2),
