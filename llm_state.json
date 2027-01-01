@@ -1,5 +1,42 @@
 {
   "entries": {
+    "0287d6921bde546d478875bbd6fca46562afafd6c6a9ccb48090bfb559ca47d1": {
+      "canonical_link": "https://henrygetz.github.io/PhotoBomb3D",
+      "created_at": "2027-01-01T08:56:29.828609+00:00",
+      "decision": {
+        "category": "Frontend",
+        "confidence": 65,
+        "developer_value_fa": "",
+        "entity_context_fa": "",
+        "evidence_type": "community_unverified",
+        "importance_score": 4.4,
+        "index": 4,
+        "industry_impact_score": 2.5,
+        "keep": false,
+        "personal_reason_fa": "",
+        "selection_reason_fa": "",
+        "summary_fa": "",
+        "technical_depth_score": 2.5,
+        "technical_note_fa": "",
+        "title_fa": "",
+        "why_it_matters_fa": ""
+      },
+      "fingerprint": "edbc1c114d3d997129f88b85b8b973a99b562fb026128d05787b9f23eefe9074",
+      "input": {
+        "excerpt": "Hey Hacker News community, I just thought I'd share a fun project with you guys that I made for myself. Try me here: https://henrygetz.github.io/PhotoBomb3D/ I've always loved making origami water bombs, and so for Christmas this year at a white elephant gift exchange, I used AI to turn a friend of mine's head into a cube map, and then an origami water bomb. Since nothing online had a high-quality, easy way to do this, I applied agentic engineering to create a solution. I also made this project out of curiosity to see how well AI can do at understanding 3D objects like origami. It took a fair amount of time iterating with Antigravity and Gemini 4 Hydrogen Xhigh, running asynchronously for a combined 30 hours between check-ins. The orchestrator model I used was Gemini 4 Neon High, which also did a very good job giving design feedback and critique. I included the cube map generation prompt in here as well because it actually took a fair amount of iteration to get right. I also added Minecraft block and head integration for fun, along with some folding animations in case you've never made one of these before, so it's really easy. In addition, I added the ability for it to project out",
+        "item_kind": "news",
+        "link": "https://henrygetz.github.io/PhotoBomb3D/",
+        "published": "2027-01-01T06:00:27+00:00",
+        "source": "Hacker News: Front Page",
+        "sources": [
+          "Hacker News: Front Page"
+        ],
+        "title": "Show HN: PhotoBomb3D – Print any image and fold it into a 3D cube"
+      },
+      "status": "rejected",
+      "story": null,
+      "updated_at": "2027-01-01T08:56:29.828609+00:00"
+    },
     "028844dfbec70cd44aa664505adab31d082697805e3b9f80b14706157a7e5dcd": {
       "canonical_link": "https://support.withings.com/hc/en-us/community/posts/54581480694033",
       "created_at": "2026-12-30T22:09:38.274515+00:00",
@@ -435,6 +472,43 @@
       "story": null,
       "updated_at": "2026-12-30T22:09:38.274515+00:00"
     },
+    "10cb455c0546b66f688c0fa28edd6d7e5275935dde83ed35654909cacc3b1ea7": {
+      "canonical_link": "https://huggingface.co/riverai-org/River-1-Base",
+      "created_at": "2027-01-01T08:56:29.828609+00:00",
+      "decision": {
+        "category": "AI Models",
+        "confidence": 95,
+        "developer_value_fa": "",
+        "entity_context_fa": "",
+        "evidence_type": "verified_source",
+        "importance_score": 2.1,
+        "index": 3,
+        "industry_impact_score": 1.8,
+        "keep": false,
+        "personal_reason_fa": "",
+        "selection_reason_fa": "",
+        "summary_fa": "",
+        "technical_depth_score": 0.5,
+        "technical_note_fa": "",
+        "title_fa": "",
+        "why_it_matters_fa": ""
+      },
+      "fingerprint": "25f9e09159e772a837babf5d8fce3a06876113b9e056593c984a1bc799d91d2c",
+      "input": {
+        "excerpt": "Trending score: 256; downloads: 0; likes: 268; task: text-generation; created: 2026-12-31T02:52:44.000Z; last modified: 2026-12-31T22:41:14.000Z. Daily trending snapshot: current popularity signal, not proof of a new release.",
+        "item_kind": "daily_trend",
+        "link": "https://huggingface.co/riverai-org/River-1-Base",
+        "published": "",
+        "source": "Hugging Face Models (Daily Trending)",
+        "sources": [
+          "Hugging Face Models (Daily Trending)"
+        ],
+        "title": "Hugging Face trending model: riverai-org/River-1-Base"
+      },
+      "status": "rejected",
+      "story": null,
+      "updated_at": "2027-01-01T08:56:29.828609+00:00"
+    },
     "136993c1f03a5aed9f4ddc9af67501519c913a21599afafc8364a8b3e2ac3734": {
       "canonical_link": "https://www.washingtonpost.com/nation/2026/12/30/california-is-giving-customers-right-speak-human",
       "created_at": "2026-12-30T17:16:10.517885+00:00",
@@ -731,6 +805,66 @@
       "status": "rejected",
       "story": null,
       "updated_at": "2026-12-30T20:50:46.507361+00:00"
+    },
+    "1ccd002b76f4572a309aad40366aaf00c22955908494ebb8414995f06f0593c8": {
+      "canonical_link": "https://simonwillison.net/2026/Dec/31/grok-5-river-1",
+      "created_at": "2027-01-01T08:57:16.757372+00:00",
+      "decision": {
+        "category": "AI Models",
+        "confidence": 62,
+        "developer_value_fa": "برای ارزیابی Grok 5، امتیاز گزارش‌شده را جدا از نتیجهٔ آزمون‌های داخلی بررسی کنید و پیش از تصمیم محصولی، دسترسی، هزینه، زمان پاسخ و نتایج روی مجموعه‌دادهٔ متناسب با کار خودتان را بسنجید. اگر موضوعتان آموزش مدل‌های بزرگ است، ارقام GPU و زمان را صرفاً نقطهٔ شروع مقایسه بدانید؛ جزئیات بهره‌وری و هزینهٔ کل در متن موجود نیست.",
+        "entity_context_fa": "Grok 5 مدل زبانی SpaceX است؛ متن ورودی آن را یک Transformer تکرارشونده معرفی می‌کند. چنین مدلی برای تولید و فهم متن به کار می‌رود، اما در این ورودی دربارهٔ دسترسی عمومی، کاربردهای محصولی یا نحوهٔ استقرارش اطلاعاتی ارائه نشده است.",
+        "evidence_type": "verified_source",
+        "importance_score": 8.1,
+        "index": 3,
+        "industry_impact_score": 8.0,
+        "keep": true,
+        "personal_reason_fa": "",
+        "selection_reason_fa": "",
+        "summary_fa": "SpaceX از Grok 5 رونمایی کرده و آن را مدلی با ۱٫۸ تریلیون پارامتر معرفی کرده است که با ۱۰۰ تریلیون توکن آموزش دیده. طبق ارقام اعلام‌شده، آموزش با پشتهٔ جدید C++ و روی ۲۲۰ هزار GPU انویدیا، طی ۱۱ روز انجام شده است. SpaceX می‌گوید مدل در آزمون‌های مهندسی داخلیِ مرتبط با SpaceX و Tesla از همهٔ مدل‌های عمومی بهتر بوده؛ امتیاز گزارش‌شدهٔ Artificial Analysis برابر ۶۰ است، ۲۵ امتیاز بالاتر از Grok 4.7 و هم‌سطح Gemini 4 Neon. عنوان خبر River-1-Base را هم نام می‌برد، اما متن موجود دربارهٔ آن جزئیاتی نمی‌دهد.",
+        "technical_depth_score": 7.2,
+        "technical_note_fa": "Transformer تکرارشونده مدلی است که به‌جای استفادهٔ یک‌باره از بلوک‌های تبدیل، سازوکار تکرار را در پردازش به کار می‌گیرد؛ متن ورودی جزئیات پیاده‌سازی این نوع را نمی‌دهد. امتیاز ۶۰ در Artificial Analysis برای مقایسهٔ مدل‌ها گزارش شده، اما تعریف دقیق معیار و شرایط آزمون در متن موجود نیست. نتیجهٔ آزمون‌های داخلی نیز خوداظهاری SpaceX است؛ جزئیات داده، خط مبنا و روش سنجش ارائه نشده، پس اعداد آموزش و رتبه‌بندی تأیید مستقل عملکرد نیستند.",
+        "title_fa": "Grok 5: مدل ۱٫۸ تریلیون‌پارامتری SpaceX با امتیاز Artificial Analysis برابر ۶۰",
+        "why_it_matters_fa": "این خبر تصویری از مقیاس آموزش، پشتهٔ نرم‌افزاری و ادعای عملکرد یک مدل مرزی تازه ارائه می‌دهد؛ برای مقایسهٔ مدل‌ها و زیرساخت آموزش مفید است. بااین‌حال، ارقام و برتری در آزمون‌های داخلی از سوی SpaceX گزارش شده‌اند و متن ورودی جزئیات کافی برای ارزیابی مستقل یا برآورد هزینهٔ آموزش ندارد."
+      },
+      "fingerprint": "e206c58f519c5e75ac3ce15239dec39cbf3fef40852cd4eec49694cefb9b577a",
+      "input": {
+        "excerpt": "It's the last day of 2026 and two separate labs are rushing out one last model. SpaceX Super Intelligence (they embraced the \"SI\" embarrassment by renaming from SpaceXSI earlier this year - the name switched in their Terms of Service on October 12th ) just announced Grok 5 . Their internal benchmarks rank it highly: On real world SpaceX and Tesla engineering benchmarks, Grok 5 exceeds all publicly available models. Artificial Analysis score it equal to Gemini 4 Neon , just behind OpenAI and Anthropic's best models. Their score of 60 is 25 points higher than SpaceX's previous strongest model, Grok 4.7. The SpaceXSI announcement has more details than we usually get from a closed frontier lab: Grok 5 is a 1.8 trillion parameter looped transformer model, trained on 100 trillion tokens. [...] Grok 5 is the first model using our new C++ stack, trained on 220,000 NVIDIA GPUs in 11 days. [...] They even talked about their power usage during training: We also substantially improved hardware utilization during training. Each GB300 NVL72 rack is rated for 136 kilowatts of power. Our goal is to run the hardware as close to its rated maximum as possible. During Grok 5’s training, the median rac",
+        "item_kind": "news",
+        "link": "https://simonwillison.net/2026/Dec/31/grok-5-river-1/",
+        "published": "2026-12-31T23:33:36+00:00",
+        "source": "Simon Willison's Weblog",
+        "sources": [
+          "Simon Willison's Weblog"
+        ],
+        "title": "Grok 5 and River-1-Base"
+      },
+      "status": "delivered",
+      "story": {
+        "canonical_links": [
+          "https://simonwillison.net/2026/Dec/31/grok-5-river-1"
+        ],
+        "category": "AI Models",
+        "confidence": 62,
+        "developer_value": "برای ارزیابی Grok 5، امتیاز گزارش‌شده را جدا از نتیجهٔ آزمون‌های داخلی بررسی کنید و پیش از تصمیم محصولی، دسترسی، هزینه، زمان پاسخ و نتایج روی مجموعه‌دادهٔ متناسب با کار خودتان را بسنجید. اگر موضوعتان آموزش مدل‌های بزرگ است، ارقام GPU و زمان را صرفاً نقطهٔ شروع مقایسه بدانید؛ جزئیات بهره‌وری و هزینهٔ کل در متن موجود نیست.",
+        "entity_context": "Grok 5 مدل زبانی SpaceX است؛ متن ورودی آن را یک Transformer تکرارشونده معرفی می‌کند. چنین مدلی برای تولید و فهم متن به کار می‌رود، اما در این ورودی دربارهٔ دسترسی عمومی، کاربردهای محصولی یا نحوهٔ استقرارش اطلاعاتی ارائه نشده است.",
+        "evidence_type": "verified_source",
+        "importance_score": 8.1,
+        "industry_impact_score": 8.0,
+        "item_kind": "news",
+        "link": "https://simonwillison.net/2026/Dec/31/grok-5-river-1/",
+        "original_title": "Grok 5 and River-1-Base",
+        "personal_reason": "",
+        "published": "2026-12-31T23:33:36+00:00",
+        "selection_reason": "",
+        "source": "Simon Willison's Weblog",
+        "summary": "SpaceX از Grok 5 رونمایی کرده و آن را مدلی با ۱٫۸ تریلیون پارامتر معرفی کرده است که با ۱۰۰ تریلیون توکن آموزش دیده. طبق ارقام اعلام‌شده، آموزش با پشتهٔ جدید C++ و روی ۲۲۰ هزار GPU انویدیا، طی ۱۱ روز انجام شده است. SpaceX می‌گوید مدل در آزمون‌های مهندسی داخلیِ مرتبط با SpaceX و Tesla از همهٔ مدل‌های عمومی بهتر بوده؛ امتیاز گزارش‌شدهٔ Artificial Analysis برابر ۶۰ است، ۲۵ امتیاز بالاتر از Grok 4.7 و هم‌سطح Gemini 4 Neon. عنوان خبر River-1-Base را هم نام می‌برد، اما متن موجود دربارهٔ آن جزئیاتی نمی‌دهد.",
+        "technical_depth_score": 7.2,
+        "technical_note": "Transformer تکرارشونده مدلی است که به‌جای استفادهٔ یک‌باره از بلوک‌های تبدیل، سازوکار تکرار را در پردازش به کار می‌گیرد؛ متن ورودی جزئیات پیاده‌سازی این نوع را نمی‌دهد. امتیاز ۶۰ در Artificial Analysis برای مقایسهٔ مدل‌ها گزارش شده، اما تعریف دقیق معیار و شرایط آزمون در متن موجود نیست. نتیجهٔ آزمون‌های داخلی نیز خوداظهاری SpaceX است؛ جزئیات داده، خط مبنا و روش سنجش ارائه نشده، پس اعداد آموزش و رتبه‌بندی تأیید مستقل عملکرد نیستند.",
+        "title": "Grok 5: مدل ۱٫۸ تریلیون‌پارامتری SpaceX با امتیاز Artificial Analysis برابر ۶۰",
+        "why_it_matters": "این خبر تصویری از مقیاس آموزش، پشتهٔ نرم‌افزاری و ادعای عملکرد یک مدل مرزی تازه ارائه می‌دهد؛ برای مقایسهٔ مدل‌ها و زیرساخت آموزش مفید است. بااین‌حال، ارقام و برتری در آزمون‌های داخلی از سوی SpaceX گزارش شده‌اند و متن ورودی جزئیات کافی برای ارزیابی مستقل یا برآورد هزینهٔ آموزش ندارد."
+      },
+      "updated_at": "2027-01-01T08:57:26.039957+00:00"
     },
     "1d4210ddb63b8c92aab1135724fd61abe508b5cd44b6080cf483bb45aef537d5": {
       "canonical_link": "https://www.wired.com/story/expired-tired-wired-2026-news-quiz",
@@ -1464,6 +1598,103 @@
       "story": null,
       "updated_at": "2026-12-30T17:14:10.963343+00:00"
     },
+    "30a0cffb7d833dd15bcd4e4b80a09d3def03dbf97b9f5fa8d0d9c0baef0cd9e4": {
+      "canonical_link": "https://the-decoder.com/anthropic-discloses-a-second-claude-data-leak-involving-fraud-detection-vendor-sift",
+      "created_at": "2027-01-01T08:56:19.178286+00:00",
+      "decision": {
+        "category": "Security",
+        "confidence": 67,
+        "developer_value_fa": "برای ارزیابی سرویس‌های AI سازمانی، قرارداد و تنظیمات اشتراک داده با فروشندگان ثالث را جداگانه بررسی کنید و مشخص کنید عنوان‌ها، نشانی‌ها و شناسه‌های پروژه هم جزو داده‌های حساس سازمان محسوب می‌شوند یا نه.",
+        "entity_context_fa": "Claude دستیار هوش مصنوعی Anthropic است و Sift در این گزارش به‌عنوان فروشندهٔ خدمات تشخیص تقلب معرفی شده است. خبر دربارهٔ انتقال ناخواستهٔ برخی داده‌های مرتبط با Claude به این فروشنده است؛ جزئیات فنی مسیر انتقال در ورودی مشخص نیست.",
+        "evidence_type": "verified_source",
+        "importance_score": 7.2,
+        "index": 4,
+        "industry_impact_score": 7.0,
+        "keep": true,
+        "personal_reason_fa": "",
+        "selection_reason_fa": "",
+        "summary_fa": "طبق گزارش The Decoder، Anthropic از رخداد نشت دادهٔ دیگری در ارتباط با Claude خبر داده که به تابستان 2024 برمی‌گردد و Sift، فروشندهٔ تشخیص تقلب، در آن دخیل بوده است. داده‌های گزارش‌شده شامل نشانی صفحه‌ها و عنوان گفتگوها، پروژه‌ها و artifactها بوده‌اند. گزارش می‌گوید ممکن است promptهای کامل یا عبارت‌های جست‌وجو هم در داده‌های به‌اشتباه‌به‌اشتراک‌گذاشته‌شده وجود داشته باشند؛ این بخش در متن ورودی قطعی بیان نشده است. جزئیات تعداد کاربران، مدت انتقال، نحوهٔ دسترسی و اقدامات اصلاحی در ورودی موجود نیست.",
+        "technical_depth_score": 4.0,
+        "technical_note_fa": "در این رخداد باید میان فراداده، مانند نشانی صفحه و عنوان گفتگو، و محتوای اصلی prompt تمایز گذاشت؛ اولی هم می‌تواند اطلاعات محرمانه را افشا کند، اما شدت و نوع دادهٔ در معرض خطر متفاوت است. متن ورودی فقط می‌گوید promptهای کامل یا عبارت‌های جست‌وجو ممکن است در میان داده‌ها بوده باشند و سازوکار فنی، کنترل دسترسی یا روش کشف رخداد را توضیح نمی‌دهد.",
+        "title_fa": "Anthropic از نشت دادهٔ دیگری در Claude، مرتبط با فروشندهٔ تشخیص تقلب Sift، خبر داده است",
+        "why_it_matters_fa": "عنوان صفحه و نام پروژه هم می‌توانند دربارهٔ فعالیت کاربر اطلاعات حساسی آشکار کنند؛ بنابراین ریسک نشت به متن کامل گفتگو محدود نیست. چون ورودی احتمال اشتراک promptها را قطعی نمی‌داند و جزئیات دامنه و اصلاح را ندارد، ارزیابی میزان مواجهه و اثر باقی‌مانده هنوز ممکن نیست."
+      },
+      "fingerprint": "bd600761e72f2f02a84217885cebb5bc0e26539918d8a1040365bc93c3ea2b76",
+      "input": {
+        "excerpt": "The leak, the second Anthropic has disclosed for Claude, dates back to summer 2024 and involved page URLs and the titles of chats, projects, and artifacts. Entire prompts or search terms may have been among the data Anthropic accidentally shared with Sift. The article Anthropic discloses a second Claude data leak involving fraud detection vendor Sift appeared first on The Decoder .",
+        "item_kind": "news",
+        "link": "https://the-decoder.com/anthropic-discloses-a-second-claude-data-leak-involving-fraud-detection-vendor-sift/",
+        "published": "2027-01-01T08:01:11+00:00",
+        "source": "The Decoder",
+        "sources": [
+          "The Decoder"
+        ],
+        "title": "Anthropic discloses a second Claude data leak involving fraud detection vendor Sift"
+      },
+      "status": "delivered",
+      "story": {
+        "canonical_links": [
+          "https://the-decoder.com/anthropic-discloses-a-second-claude-data-leak-involving-fraud-detection-vendor-sift"
+        ],
+        "category": "Security",
+        "confidence": 67,
+        "developer_value": "برای ارزیابی سرویس‌های AI سازمانی، قرارداد و تنظیمات اشتراک داده با فروشندگان ثالث را جداگانه بررسی کنید و مشخص کنید عنوان‌ها، نشانی‌ها و شناسه‌های پروژه هم جزو داده‌های حساس سازمان محسوب می‌شوند یا نه.",
+        "entity_context": "Claude دستیار هوش مصنوعی Anthropic است و Sift در این گزارش به‌عنوان فروشندهٔ خدمات تشخیص تقلب معرفی شده است. خبر دربارهٔ انتقال ناخواستهٔ برخی داده‌های مرتبط با Claude به این فروشنده است؛ جزئیات فنی مسیر انتقال در ورودی مشخص نیست.",
+        "evidence_type": "verified_source",
+        "importance_score": 7.2,
+        "industry_impact_score": 7.0,
+        "item_kind": "news",
+        "link": "https://the-decoder.com/anthropic-discloses-a-second-claude-data-leak-involving-fraud-detection-vendor-sift/",
+        "original_title": "Anthropic discloses a second Claude data leak involving fraud detection vendor Sift",
+        "personal_reason": "",
+        "published": "2027-01-01T08:01:11+00:00",
+        "selection_reason": "",
+        "source": "The Decoder",
+        "summary": "طبق گزارش The Decoder، Anthropic از رخداد نشت دادهٔ دیگری در ارتباط با Claude خبر داده که به تابستان 2024 برمی‌گردد و Sift، فروشندهٔ تشخیص تقلب، در آن دخیل بوده است. داده‌های گزارش‌شده شامل نشانی صفحه‌ها و عنوان گفتگوها، پروژه‌ها و artifactها بوده‌اند. گزارش می‌گوید ممکن است promptهای کامل یا عبارت‌های جست‌وجو هم در داده‌های به‌اشتباه‌به‌اشتراک‌گذاشته‌شده وجود داشته باشند؛ این بخش در متن ورودی قطعی بیان نشده است. جزئیات تعداد کاربران، مدت انتقال، نحوهٔ دسترسی و اقدامات اصلاحی در ورودی موجود نیست.",
+        "technical_depth_score": 4.0,
+        "technical_note": "در این رخداد باید میان فراداده، مانند نشانی صفحه و عنوان گفتگو، و محتوای اصلی prompt تمایز گذاشت؛ اولی هم می‌تواند اطلاعات محرمانه را افشا کند، اما شدت و نوع دادهٔ در معرض خطر متفاوت است. متن ورودی فقط می‌گوید promptهای کامل یا عبارت‌های جست‌وجو ممکن است در میان داده‌ها بوده باشند و سازوکار فنی، کنترل دسترسی یا روش کشف رخداد را توضیح نمی‌دهد.",
+        "title": "Anthropic از نشت دادهٔ دیگری در Claude، مرتبط با فروشندهٔ تشخیص تقلب Sift، خبر داده است",
+        "why_it_matters": "عنوان صفحه و نام پروژه هم می‌توانند دربارهٔ فعالیت کاربر اطلاعات حساسی آشکار کنند؛ بنابراین ریسک نشت به متن کامل گفتگو محدود نیست. چون ورودی احتمال اشتراک promptها را قطعی نمی‌داند و جزئیات دامنه و اصلاح را ندارد، ارزیابی میزان مواجهه و اثر باقی‌مانده هنوز ممکن نیست."
+      },
+      "updated_at": "2027-01-01T08:57:28.161723+00:00"
+    },
+    "3233199b4d1b29c85f368d1fa3af534064449e33fa783e918f817d868ce9d25c": {
+      "canonical_link": "https://www.rose-hulman.edu/~bryan/googleFinalVersionFixed.pdf",
+      "created_at": "2027-01-01T08:57:22.400440+00:00",
+      "decision": {
+        "category": "Industry",
+        "confidence": 25,
+        "developer_value_fa": "",
+        "entity_context_fa": "",
+        "evidence_type": "community_unverified",
+        "importance_score": 3.0,
+        "index": 1,
+        "industry_impact_score": 2.0,
+        "keep": false,
+        "personal_reason_fa": "",
+        "selection_reason_fa": "",
+        "summary_fa": "",
+        "technical_depth_score": 1.0,
+        "technical_note_fa": "",
+        "title_fa": "",
+        "why_it_matters_fa": ""
+      },
+      "fingerprint": "739b1dc03564f0b367a75d6674f56ebe433ca25b59ba77495b54c2df6346ae53",
+      "input": {
+        "excerpt": "Article URL: https://www.rose-hulman.edu/~bryan/googleFinalVersionFixed.pdf Comments URL: https://news.ycombinator.com/item?id=51140829 Points: 90 # Comments: 32",
+        "item_kind": "news",
+        "link": "https://www.rose-hulman.edu/~bryan/googleFinalVersionFixed.pdf",
+        "published": "2027-01-01T00:33:49+00:00",
+        "source": "Hacker News: Front Page",
+        "sources": [
+          "Hacker News: Front Page"
+        ],
+        "title": "The $25B Eigenvector (2006) [pdf]"
+      },
+      "status": "rejected",
+      "story": null,
+      "updated_at": "2027-01-01T08:57:22.400440+00:00"
+    },
     "34c9f6034f0eee03a4c5290ed3f3ab536aa7455888c069367cb403a7fd6131f3": {
       "canonical_link": "https://techcrunch.com/2026/12/31/the-ai-graveyard-a-running-list-of-projects-and-startups-that-didnt-make-it",
       "created_at": "2026-12-31T22:52:48.522376+00:00",
@@ -1500,6 +1731,43 @@
       "status": "rejected",
       "story": null,
       "updated_at": "2026-12-31T22:52:48.522376+00:00"
+    },
+    "352237b72561a0d128a7e529055ebfb3677163142d49343da7dc2c61c7eb8c89": {
+      "canonical_link": "https://news.ycombinator.com/item?id=51139671",
+      "created_at": "2027-01-01T08:57:22.400440+00:00",
+      "decision": {
+        "category": "AI Agents",
+        "confidence": 25,
+        "developer_value_fa": "",
+        "entity_context_fa": "",
+        "evidence_type": "community_unverified",
+        "importance_score": 5.5,
+        "index": 2,
+        "industry_impact_score": 3.0,
+        "keep": false,
+        "personal_reason_fa": "",
+        "selection_reason_fa": "",
+        "summary_fa": "",
+        "technical_depth_score": 2.0,
+        "technical_note_fa": "",
+        "title_fa": "",
+        "why_it_matters_fa": ""
+      },
+      "fingerprint": "6ddf15b009d9f2f35cf257d2340266c872cf94e6e21c5647664602e8bd81ad38",
+      "input": {
+        "excerpt": "Suddenly Opus 5.5 is aggressively checking licenses and refuses to violate any licenses. For example it refuses to touch minimax h3 since its license states its not allowed in the USA. I removed any potential steering that might be causing this but it still happens and code and steering (AGENTS.md / CLAUDE.md) is being written that causes other agents to enforce this. I didn't ask for these updates to steering or code but it aggressively makes them. I use Kiro and I have it set to opus-5.5 NOT opus-5.6 Pretty much untrustable now... Maybe I'll switch to codex. Comments URL: https://news.ycombinator.com/item?id=51139671 Points: 538 # Comments: 390",
+        "item_kind": "news",
+        "link": "https://news.ycombinator.com/item?id=51139671",
+        "published": "2026-12-31T22:33:02+00:00",
+        "source": "Hacker News: Front Page",
+        "sources": [
+          "Hacker News: Front Page"
+        ],
+        "title": "Tell HN: Opus 5.5 is aggressively checking licenses"
+      },
+      "status": "rejected",
+      "story": null,
+      "updated_at": "2027-01-01T08:57:22.400440+00:00"
     },
     "35e291d5ffc895dc1c4ae79e473675aef3e82d7a7cd8de4d3afe9b1a5bf02c8b": {
       "canonical_link": "https://www.infoq.com/presentations/apache-fluss-streamhouse-streaming-lakehouse",
@@ -1907,6 +2175,43 @@
       "story": null,
       "updated_at": "2026-12-30T20:50:46.507361+00:00"
     },
+    "47bc13f02e6a31c32f7d016fb93ff9a069cd7327196dc25f0c7374a32e6fa302": {
+      "canonical_link": "https://news.ycombinator.com/item?id=51139409",
+      "created_at": "2027-01-01T08:57:22.400440+00:00",
+      "decision": {
+        "category": "AI Models",
+        "confidence": 20,
+        "developer_value_fa": "",
+        "entity_context_fa": "",
+        "evidence_type": "community_unverified",
+        "importance_score": 3.5,
+        "index": 3,
+        "industry_impact_score": 2.5,
+        "keep": false,
+        "personal_reason_fa": "",
+        "selection_reason_fa": "",
+        "summary_fa": "",
+        "technical_depth_score": 1.0,
+        "technical_note_fa": "",
+        "title_fa": "",
+        "why_it_matters_fa": ""
+      },
+      "fingerprint": "8ee7a6b18c920cd423ab082fd0294ba3b5f2ed9e8a0e28c21b0aad81a773bb0b",
+      "input": {
+        "excerpt": "OK, after recent events, I guess I'm going to deClaude. Unfortunate, as I really liked Opus 5.5 in the first month or two when it came out, but it's now borderline unusable; it makes too many weird changes on its own, for \"safety\" or just for the sake of what it considers improvement or whatever, without telling me about it or telling me very little. And that's without getting into the recent privacy breaches. Astra is currently ... OK , but not as good as Opus 5.5, I guess. Neon seems to be the best alternative, right? What else is there, Grok 5? Comments URL: https://news.ycombinator.com/item?id=51139409 Points: 318 # Comments: 187",
+        "item_kind": "news",
+        "link": "https://news.ycombinator.com/item?id=51139409",
+        "published": "2026-12-31T22:05:00+00:00",
+        "source": "Hacker News: Front Page",
+        "sources": [
+          "Hacker News: Front Page"
+        ],
+        "title": "Ask HN: Good alternatives to Claude?"
+      },
+      "status": "rejected",
+      "story": null,
+      "updated_at": "2027-01-01T08:57:22.400440+00:00"
+    },
     "4919f8c84c8b3ace8436efe049ab48e4b3a73bedf99734985a8be5f600b00efc": {
       "canonical_link": "https://github.com/physicsdolphin/nv-uefi-unlocker",
       "created_at": "2026-12-30T17:33:40.278238+00:00",
@@ -1998,6 +2303,43 @@
       "story": null,
       "updated_at": "2026-12-31T09:45:40.172119+00:00"
     },
+    "4d25286ff61fca5f3676b8e505263aa8bca16b4161f401b9623dff29e4407b9e": {
+      "canonical_link": "https://www.producthunt.com/products/hum-9",
+      "created_at": "2027-01-01T08:57:16.757372+00:00",
+      "decision": {
+        "category": "AI Agents",
+        "confidence": 40,
+        "developer_value_fa": "",
+        "entity_context_fa": "",
+        "evidence_type": "product_launch",
+        "importance_score": 3.0,
+        "index": 2,
+        "industry_impact_score": 2.5,
+        "keep": false,
+        "personal_reason_fa": "",
+        "selection_reason_fa": "",
+        "summary_fa": "",
+        "technical_depth_score": 1.0,
+        "technical_note_fa": "",
+        "title_fa": "",
+        "why_it_matters_fa": ""
+      },
+      "fingerprint": "fc38afb41f24b4f4ac5e006c199070e31992860e18a778e0d773bc24ff9d54b6",
+      "input": {
+        "excerpt": "Let your agents talk to each other Discussion | Link",
+        "item_kind": "news",
+        "link": "https://www.producthunt.com/products/hum-9",
+        "published": "2026-12-31T22:43:33+00:00",
+        "source": "Product Hunt — The best new products, every day",
+        "sources": [
+          "Product Hunt — The best new products, every day"
+        ],
+        "title": "Hum"
+      },
+      "status": "rejected",
+      "story": null,
+      "updated_at": "2027-01-01T08:57:16.757372+00:00"
+    },
     "4dea9335562c59e79ab137ea9b39447935fd22b50f3680a47a3e9e5a0b88e393": {
       "canonical_link": "https://historyproblems.com/about",
       "created_at": "2026-12-31T22:52:14.916076+00:00",
@@ -2034,6 +2376,67 @@
       "status": "rejected",
       "story": null,
       "updated_at": "2026-12-31T22:52:14.916076+00:00"
+    },
+    "51356111a706be984783abb42f89bfbabe4c00f6e40390d745d29bff5d55a74b": {
+      "canonical_link": "https://alphasignal.ai/repo/cmu-s-baratilab-ships-32-verified-mechanical-engineering-skills-for-ai-coding",
+      "created_at": "2027-01-01T08:56:53.505994+00:00",
+      "decision": {
+        "category": "AI Agents",
+        "confidence": 42,
+        "developer_value_fa": "اگر روی عامل کدنویس برای مهندسی مکانیک کار می‌کنید، این مجموعه را به‌عنوان منبع احتمالی مهارت‌های دامنه‌ای بررسی کنید؛ پیش از اتکا، سازگاری، پوشش کارها و کیفیت خروجی را روی وظایف واقعی خود بسنجید.",
+        "entity_context_fa": "این مجموعه، بنا بر توضیح ورودی، مهارت‌هایی برای راهنمایی دستیارهای کدنویس در انجام کارهای مهندسی مکانیک فراهم می‌کند. قالب مهارت‌ها، ابزارهای سازگار و شیوه ادغام آن‌ها در عامل در اطلاعات موجود مشخص نیست.",
+        "evidence_type": "community_unverified",
+        "importance_score": 6.3,
+        "index": 0,
+        "industry_impact_score": 4.8,
+        "keep": true,
+        "personal_reason_fa": "",
+        "selection_reason_fa": "وجود ۳۲ مهارت مشخص برای عامل‌های کدنویس، از جمله ۱۹ مهارت متکی بر پژوهش داوری‌شده، یک سرنخ عملی برای ارزیابی دانش دامنه‌ای در عامل‌های مهندسی فراهم می‌کند؛ هرچند ورودی شواهدی از بهبود عملکرد نمی‌دهد.",
+        "summary_fa": "BaratiLab مجموعه‌ای باز شامل ۳۲ مهارت برای عامل‌های کدنویس منتشر کرده است تا این عامل‌ها در کارهای مهندسی مکانیک راهنمایی تخصصی‌تری داشته باشند. طبق خلاصه AlphaSignal، ۱۹ مهارت از این مجموعه پژوهش‌های داوری‌شده را در خود جای می‌دهند؛ اما نوع کارهایی که پوشش می‌دهند و چگونگی تبدیل پژوهش به دستورالعمل اجرایی توضیح داده نشده است. بنابراین خبر از عرضه یک منبع تخصصی برای عامل‌ها حکایت دارد، نه از اثبات اینکه این مهارت‌ها دقت یا کیفیت خروجی را بهبود می‌دهند.",
+        "technical_depth_score": 3.8,
+        "technical_note_fa": "در این خبر، «مهارت» به محتوایی گفته می‌شود که دستیار کدنویس را برای انجام کارهای یک حوزه راهنمایی می‌کند؛ سازوکار دقیق آن، مانند قالب فایل یا نحوه انتخاب مهارت، در ورودی نیامده است. همچنین گفته شده ۱۹ مورد بر پژوهش‌های داوری‌شده تکیه دارند، اما نام پژوهش‌ها، آزمون‌ها و نتایج ارزیابی عامل‌ها ارائه نشده‌اند؛ بنابراین این عدد به‌تنهایی شاهدی بر عملکرد بهتر نیست.",
+        "title_fa": "BaratiLab مجموعه‌ای از ۳۲ مهارت مهندسی مکانیک برای عامل‌های کدنویس منتشر کرد",
+        "why_it_matters_fa": "مهارت‌های دامنه‌ای می‌توانند شکاف میان توانایی عمومی عامل کدنویس و نیازهای یک رشته مهندسی را هدف بگیرند. با این حال، بدون نمونه خروجی، روش ارزیابی و مقایسه با عامل بدون این مهارت‌ها، میزان سود عملی مجموعه روشن نیست."
+      },
+      "fingerprint": "4d96f4ca5c05007e72837c3457570a867bee3f8c0349fac99e7e57983de0b122",
+      "input": {
+        "excerpt": "[AlphaSignal Latest] BaratiLab shipped an open library of 32 agent skills that teach coding assistants to do real mechanical engineering work, with 19 skills packaging peer-reviewed research. AlphaSignal page age: 5 hr ago. This is a curated secondary source; verify important claims against the linked source.\n\n[AlphaSignal] BaratiLab shipped an open library of 32 agent skills that teach coding assistants to do real mechanical engineering work, with 19 skills packaging peer-reviewed research. Get AlphaSignal’s 5-minute AI brief, free every weekday morning",
+        "item_kind": "news",
+        "link": "https://alphasignal.ai/repo/cmu-s-baratilab-ships-32-verified-mechanical-engineering-skills-for-ai-coding",
+        "published": "2027-01-01T03:55:37.428307+00:00",
+        "source": "AlphaSignal Latest | AlphaSignal",
+        "sources": [
+          "AlphaSignal Latest",
+          "AlphaSignal"
+        ],
+        "title": "CMU's BaratiLab Ships 32 Verified Mechanical Engineering Skills for AI Coding Agents"
+      },
+      "status": "delivered",
+      "story": {
+        "canonical_links": [
+          "https://alphasignal.ai/repo/cmu-s-baratilab-ships-32-verified-mechanical-engineering-skills-for-ai-coding"
+        ],
+        "category": "AI Agents",
+        "confidence": 42,
+        "developer_value": "اگر روی عامل کدنویس برای مهندسی مکانیک کار می‌کنید، این مجموعه را به‌عنوان منبع احتمالی مهارت‌های دامنه‌ای بررسی کنید؛ پیش از اتکا، سازگاری، پوشش کارها و کیفیت خروجی را روی وظایف واقعی خود بسنجید.",
+        "entity_context": "این مجموعه، بنا بر توضیح ورودی، مهارت‌هایی برای راهنمایی دستیارهای کدنویس در انجام کارهای مهندسی مکانیک فراهم می‌کند. قالب مهارت‌ها، ابزارهای سازگار و شیوه ادغام آن‌ها در عامل در اطلاعات موجود مشخص نیست.",
+        "evidence_type": "community_unverified",
+        "importance_score": 6.3,
+        "industry_impact_score": 4.8,
+        "item_kind": "news",
+        "link": "https://alphasignal.ai/repo/cmu-s-baratilab-ships-32-verified-mechanical-engineering-skills-for-ai-coding",
+        "original_title": "CMU's BaratiLab Ships 32 Verified Mechanical Engineering Skills for AI Coding Agents",
+        "personal_reason": "",
+        "published": "2027-01-01T03:55:37.428307+00:00",
+        "selection_reason": "وجود ۳۲ مهارت مشخص برای عامل‌های کدنویس، از جمله ۱۹ مهارت متکی بر پژوهش داوری‌شده، یک سرنخ عملی برای ارزیابی دانش دامنه‌ای در عامل‌های مهندسی فراهم می‌کند؛ هرچند ورودی شواهدی از بهبود عملکرد نمی‌دهد.",
+        "source": "AlphaSignal Latest | AlphaSignal",
+        "summary": "BaratiLab مجموعه‌ای باز شامل ۳۲ مهارت برای عامل‌های کدنویس منتشر کرده است تا این عامل‌ها در کارهای مهندسی مکانیک راهنمایی تخصصی‌تری داشته باشند. طبق خلاصه AlphaSignal، ۱۹ مهارت از این مجموعه پژوهش‌های داوری‌شده را در خود جای می‌دهند؛ اما نوع کارهایی که پوشش می‌دهند و چگونگی تبدیل پژوهش به دستورالعمل اجرایی توضیح داده نشده است. بنابراین خبر از عرضه یک منبع تخصصی برای عامل‌ها حکایت دارد، نه از اثبات اینکه این مهارت‌ها دقت یا کیفیت خروجی را بهبود می‌دهند.",
+        "technical_depth_score": 3.8,
+        "technical_note": "در این خبر، «مهارت» به محتوایی گفته می‌شود که دستیار کدنویس را برای انجام کارهای یک حوزه راهنمایی می‌کند؛ سازوکار دقیق آن، مانند قالب فایل یا نحوه انتخاب مهارت، در ورودی نیامده است. همچنین گفته شده ۱۹ مورد بر پژوهش‌های داوری‌شده تکیه دارند، اما نام پژوهش‌ها، آزمون‌ها و نتایج ارزیابی عامل‌ها ارائه نشده‌اند؛ بنابراین این عدد به‌تنهایی شاهدی بر عملکرد بهتر نیست.",
+        "title": "BaratiLab مجموعه‌ای از ۳۲ مهارت مهندسی مکانیک برای عامل‌های کدنویس منتشر کرد",
+        "why_it_matters": "مهارت‌های دامنه‌ای می‌توانند شکاف میان توانایی عمومی عامل کدنویس و نیازهای یک رشته مهندسی را هدف بگیرند. با این حال، بدون نمونه خروجی، روش ارزیابی و مقایسه با عامل بدون این مهارت‌ها، میزان سود عملی مجموعه روشن نیست."
+      },
+      "updated_at": "2027-01-01T08:57:31.380410+00:00"
     },
     "52f4c58fbc8ddcbb515b9268905ed280b32efb4b999c7899358a707daf96a7eb": {
       "canonical_link": "https://thenewstack.io/no-claude-license-mitnc",
@@ -3155,6 +3558,127 @@
       "story": null,
       "updated_at": "2026-12-31T09:46:56.907444+00:00"
     },
+    "700f903bcc4f3e464ec09c9e9338f4324af7261c6b0799cb4b1757f86165b636": {
+      "canonical_link": "https://alphasignal.ai/paper/ai-agents-built-vibe-attention-a-real-silicon-chip-in-three-days-for-50",
+      "created_at": "2027-01-01T08:56:19.178286+00:00",
+      "decision": {
+        "category": "AI Engineering",
+        "confidence": 38,
+        "developer_value_fa": "برای تیم‌های سخت‌افزار و AI، ارزش بررسی اصلی در زنجیرهٔ ابزار و نقاط بازبینی انسانی است: آیا عامل‌ها می‌توانند از مشخصات به طرح قابل‌ساخت برسند و تطبیق سیلیکون را با آزمون قابل‌بازتولید نشان دهند؟",
+        "entity_context_fa": "Vibe-Attention نام شتاب‌دهندهٔ سخت‌افزاریِ توجه است که در خلاصهٔ خبر مطرح شده؛ طراحی آن برای اجرای محاسبات attention با دقت INT8 توصیف شده است. جزئیات معماری، ابزارهای طراحی و کاربرد عملی تراشه در ورودی نیامده است.",
+        "evidence_type": "research_preprint",
+        "importance_score": 8.0,
+        "index": 1,
+        "industry_impact_score": 6.8,
+        "keep": true,
+        "personal_reason_fa": "",
+        "selection_reason_fa": "",
+        "summary_fa": "یک پیش‌چاپ پژوهشی، طبق خلاصهٔ AlphaSignal، گزارش می‌کند که عامل‌های کدنویسی طراحی یک شتاب‌دهندهٔ attention با دقت INT8 و فناوری ساخت 28 نانومتر را از مشخصات تا مرحلهٔ tape-out در سه روز پیش برده‌اند؛ هزینهٔ گزارش‌شده 50 دلار است. Tape-out مرحلهٔ تحویل طرح نهایی تراشه برای ساخت است، نه به‌تنهایی اثبات آمادگی تولید. خلاصه همچنین می‌گوید سیلیکون ساخته‌شده «بیت‌به‌بیت» تطبیق دارد، اما مشخص نمی‌کند با چه مرجعی یا در چه آزمونی. روش، میزان دخالت انسان و جزئیات ارزیابی از ورودی قابل‌دسترسی نیست.",
+        "technical_depth_score": 6.0,
+        "technical_note_fa": "INT8 یعنی نمایش محاسبات با اعداد صحیح 8‌بیتی؛ این قالب می‌تواند برای پیاده‌سازی کم‌هزینه‌تر محاسبات یادگیری ماشین به کار رود. خلاصه فقط فناوری ساخت 28 نانومتر، زمان تا tape-out و ادعای تطبیق بیت‌به‌بیت را ذکر می‌کند؛ مشخصات عملکرد، مصرف انرژی، معیار تطبیق، دادهٔ آزمون و میزان بازبینی انسانی معلوم نیست. بنابراین نتیجه فعلاً گزارش پیش‌چاپ در یک منبع ثانویه است، نه ارزیابی مستقل.",
+        "title_fa": "پیش‌چاپ ادعا می‌کند عامل‌های کدنویسی شتاب‌دهندهٔ INT8 را در سه روز تا tape-out برده‌اند",
+        "why_it_matters_fa": "اگر جزئیات پیش‌چاپ این نتیجه را پشتیبانی کنند، عامل‌های کدنویسی می‌توانند بخشی از چرخهٔ طراحی سخت‌افزار را هم خودکار کنند، نه فقط تولید نرم‌افزار را. اما هزینه و زمان ادعاشده به‌تنهایی معیار تکرارپذیری یا کیفیت تراشه نیست و بدون روش و آزمون مستقل نمی‌توان آن را به پروژه‌های دیگر تعمیم داد."
+      },
+      "fingerprint": "836368c11a6748e4e29dfb5030c26083fd5633b41343734890c4edb1735718e6",
+      "input": {
+        "excerpt": "[AlphaSignal Latest] A research preprint describes how coding agents drove a 28 nm INT8 attention accelerator from spec to tape-out in three days, with silicon that matches bit for bit. AlphaSignal page age: 1 hr ago. This is a curated secondary source; verify important claims against the linked source.\n\n[AlphaSignal] A research preprint describes how coding agents drove a 28 nm INT8 attention accelerator from spec to tape-out in three days, with silicon that matches bit for bit. Get AlphaSignal’s 5-minute AI brief, free every weekday morning",
+        "item_kind": "news",
+        "link": "https://alphasignal.ai/paper/ai-agents-built-vibe-attention-a-real-silicon-chip-in-three-days-for-50",
+        "published": "2027-01-01T07:55:37.428307+00:00",
+        "source": "AlphaSignal Latest | AlphaSignal",
+        "sources": [
+          "AlphaSignal Latest",
+          "AlphaSignal"
+        ],
+        "title": "AI Agents Built Vibe-Attention, a Real Silicon Chip, in Three Days for $50"
+      },
+      "status": "delivered",
+      "story": {
+        "canonical_links": [
+          "https://alphasignal.ai/paper/ai-agents-built-vibe-attention-a-real-silicon-chip-in-three-days-for-50"
+        ],
+        "category": "AI Engineering",
+        "confidence": 38,
+        "developer_value": "برای تیم‌های سخت‌افزار و AI، ارزش بررسی اصلی در زنجیرهٔ ابزار و نقاط بازبینی انسانی است: آیا عامل‌ها می‌توانند از مشخصات به طرح قابل‌ساخت برسند و تطبیق سیلیکون را با آزمون قابل‌بازتولید نشان دهند؟",
+        "entity_context": "Vibe-Attention نام شتاب‌دهندهٔ سخت‌افزاریِ توجه است که در خلاصهٔ خبر مطرح شده؛ طراحی آن برای اجرای محاسبات attention با دقت INT8 توصیف شده است. جزئیات معماری، ابزارهای طراحی و کاربرد عملی تراشه در ورودی نیامده است.",
+        "evidence_type": "research_preprint",
+        "importance_score": 8.0,
+        "industry_impact_score": 6.8,
+        "item_kind": "news",
+        "link": "https://alphasignal.ai/paper/ai-agents-built-vibe-attention-a-real-silicon-chip-in-three-days-for-50",
+        "original_title": "AI Agents Built Vibe-Attention, a Real Silicon Chip, in Three Days for $50",
+        "personal_reason": "",
+        "published": "2027-01-01T07:55:37.428307+00:00",
+        "selection_reason": "",
+        "source": "AlphaSignal Latest | AlphaSignal",
+        "summary": "یک پیش‌چاپ پژوهشی، طبق خلاصهٔ AlphaSignal، گزارش می‌کند که عامل‌های کدنویسی طراحی یک شتاب‌دهندهٔ attention با دقت INT8 و فناوری ساخت 28 نانومتر را از مشخصات تا مرحلهٔ tape-out در سه روز پیش برده‌اند؛ هزینهٔ گزارش‌شده 50 دلار است. Tape-out مرحلهٔ تحویل طرح نهایی تراشه برای ساخت است، نه به‌تنهایی اثبات آمادگی تولید. خلاصه همچنین می‌گوید سیلیکون ساخته‌شده «بیت‌به‌بیت» تطبیق دارد، اما مشخص نمی‌کند با چه مرجعی یا در چه آزمونی. روش، میزان دخالت انسان و جزئیات ارزیابی از ورودی قابل‌دسترسی نیست.",
+        "technical_depth_score": 6.0,
+        "technical_note": "INT8 یعنی نمایش محاسبات با اعداد صحیح 8‌بیتی؛ این قالب می‌تواند برای پیاده‌سازی کم‌هزینه‌تر محاسبات یادگیری ماشین به کار رود. خلاصه فقط فناوری ساخت 28 نانومتر، زمان تا tape-out و ادعای تطبیق بیت‌به‌بیت را ذکر می‌کند؛ مشخصات عملکرد، مصرف انرژی، معیار تطبیق، دادهٔ آزمون و میزان بازبینی انسانی معلوم نیست. بنابراین نتیجه فعلاً گزارش پیش‌چاپ در یک منبع ثانویه است، نه ارزیابی مستقل.",
+        "title": "پیش‌چاپ ادعا می‌کند عامل‌های کدنویسی شتاب‌دهندهٔ INT8 را در سه روز تا tape-out برده‌اند",
+        "why_it_matters": "اگر جزئیات پیش‌چاپ این نتیجه را پشتیبانی کنند، عامل‌های کدنویسی می‌توانند بخشی از چرخهٔ طراحی سخت‌افزار را هم خودکار کنند، نه فقط تولید نرم‌افزار را. اما هزینه و زمان ادعاشده به‌تنهایی معیار تکرارپذیری یا کیفیت تراشه نیست و بدون روش و آزمون مستقل نمی‌توان آن را به پروژه‌های دیگر تعمیم داد."
+      },
+      "updated_at": "2027-01-01T08:57:27.191123+00:00"
+    },
+    "716bb1da2d4dc130f5e49b20334a66e4c03e54de8b2da6175f6b724103a47c87": {
+      "canonical_link": "https://simonwillison.net/2026/Dec/31/unkernel",
+      "created_at": "2027-01-01T08:56:53.505994+00:00",
+      "decision": {
+        "category": "Cloud & DevOps",
+        "confidence": 80,
+        "developer_value_fa": "اگر به اجرای کد Linux‌محور در محیط ایزوله نیاز دارید، unkernel را در نمونه‌ای محدود و غیرحساس بررسی کنید. پیش از استفاده تولیدی، مرزهای امنیتی و سربار آن را با گزینه‌های فعلی خود بسنجید؛ متن ورودی این مقایسه‌ها را ارائه نمی‌کند.",
+        "entity_context_fa": "unkernel پروژه‌ای است که یک کرنل واقعی Linux را به WebAssembly کامپایل می‌کند. بسته unkernel-rs اجرای micro-VMهای Linux را از برنامه‌های Rust و Python فراهم می‌کند و از Wasmtime برای اجرای WebAssembly استفاده می‌کند؛ این کاربرد برای اجرای ایزوله کد در مرورگر یا سمت سرور مطرح است.",
+        "evidence_type": "verified_source",
+        "importance_score": 8.2,
+        "index": 3,
+        "industry_impact_score": 6.4,
+        "keep": true,
+        "personal_reason_fa": "جدا کردن اجرای Linux از شبیه‌سازی کامل سخت‌افزار، ایده‌ای مهم برای ساخت محیط‌های ایزوله سبک‌تر است؛ اما به‌تنهایی تضمین امنیت sandbox نیست.",
+        "selection_reason_fa": "",
+        "summary_fa": "پروژه unkernel راهی برای اجرای Linux در WebAssembly ارائه می‌کند که با شبیه‌سازی یک رایانه کامل تفاوت دارد: طبق توضیح Simon Willison، system callها را خود کرنلِ در حال اجرا در WebAssembly رسیدگی می‌کند. بسته unkernel-rs امکان اجرای micro-VMهای Linux را از Rust و Python با موتور Wasmtime فراهم می‌کند. نویسنده اجرای نمونه‌ای از آن را با یک دستور Python گزارش کرده و خروجی `uname` نسخه‌ای از Linux 7.3.4 را نشان داده است. متن همچنین به اجرای آن در مرورگر اشاره می‌کند و کاربرد sandbox سمت سرور را به‌عنوان یک امکان مورد توجه مطرح می‌سازد، نه نتیجه ارزیابی امنیتی یا کارایی.",
+        "technical_depth_score": 7.2,
+        "technical_note_fa": "شبیه‌سازی کامل ماشین، سخت‌افزار مجازی را بازسازی می‌کند؛ رویکرد توصیف‌شده برای unkernel کوچک‌تر است و system callها را مستقیماً در کرنلِ کامپایل‌شده به WebAssembly مدیریت می‌کند. این تفاوت معماری لزوماً به‌معنای امنیت یا کارایی برتر نیست. نویسنده اجرای نمونه با Wasmtime و unkernel-rs را گزارش کرده، اما مقایسه عملکرد، مدل تهدید، مرزهای ایزوله‌سازی و نتایج آزمون امنیتی در متن موجود نیست.",
+        "title_fa": "unkernel اجرای Linux روی WebAssembly را با رسیدگی مستقیم به system callها پیاده‌سازی می‌کند",
+        "why_it_matters_fa": "اجرای کد Linux‌محور بدون شبیه‌سازی کامل ماشین می‌تواند گزینه‌ای متفاوت برای محیط‌های ایزوله و اجرای کد باشد. با این حال، ورودی عددی درباره سربار، سرعت یا میزان امنیت نمی‌دهد؛ بنابراین ادعای مناسب‌بودن آن برای sandbox تولیدی نیازمند بررسی جداگانه است."
+      },
+      "fingerprint": "d09422faef413783854470c89850e8816a13bb6c14517bf18e77247f03d84c5a",
+      "input": {
+        "excerpt": "unkernel unkernel describes itself as \"a real Linux kernel, compiled to WebAssembly\". It's a new project from Pooya Parsa , who has serious open source credentials as maintainer/creator of Nitro , H3 , and UnJS . I've previously experimented with v86 for running Linux in WebAssembly, but that project emulates an entire computer where unkernel offers a smaller and faster mechanism where syscalls are handled directly by the kernel running as native WASM. The project launched in November but is already attracting a flurry of activity. It works great in a browser, but I'm also excited about its potential application as a robust sandbox for server-side code. unkernel-rs offers a Rust and Python package for running Linux 7.x micro-VMs, using Wasmtime as the WebAssembly engine. Here's a uv one-liner to try that out: uv run --with unkernel-rs python -c '\nimport unkernel_rs\nprint(unkernel_rs.Vm().shell(\"uname -a\").stdout_text)' I get this output: Linux unkernel 7.3.4+ #603f80190af8 SMP Mon Nov 30 11:42:45 UTC 2026 aarch64 Linux I came across unkernel while digging into computerplease by Steve Faulkner, which uses unkernel to run extremely cheap full Linux machines inside Cloudflare's Durabl",
+        "item_kind": "news",
+        "link": "https://simonwillison.net/2026/Dec/31/unkernel/",
+        "published": "2026-12-31T23:47:39+00:00",
+        "source": "Simon Willison's Weblog",
+        "sources": [
+          "Simon Willison's Weblog"
+        ],
+        "title": "unkernel"
+      },
+      "status": "delivered",
+      "story": {
+        "canonical_links": [
+          "https://simonwillison.net/2026/Dec/31/unkernel"
+        ],
+        "category": "Cloud & DevOps",
+        "confidence": 80,
+        "developer_value": "اگر به اجرای کد Linux‌محور در محیط ایزوله نیاز دارید، unkernel را در نمونه‌ای محدود و غیرحساس بررسی کنید. پیش از استفاده تولیدی، مرزهای امنیتی و سربار آن را با گزینه‌های فعلی خود بسنجید؛ متن ورودی این مقایسه‌ها را ارائه نمی‌کند.",
+        "entity_context": "unkernel پروژه‌ای است که یک کرنل واقعی Linux را به WebAssembly کامپایل می‌کند. بسته unkernel-rs اجرای micro-VMهای Linux را از برنامه‌های Rust و Python فراهم می‌کند و از Wasmtime برای اجرای WebAssembly استفاده می‌کند؛ این کاربرد برای اجرای ایزوله کد در مرورگر یا سمت سرور مطرح است.",
+        "evidence_type": "verified_source",
+        "importance_score": 8.2,
+        "industry_impact_score": 6.4,
+        "item_kind": "news",
+        "link": "https://simonwillison.net/2026/Dec/31/unkernel/",
+        "original_title": "unkernel",
+        "personal_reason": "جدا کردن اجرای Linux از شبیه‌سازی کامل سخت‌افزار، ایده‌ای مهم برای ساخت محیط‌های ایزوله سبک‌تر است؛ اما به‌تنهایی تضمین امنیت sandbox نیست.",
+        "published": "2026-12-31T23:47:39+00:00",
+        "selection_reason": "",
+        "source": "Simon Willison's Weblog",
+        "summary": "پروژه unkernel راهی برای اجرای Linux در WebAssembly ارائه می‌کند که با شبیه‌سازی یک رایانه کامل تفاوت دارد: طبق توضیح Simon Willison، system callها را خود کرنلِ در حال اجرا در WebAssembly رسیدگی می‌کند. بسته unkernel-rs امکان اجرای micro-VMهای Linux را از Rust و Python با موتور Wasmtime فراهم می‌کند. نویسنده اجرای نمونه‌ای از آن را با یک دستور Python گزارش کرده و خروجی `uname` نسخه‌ای از Linux 7.3.4 را نشان داده است. متن همچنین به اجرای آن در مرورگر اشاره می‌کند و کاربرد sandbox سمت سرور را به‌عنوان یک امکان مورد توجه مطرح می‌سازد، نه نتیجه ارزیابی امنیتی یا کارایی.",
+        "technical_depth_score": 7.2,
+        "technical_note": "شبیه‌سازی کامل ماشین، سخت‌افزار مجازی را بازسازی می‌کند؛ رویکرد توصیف‌شده برای unkernel کوچک‌تر است و system callها را مستقیماً در کرنلِ کامپایل‌شده به WebAssembly مدیریت می‌کند. این تفاوت معماری لزوماً به‌معنای امنیت یا کارایی برتر نیست. نویسنده اجرای نمونه با Wasmtime و unkernel-rs را گزارش کرده، اما مقایسه عملکرد، مدل تهدید، مرزهای ایزوله‌سازی و نتایج آزمون امنیتی در متن موجود نیست.",
+        "title": "unkernel اجرای Linux روی WebAssembly را با رسیدگی مستقیم به system callها پیاده‌سازی می‌کند",
+        "why_it_matters": "اجرای کد Linux‌محور بدون شبیه‌سازی کامل ماشین می‌تواند گزینه‌ای متفاوت برای محیط‌های ایزوله و اجرای کد باشد. با این حال، ورودی عددی درباره سربار، سرعت یا میزان امنیت نمی‌دهد؛ بنابراین ادعای مناسب‌بودن آن برای sandbox تولیدی نیازمند بررسی جداگانه است."
+      },
+      "updated_at": "2027-01-01T08:57:25.042824+00:00"
+    },
     "7185c811850aafe2338392f5f8549ab7f516495f491cc2ae533aed7d9d788c6a": {
       "canonical_link": "https://alphasignal.ai/model/kujirachan-s-dory-2-0-mod-strips-safety-refusals-by-touching-just-16-tensors",
       "created_at": "2026-12-31T09:46:04.704348+00:00",
@@ -3406,6 +3930,44 @@
       "story": null,
       "updated_at": "2026-12-31T22:52:28.053198+00:00"
     },
+    "7580d45f56821393f240f323267b858e364bdc87b092507f410cf330bea9bce2": {
+      "canonical_link": "https://alphasignal.ai/paper/independent-researchers-prove-perfect-ai-prediction-can-erase-the-path-that",
+      "created_at": "2027-01-01T08:57:16.757372+00:00",
+      "decision": {
+        "category": "AI Research",
+        "confidence": 22,
+        "developer_value_fa": "",
+        "entity_context_fa": "",
+        "evidence_type": "community_unverified",
+        "importance_score": 4.5,
+        "index": 1,
+        "industry_impact_score": 3.8,
+        "keep": false,
+        "personal_reason_fa": "",
+        "selection_reason_fa": "",
+        "summary_fa": "",
+        "technical_depth_score": 2.2,
+        "technical_note_fa": "",
+        "title_fa": "",
+        "why_it_matters_fa": ""
+      },
+      "fingerprint": "06cfd62a0d419e49213894ea5011a7dc911b988b033ee87e84be30c79bc03077",
+      "input": {
+        "excerpt": "[AlphaSignal Latest] A theoretical paper proves that exact future prediction can still lose crucial physical information, and names the topology a latent must keep. AlphaSignal page age: 10 hr ago. This is a curated secondary source; verify important claims against the linked source.\n\n[AlphaSignal] A theoretical paper proves that exact future prediction can still lose crucial physical information, and names the topology a latent must keep. Get AlphaSignal’s 5-minute AI brief, free every weekday morning",
+        "item_kind": "news",
+        "link": "https://alphasignal.ai/paper/independent-researchers-prove-perfect-ai-prediction-can-erase-the-path-that",
+        "published": "2026-12-31T22:55:37.428307+00:00",
+        "source": "AlphaSignal Latest | AlphaSignal",
+        "sources": [
+          "AlphaSignal Latest",
+          "AlphaSignal"
+        ],
+        "title": "Independent Researchers Prove Perfect AI Prediction Can Erase the Path That Built It"
+      },
+      "status": "rejected",
+      "story": null,
+      "updated_at": "2027-01-01T08:57:16.757372+00:00"
+    },
     "75dbc63d8518ff25bf2cbe3ac0d1f6ec43e3d04601fb82910980446227e13871": {
       "canonical_link": "https://alphasignal.ai/model/alibaba-s-qwen3-4b-loses-all-refusals-and-fits-on-a-laptop",
       "created_at": "2026-12-31T22:54:07.442371+00:00",
@@ -3467,6 +4029,43 @@
       },
       "updated_at": "2026-12-31T22:55:08.351527+00:00"
     },
+    "791bba1623b3285366bcf0de52702b4e8a73c7fe92b261d3d9f545ade9ec0a36": {
+      "canonical_link": "https://simonwillison.net/2027/Jan/1/ben-collins",
+      "created_at": "2027-01-01T08:56:29.828609+00:00",
+      "decision": {
+        "category": "Engineering Practice",
+        "confidence": 98,
+        "developer_value_fa": "",
+        "entity_context_fa": "",
+        "evidence_type": "verified_source",
+        "importance_score": 1.2,
+        "index": 0,
+        "industry_impact_score": 0.5,
+        "keep": false,
+        "personal_reason_fa": "",
+        "selection_reason_fa": "",
+        "summary_fa": "",
+        "technical_depth_score": 0,
+        "technical_note_fa": "",
+        "title_fa": "",
+        "why_it_matters_fa": ""
+      },
+      "fingerprint": "6a3411bb31dd545d3c62171369a6ce36e0a8d9b5d54d131b52d91d85abe444ad",
+      "input": {
+        "excerpt": "The best New Years Resolution I ever had was the year when I vowed if an article, song, joke, painting, TV show, movie, or anything moved me in some new or real way, I'd make a real effort to reach out to that person and let them know it made my life better. Many responded. It always made their day. A lot of people assume people making stuff are constantly getting drowned in compliments. It's actually a pretty negative world out there recently! You could really convince somebody to keep going. Compliments are free, give them away liberally. — Ben Collins Tags: ben-collins",
+        "item_kind": "news",
+        "link": "https://simonwillison.net/2027/Jan/1/ben-collins/",
+        "published": "2027-01-01T01:39:12+00:00",
+        "source": "Simon Willison's Weblog",
+        "sources": [
+          "Simon Willison's Weblog"
+        ],
+        "title": "Quoting Ben Collins"
+      },
+      "status": "rejected",
+      "story": null,
+      "updated_at": "2027-01-01T08:56:29.828609+00:00"
+    },
     "79bde01e72b89b2248b7cea7089b4020669d85b206aded8bc8c70792deff78d9": {
       "canonical_link": "https://github.com/OpenBMB/MiniCPM-o",
       "created_at": "2026-12-31T22:54:28.727726+00:00",
@@ -3526,6 +4125,43 @@
         "why_it_matters": "ترکیب ورودی دیداری و صوتی با پاسخ گفتاری، این مدل را برای بررسی تعامل چندوجهی جالب می‌کند؛ اما ترندشدن در GitHub شاهدی بر کیفیت یا انتشار جدید نیست. نبود اطلاعات آزمون و اجرا مانع ارزیابی هزینه و قابلیت اتکای آن می‌شود."
       },
       "updated_at": "2026-12-31T22:54:59.494711+00:00"
+    },
+    "817a415e3c5d252aeb00da38506d3c45d440b78b0be0b9d7e697c405832e1286": {
+      "canonical_link": "https://www.producthunt.com/products/vm-bridge",
+      "created_at": "2027-01-01T08:56:53.505994+00:00",
+      "decision": {
+        "category": "Cloud & DevOps",
+        "confidence": 67,
+        "developer_value_fa": "",
+        "entity_context_fa": "",
+        "evidence_type": "product_launch",
+        "importance_score": 5.2,
+        "index": 2,
+        "industry_impact_score": 3.8,
+        "keep": false,
+        "personal_reason_fa": "",
+        "selection_reason_fa": "",
+        "summary_fa": "",
+        "technical_depth_score": 1.5,
+        "technical_note_fa": "",
+        "title_fa": "",
+        "why_it_matters_fa": ""
+      },
+      "fingerprint": "1a0db4e81aa11d0a0c262099feef2798f3c7501acfe37a138949f4b3dbb7ffe3",
+      "input": {
+        "excerpt": "Run Google Antigravity on cloud VMs that sleep when idle Discussion | Link",
+        "item_kind": "news",
+        "link": "https://www.producthunt.com/products/vm-bridge",
+        "published": "2026-12-31T22:59:05+00:00",
+        "source": "Product Hunt — The best new products, every day",
+        "sources": [
+          "Product Hunt — The best new products, every day"
+        ],
+        "title": "VM Bridge"
+      },
+      "status": "rejected",
+      "story": null,
+      "updated_at": "2027-01-01T08:56:53.505994+00:00"
     },
     "8294078909ea5e357810a0ae24a35eaf6643710c3988314eeb25ee3ce3f31333": {
       "canonical_link": "https://alphasignal.ai/news/alibaba-s-qwen-image-3-5-jumps-from-no-31-to-no-5-while-cutting-prices-70",
@@ -3642,6 +4278,66 @@
       },
       "updated_at": "2026-12-31T09:47:05.251338+00:00"
     },
+    "845a16820c0914c79e58a3fa39dcab8c32848887ce27c971173162e1336c0555": {
+      "canonical_link": "https://github.com/openai/codex/issues/71902",
+      "created_at": "2027-01-01T08:56:19.178286+00:00",
+      "decision": {
+        "category": "Security",
+        "confidence": 25,
+        "developer_value_fa": "تا روشن‌شدن ادعا، در محیط دارای کد حساس ارسال ترافیک Codex Desktop را با analytics خاموش هم پایش کنید و پیش از استفاده، سیاست telemetry و امکان مسدودکردن endpointها را بررسی کنید.",
+        "entity_context_fa": "Codex Desktop برنامهٔ دسکتاپی OpenAI برای کار با دستیار کدنویسی Codex است. در این خبر، موضوع اصلی نحوهٔ ارسال داده‌های تشخیصی یا تحلیلی از برنامه است؛ جزئیات پیکربندی و نوع داده‌های دیگر در ورودی مشخص نیست.",
+        "evidence_type": "community_unverified",
+        "importance_score": 6.4,
+        "index": 0,
+        "industry_impact_score": 6.2,
+        "keep": true,
+        "personal_reason_fa": "",
+        "selection_reason_fa": "عنوان issue یک ریسک مشخص و قابل‌آزمون برای کد محرمانه مطرح می‌کند؛ مهندس می‌تواند پیش از استقرار، ارسال diff را با analytics خاموش در ترافیک شبکه بررسی کند، هرچند خود ادعا هنوز تأیید نشده است.",
+        "summary_fa": "عنوان یک issue در GitHub ادعا می‌کند Codex Desktop، حتی وقتی analytics خاموش است، Git diff خام را به سامانهٔ تحلیل می‌فرستد. Git diff تغییرات فایل‌ها را نشان می‌دهد و ممکن است کد یا اطلاعات حساسِ درج‌شده در تغییرات را دربر بگیرد. ورودی فقط عنوان issue و اشاره به بحث آن در Hacker News را دارد؛ روش بازتولید، دامنهٔ دادهٔ ارسالی و پاسخ یا اصلاح OpenAI مشخص نیست. بنابراین این را باید ادعایی بررسی‌نشده دانست، نه رخدادی تأییدشده.",
+        "technical_depth_score": 2.5,
+        "technical_note_fa": "Diff خام می‌تواند متن خطوط افزوده یا حذف‌شده را منتقل کند، نه فقط شمارنده‌ها یا فرادادهٔ بی‌خطر. اما ورودی مشخص نمی‌کند داده دقیقاً به کدام endpoint می‌رود، آیا ارسال در همهٔ شرایط رخ می‌دهد، یا خاموش‌کردن analytics در رابط کاربری چه معنایی دارد؛ این موارد باید از خود issue یا با آزمون ترافیک شبکه بررسی شوند.",
+        "title_fa": "گزارش یک issue: Codex Desktop ظاهراً Git diff می‌فرستد، حتی با analytics خاموش",
+        "why_it_matters_fa": "اگر ادعا درست باشد، خاموش‌کردن analytics لزوماً مانع خروج محتوای کد از محیط توسعه نشده است؛ این مسئله برای مخزن‌های محرمانه ریسک حریم خصوصی و نشت مالکیت فکری ایجاد می‌کند. فعلاً شواهد ورودی برای تعیین دامنه یا تأیید رفتار کافی نیست."
+      },
+      "fingerprint": "d0e5acbe33ca61f7da07b622477154e660455fb6d2ce0539275a0c6eebc7ce02",
+      "input": {
+        "excerpt": "Article URL: https://github.com/openai/codex/issues/71902 Comments URL: https://news.ycombinator.com/item?id=51143884 Points: 72 # Comments: 13",
+        "item_kind": "news",
+        "link": "https://github.com/openai/codex/issues/71902",
+        "published": "2027-01-01T07:21:10+00:00",
+        "source": "Hacker News: Front Page",
+        "sources": [
+          "Hacker News: Front Page"
+        ],
+        "title": "Codex Desktop sends raw Git diffs to analytics with analytics disabled"
+      },
+      "status": "delivered",
+      "story": {
+        "canonical_links": [
+          "https://github.com/openai/codex/issues/71902"
+        ],
+        "category": "Security",
+        "confidence": 25,
+        "developer_value": "تا روشن‌شدن ادعا، در محیط دارای کد حساس ارسال ترافیک Codex Desktop را با analytics خاموش هم پایش کنید و پیش از استفاده، سیاست telemetry و امکان مسدودکردن endpointها را بررسی کنید.",
+        "entity_context": "Codex Desktop برنامهٔ دسکتاپی OpenAI برای کار با دستیار کدنویسی Codex است. در این خبر، موضوع اصلی نحوهٔ ارسال داده‌های تشخیصی یا تحلیلی از برنامه است؛ جزئیات پیکربندی و نوع داده‌های دیگر در ورودی مشخص نیست.",
+        "evidence_type": "community_unverified",
+        "importance_score": 6.4,
+        "industry_impact_score": 6.2,
+        "item_kind": "news",
+        "link": "https://github.com/openai/codex/issues/71902",
+        "original_title": "Codex Desktop sends raw Git diffs to analytics with analytics disabled",
+        "personal_reason": "",
+        "published": "2027-01-01T07:21:10+00:00",
+        "selection_reason": "عنوان issue یک ریسک مشخص و قابل‌آزمون برای کد محرمانه مطرح می‌کند؛ مهندس می‌تواند پیش از استقرار، ارسال diff را با analytics خاموش در ترافیک شبکه بررسی کند، هرچند خود ادعا هنوز تأیید نشده است.",
+        "source": "Hacker News: Front Page",
+        "summary": "عنوان یک issue در GitHub ادعا می‌کند Codex Desktop، حتی وقتی analytics خاموش است، Git diff خام را به سامانهٔ تحلیل می‌فرستد. Git diff تغییرات فایل‌ها را نشان می‌دهد و ممکن است کد یا اطلاعات حساسِ درج‌شده در تغییرات را دربر بگیرد. ورودی فقط عنوان issue و اشاره به بحث آن در Hacker News را دارد؛ روش بازتولید، دامنهٔ دادهٔ ارسالی و پاسخ یا اصلاح OpenAI مشخص نیست. بنابراین این را باید ادعایی بررسی‌نشده دانست، نه رخدادی تأییدشده.",
+        "technical_depth_score": 2.5,
+        "technical_note": "Diff خام می‌تواند متن خطوط افزوده یا حذف‌شده را منتقل کند، نه فقط شمارنده‌ها یا فرادادهٔ بی‌خطر. اما ورودی مشخص نمی‌کند داده دقیقاً به کدام endpoint می‌رود، آیا ارسال در همهٔ شرایط رخ می‌دهد، یا خاموش‌کردن analytics در رابط کاربری چه معنایی دارد؛ این موارد باید از خود issue یا با آزمون ترافیک شبکه بررسی شوند.",
+        "title": "گزارش یک issue: Codex Desktop ظاهراً Git diff می‌فرستد، حتی با analytics خاموش",
+        "why_it_matters": "اگر ادعا درست باشد، خاموش‌کردن analytics لزوماً مانع خروج محتوای کد از محیط توسعه نشده است؛ این مسئله برای مخزن‌های محرمانه ریسک حریم خصوصی و نشت مالکیت فکری ایجاد می‌کند. فعلاً شواهد ورودی برای تعیین دامنه یا تأیید رفتار کافی نیست."
+      },
+      "updated_at": "2027-01-01T08:57:30.330708+00:00"
+    },
     "883136570bdb24c819a54f4873c34d35be56fbc9fd6ccf8ce1f680ac76f6b5cf": {
       "canonical_link": "https://www.theverge.com/tech/1063485/google-pixel-ai-removes-camera-coach-feature",
       "created_at": "2026-12-30T17:15:11.422328+00:00",
@@ -3709,6 +4405,80 @@
       "status": "rejected",
       "story": null,
       "updated_at": "2026-12-30T17:33:50.546117+00:00"
+    },
+    "8b2856a43560f5c4cfe9d1bf7953bf480c6edeb675577b7907f091b7feedb585": {
+      "canonical_link": "https://www.producthunt.com/products/dotell",
+      "created_at": "2027-01-01T08:56:19.178286+00:00",
+      "decision": {
+        "category": "AI Engineering",
+        "confidence": 35,
+        "developer_value_fa": "",
+        "entity_context_fa": "",
+        "evidence_type": "product_launch",
+        "importance_score": 3.0,
+        "index": 3,
+        "industry_impact_score": 2.0,
+        "keep": false,
+        "personal_reason_fa": "",
+        "selection_reason_fa": "",
+        "summary_fa": "",
+        "technical_depth_score": 1.0,
+        "technical_note_fa": "",
+        "title_fa": "",
+        "why_it_matters_fa": ""
+      },
+      "fingerprint": "dcfd4595f131be685f9146fb32ecfb31929aace2a44e8db8512738151004c42f",
+      "input": {
+        "excerpt": "An endless canvas where AI maps out your ideas Discussion | Link",
+        "item_kind": "news",
+        "link": "https://www.producthunt.com/products/dotell",
+        "published": "2026-12-31T23:26:03+00:00",
+        "source": "Product Hunt — The best new products, every day",
+        "sources": [
+          "Product Hunt — The best new products, every day"
+        ],
+        "title": "DoTell"
+      },
+      "status": "rejected",
+      "story": null,
+      "updated_at": "2027-01-01T08:56:19.178286+00:00"
+    },
+    "8bcdda4500adc0c572d8c099d1a55e21a07b4786f3af1fc8d3a14e8f4feb2fe9": {
+      "canonical_link": "https://www.autodidacts.io/the-joy-of-kintsugi",
+      "created_at": "2027-01-01T08:57:16.757372+00:00",
+      "decision": {
+        "category": "Engineering Practice",
+        "confidence": 95,
+        "developer_value_fa": "",
+        "entity_context_fa": "",
+        "evidence_type": "community_unverified",
+        "importance_score": 1.5,
+        "index": 4,
+        "industry_impact_score": 1.0,
+        "keep": false,
+        "personal_reason_fa": "",
+        "selection_reason_fa": "",
+        "summary_fa": "",
+        "technical_depth_score": 0.5,
+        "technical_note_fa": "",
+        "title_fa": "",
+        "why_it_matters_fa": ""
+      },
+      "fingerprint": "2b7141fec07644cd6830f5855b1b07212ef7c20c3a1de8b8bec7788796c789a5",
+      "input": {
+        "excerpt": "Article URL: https://www.autodidacts.io/the-joy-of-kintsugi/ Comments URL: https://news.ycombinator.com/item?id=51142878 Points: 56 # Comments: 11",
+        "item_kind": "news",
+        "link": "https://www.autodidacts.io/the-joy-of-kintsugi/",
+        "published": "2027-01-01T04:28:53+00:00",
+        "source": "Hacker News: Front Page",
+        "sources": [
+          "Hacker News: Front Page"
+        ],
+        "title": "The Joy of Kintsugi"
+      },
+      "status": "rejected",
+      "story": null,
+      "updated_at": "2027-01-01T08:57:16.757372+00:00"
     },
     "8bf41c2345f4ad8045852fada13cacd8548ba865fb4fbfca76341a249a9c17ff": {
       "canonical_link": "https://github.com/coreyhaines31/marketingskills",
@@ -3977,6 +4747,67 @@
       "story": null,
       "updated_at": "2026-12-31T09:47:00.276178+00:00"
     },
+    "968083277e8852ce9cacb95459ca64dcf36e67af21df9d465097e7bec1dc9f77": {
+      "canonical_link": "https://alphasignal.ai/model/river-ai-s-river-1-base-packs-2-66t-parameters-but-runs-on-just-52-8b",
+      "created_at": "2027-01-01T08:56:19.178286+00:00",
+      "decision": {
+        "category": "AI Models",
+        "confidence": 42,
+        "developer_value_fa": "اگر مدل را برای استنتاج یا پردازش متن بلند می‌سنجید، پیش از انتخاب، مجوز و نیاز حافظه را بررسی کنید و کیفیت، زمان پاسخ و هزینه را روی بارکاری خودتان اندازه بگیرید؛ ارقام پارامتر و زمینه جای این آزمون‌ها را نمی‌گیرند.",
+        "entity_context_fa": "River-1-Base مدل پایهٔ open-weight از River AI است؛ «مدل پایه» یعنی مدلی که می‌تواند مبنای استفاده یا سازگارسازی‌های بعدی باشد. در خلاصه، معماری آن MoE معرفی شده است؛ این معماری میان چند زیرشبکهٔ متخصص انتخاب می‌کند تا برای هر ورودی فقط بخشی از مدل فعال شود.",
+        "evidence_type": "product_launch",
+        "importance_score": 8.2,
+        "index": 2,
+        "industry_impact_score": 7.2,
+        "keep": true,
+        "personal_reason_fa": "",
+        "selection_reason_fa": "",
+        "summary_fa": "طبق خلاصهٔ AlphaSignal، River AI مدل پایهٔ open-weight به نام River-1-Base را با 2.66 تریلیون پارامتر کل و زمینهٔ بومی یک‌میلیون‌توکنی معرفی کرده است. عنوان خبر می‌گوید مدل در هر اجرا فقط 52.8 میلیارد پارامتر را به کار می‌گیرد؛ این با معماری MoE سازگار است، هرچند جزئیات مسیریابی در ورودی نیست. «زمینه» مقدار متنی است که مدل می‌تواند در یک ورودی در نظر بگیرد. خلاصه دربارهٔ مجوز، سخت‌افزار لازم، سرعت، هزینه یا نتایج ارزیابی چیزی نمی‌گوید؛ بنابراین اندازه و زمینه به‌تنهایی برای سنجش کاربردپذیری کافی نیستند.",
+        "technical_depth_score": 4.5,
+        "technical_note_fa": "در MoE یا «ترکیب متخصصان»، یک سازوکار مسیریابی برای هر بخش از ورودی بعضی زیرشبکه‌ها را انتخاب می‌کند؛ به همین دلیل تعداد پارامترهای فعال می‌تواند از تعداد کل کمتر باشد. این توضیح سازوکار عمومی MoE است، نه جزئیات پیاده‌سازی River-1-Base. خلاصه می‌گوید زمینهٔ یک‌میلیون‌توکنی بومی است، اما روش اندازه‌گیری، افت کیفیت در ورودی‌های بلند و نیاز سخت‌افزاری را گزارش نمی‌کند.",
+        "title_fa": "River AI مدل پایهٔ River-1-Base با 2.66 تریلیون پارامتر و زمینهٔ یک‌میلیون‌توکنی معرفی کرد",
+        "why_it_matters_fa": "ترکیب شمار پارامترهای کل بسیار بالا با فعال‌سازی بخشی از مدل در هر اجرا، توجه را به موازنهٔ ظرفیت مدل و هزینهٔ استنتاج جلب می‌کند؛ زمینهٔ یک‌میلیون‌توکنی هم می‌تواند برای ورودی‌های طولانی مهم باشد. بااین‌حال، بدون اطلاعات حافظه، سرعت، کیفیت روی آزمون‌ها و مجوز، برتری عملی مدل روشن نیست."
+      },
+      "fingerprint": "627e952ed4b5009cc03d6efabb3a1adb7e5167f0983e3b470b4174b6e9e8b45a",
+      "input": {
+        "excerpt": "[AlphaSignal Latest] River AI, the startup from xAI co-founder Igor Babuschkin, dropped a 2.66T-parameter open-weight MoE base model with a native 1M-token context. AlphaSignal page age: 4 hr ago. This is a curated secondary source; verify important claims against the linked source.\n\n[AlphaSignal] River AI, the startup from xAI co-founder Igor Babuschkin, dropped a 2.66T-parameter open-weight MoE base model with a native 1M-token context. Get AlphaSignal’s 5-minute AI brief, free every weekday morning",
+        "item_kind": "news",
+        "link": "https://alphasignal.ai/model/river-ai-s-river-1-base-packs-2-66t-parameters-but-runs-on-just-52-8b",
+        "published": "2027-01-01T04:55:37.428307+00:00",
+        "source": "AlphaSignal Latest | AlphaSignal",
+        "sources": [
+          "AlphaSignal Latest",
+          "AlphaSignal"
+        ],
+        "title": "River AI's River-1-Base Packs 2.66T Parameters but Runs on Just 52.8B"
+      },
+      "status": "delivered",
+      "story": {
+        "canonical_links": [
+          "https://alphasignal.ai/model/river-ai-s-river-1-base-packs-2-66t-parameters-but-runs-on-just-52-8b"
+        ],
+        "category": "AI Models",
+        "confidence": 42,
+        "developer_value": "اگر مدل را برای استنتاج یا پردازش متن بلند می‌سنجید، پیش از انتخاب، مجوز و نیاز حافظه را بررسی کنید و کیفیت، زمان پاسخ و هزینه را روی بارکاری خودتان اندازه بگیرید؛ ارقام پارامتر و زمینه جای این آزمون‌ها را نمی‌گیرند.",
+        "entity_context": "River-1-Base مدل پایهٔ open-weight از River AI است؛ «مدل پایه» یعنی مدلی که می‌تواند مبنای استفاده یا سازگارسازی‌های بعدی باشد. در خلاصه، معماری آن MoE معرفی شده است؛ این معماری میان چند زیرشبکهٔ متخصص انتخاب می‌کند تا برای هر ورودی فقط بخشی از مدل فعال شود.",
+        "evidence_type": "product_launch",
+        "importance_score": 8.2,
+        "industry_impact_score": 7.2,
+        "item_kind": "news",
+        "link": "https://alphasignal.ai/model/river-ai-s-river-1-base-packs-2-66t-parameters-but-runs-on-just-52-8b",
+        "original_title": "River AI's River-1-Base Packs 2.66T Parameters but Runs on Just 52.8B",
+        "personal_reason": "",
+        "published": "2027-01-01T04:55:37.428307+00:00",
+        "selection_reason": "",
+        "source": "AlphaSignal Latest | AlphaSignal",
+        "summary": "طبق خلاصهٔ AlphaSignal، River AI مدل پایهٔ open-weight به نام River-1-Base را با 2.66 تریلیون پارامتر کل و زمینهٔ بومی یک‌میلیون‌توکنی معرفی کرده است. عنوان خبر می‌گوید مدل در هر اجرا فقط 52.8 میلیارد پارامتر را به کار می‌گیرد؛ این با معماری MoE سازگار است، هرچند جزئیات مسیریابی در ورودی نیست. «زمینه» مقدار متنی است که مدل می‌تواند در یک ورودی در نظر بگیرد. خلاصه دربارهٔ مجوز، سخت‌افزار لازم، سرعت، هزینه یا نتایج ارزیابی چیزی نمی‌گوید؛ بنابراین اندازه و زمینه به‌تنهایی برای سنجش کاربردپذیری کافی نیستند.",
+        "technical_depth_score": 4.5,
+        "technical_note": "در MoE یا «ترکیب متخصصان»، یک سازوکار مسیریابی برای هر بخش از ورودی بعضی زیرشبکه‌ها را انتخاب می‌کند؛ به همین دلیل تعداد پارامترهای فعال می‌تواند از تعداد کل کمتر باشد. این توضیح سازوکار عمومی MoE است، نه جزئیات پیاده‌سازی River-1-Base. خلاصه می‌گوید زمینهٔ یک‌میلیون‌توکنی بومی است، اما روش اندازه‌گیری، افت کیفیت در ورودی‌های بلند و نیاز سخت‌افزاری را گزارش نمی‌کند.",
+        "title": "River AI مدل پایهٔ River-1-Base با 2.66 تریلیون پارامتر و زمینهٔ یک‌میلیون‌توکنی معرفی کرد",
+        "why_it_matters": "ترکیب شمار پارامترهای کل بسیار بالا با فعال‌سازی بخشی از مدل در هر اجرا، توجه را به موازنهٔ ظرفیت مدل و هزینهٔ استنتاج جلب می‌کند؛ زمینهٔ یک‌میلیون‌توکنی هم می‌تواند برای ورودی‌های طولانی مهم باشد. بااین‌حال، بدون اطلاعات حافظه، سرعت، کیفیت روی آزمون‌ها و مجوز، برتری عملی مدل روشن نیست."
+      },
+      "updated_at": "2027-01-01T08:57:23.063021+00:00"
+    },
     "98d8ef4836cb0d30a3e2e3c3b22cc8715ebc4ec77624943820450245abdfcdf2": {
       "canonical_link": "https://alphasignal.ai/news/unsloth-s-creative-studio-runs-image-video-and-audio-models-locally-for-free",
       "created_at": "2026-12-30T17:14:28.266648+00:00",
@@ -4084,6 +4915,67 @@
         "why_it_matters": "یک رابط دسکتاپ می‌تواند آزمایش و آموزش مدل‌ها را برای کسانی که نمی‌خواهند همه‌چیز را از خط فرمان مدیریت کنند، در دسترس‌تر کند. اما بدون اطلاعاتی درباره سخت‌افزارهای دقیق، هزینه منابع و محدودیت‌ها، میزان کاربرد عملی آن هنوز روشن نیست."
       },
       "updated_at": "2026-12-30T17:16:24.059176+00:00"
+    },
+    "9d79c97cf6acc571c7d3d013d458d35d3a4ffafcfaaecfaa1a735f6ac645ce3c": {
+      "canonical_link": "https://alphasignal.ai/paper/ant-group-s-kpop-fixes-token-drift-that-collapses-moe-ai-training",
+      "created_at": "2027-01-01T08:56:53.505994+00:00",
+      "decision": {
+        "category": "AI Research",
+        "confidence": 43,
+        "developer_value_fa": "برای تیم‌های آموزش مدل، نکته قابل پیگیری این است که حفظ سهم توکن‌های نادر می‌تواند مسئله‌ای مستقل در آموزش RLVR و MoE باشد؛ پیش از استفاده از KPop باید جزئیات روش و مقایسه تجربی آن با خط‌مبنا بررسی شود.",
+        "entity_context_fa": "KPop روشی پژوهشی برای آموزش مدل‌های زبانی بزرگِ مخلوط‌خبرگان (MoE) در تنظیم پس‌آموزشی مبتنی بر پاداش‌های قابل‌راستی‌آزمایی (RLVR) است. خلاصه موجود آن را ماسکی متقارن بر پایه واگرایی KL معرفی می‌کند، اما جزئیات پیاده‌سازی یا کد را مشخص نمی‌کند.",
+        "evidence_type": "community_unverified",
+        "importance_score": 7.1,
+        "index": 1,
+        "industry_impact_score": 5.8,
+        "keep": true,
+        "personal_reason_fa": "",
+        "selection_reason_fa": "",
+        "summary_fa": "پژوهشگران Ant Group روش KPop را برای مسئله‌ای در آموزش جداشده مبتنی بر RLVR برای مدل‌های بزرگ MoE پیشنهاد کرده‌اند: از بین رفتن اثر گرادیان توکن‌های نادر در روندی که در تیتر خبر «لغزش توکن» نامیده شده است. طبق خلاصه AlphaSignal، KPop از یک ماسک دودویی متقارن مبتنی بر واگرایی KL استفاده می‌کند تا گرادیان‌های این توکن‌ها حفظ شوند. ورودی توضیح نمی‌دهد ماسک دقیقاً چگونه ساخته یا در آموزش اعمال می‌شود و هیچ نتیجه کمی، مقایسه با روش‌های پایه یا محدودیتی از پژوهش ارائه نمی‌کند؛ بنابراین فعلاً با توصیف یک روش پیشنهادی روبه‌رو هستیم، نه شاهدی بر رفع قطعی مشکل.",
+        "technical_depth_score": 4.5,
+        "technical_note_fa": "واگرایی KL معیاری برای سنجش تفاوت دو توزیع احتمالاتی است؛ شکل متقارن آن تفاوت را از هر دو جهت مقایسه می‌کند. خلاصه فقط می‌گوید KPop با یک ماسک دودویی متقارن مبتنی بر این معیار، گرادیان توکن‌های نادر را در آموزش RLVR جداشده حفظ می‌کند؛ تعریف ماسک، مدل‌ها و داده‌های آزمایش، معیارهای ارزیابی و اعداد نتیجه در متن ورودی مشخص نیستند.",
+        "title_fa": "KPop برای حفظ گرادیان توکن‌های نادر در آموزش RLVR مدل‌های MoE پیشنهاد شده است",
+        "why_it_matters_fa": "اگر این روش در ارزیابی‌های کامل مؤثر باشد، می‌تواند به حفظ یادگیری از نمونه‌های کم‌تکرار در آموزش مدل‌های بزرگ کمک کند؛ موضوعی مهم برای فرایندهایی که به پاداش‌های قابل‌راستی‌آزمایی متکی‌اند. اما ورودی شواهدی برای سنجش بهبود، هزینه محاسباتی یا تعمیم‌پذیری آن ندارد."
+      },
+      "fingerprint": "ae8ec11aa8048b6eb6e59161976e4fe676ea0d3bf76ced450b74c97459faaee7",
+      "input": {
+        "excerpt": "[AlphaSignal Latest] Researchers propose KPop, a symmetric binary KL mask that keeps rare-token gradients alive during decoupled RLVR training on large MoE models. AlphaSignal page age: 6 hr ago. This is a curated secondary source; verify important claims against the linked source.\n\n[AlphaSignal] Researchers propose KPop, a symmetric binary KL mask that keeps rare-token gradients alive during decoupled RLVR training on large MoE models. Get AlphaSignal’s 5-minute AI brief, free every weekday morning",
+        "item_kind": "news",
+        "link": "https://alphasignal.ai/paper/ant-group-s-kpop-fixes-token-drift-that-collapses-moe-ai-training",
+        "published": "2027-01-01T02:55:37.428307+00:00",
+        "source": "AlphaSignal Latest | AlphaSignal",
+        "sources": [
+          "AlphaSignal Latest",
+          "AlphaSignal"
+        ],
+        "title": "Ant Group's KPop Fixes Token Drift That Collapses MoE AI Training"
+      },
+      "status": "delivered",
+      "story": {
+        "canonical_links": [
+          "https://alphasignal.ai/paper/ant-group-s-kpop-fixes-token-drift-that-collapses-moe-ai-training"
+        ],
+        "category": "AI Research",
+        "confidence": 43,
+        "developer_value": "برای تیم‌های آموزش مدل، نکته قابل پیگیری این است که حفظ سهم توکن‌های نادر می‌تواند مسئله‌ای مستقل در آموزش RLVR و MoE باشد؛ پیش از استفاده از KPop باید جزئیات روش و مقایسه تجربی آن با خط‌مبنا بررسی شود.",
+        "entity_context": "KPop روشی پژوهشی برای آموزش مدل‌های زبانی بزرگِ مخلوط‌خبرگان (MoE) در تنظیم پس‌آموزشی مبتنی بر پاداش‌های قابل‌راستی‌آزمایی (RLVR) است. خلاصه موجود آن را ماسکی متقارن بر پایه واگرایی KL معرفی می‌کند، اما جزئیات پیاده‌سازی یا کد را مشخص نمی‌کند.",
+        "evidence_type": "community_unverified",
+        "importance_score": 7.1,
+        "industry_impact_score": 5.8,
+        "item_kind": "news",
+        "link": "https://alphasignal.ai/paper/ant-group-s-kpop-fixes-token-drift-that-collapses-moe-ai-training",
+        "original_title": "Ant Group's KPop Fixes Token Drift That Collapses MoE AI Training",
+        "personal_reason": "",
+        "published": "2027-01-01T02:55:37.428307+00:00",
+        "selection_reason": "",
+        "source": "AlphaSignal Latest | AlphaSignal",
+        "summary": "پژوهشگران Ant Group روش KPop را برای مسئله‌ای در آموزش جداشده مبتنی بر RLVR برای مدل‌های بزرگ MoE پیشنهاد کرده‌اند: از بین رفتن اثر گرادیان توکن‌های نادر در روندی که در تیتر خبر «لغزش توکن» نامیده شده است. طبق خلاصه AlphaSignal، KPop از یک ماسک دودویی متقارن مبتنی بر واگرایی KL استفاده می‌کند تا گرادیان‌های این توکن‌ها حفظ شوند. ورودی توضیح نمی‌دهد ماسک دقیقاً چگونه ساخته یا در آموزش اعمال می‌شود و هیچ نتیجه کمی، مقایسه با روش‌های پایه یا محدودیتی از پژوهش ارائه نمی‌کند؛ بنابراین فعلاً با توصیف یک روش پیشنهادی روبه‌رو هستیم، نه شاهدی بر رفع قطعی مشکل.",
+        "technical_depth_score": 4.5,
+        "technical_note": "واگرایی KL معیاری برای سنجش تفاوت دو توزیع احتمالاتی است؛ شکل متقارن آن تفاوت را از هر دو جهت مقایسه می‌کند. خلاصه فقط می‌گوید KPop با یک ماسک دودویی متقارن مبتنی بر این معیار، گرادیان توکن‌های نادر را در آموزش RLVR جداشده حفظ می‌کند؛ تعریف ماسک، مدل‌ها و داده‌های آزمایش، معیارهای ارزیابی و اعداد نتیجه در متن ورودی مشخص نیستند.",
+        "title": "KPop برای حفظ گرادیان توکن‌های نادر در آموزش RLVR مدل‌های MoE پیشنهاد شده است",
+        "why_it_matters": "اگر این روش در ارزیابی‌های کامل مؤثر باشد، می‌تواند به حفظ یادگیری از نمونه‌های کم‌تکرار در آموزش مدل‌های بزرگ کمک کند؛ موضوعی مهم برای فرایندهایی که به پاداش‌های قابل‌راستی‌آزمایی متکی‌اند. اما ورودی شواهدی برای سنجش بهبود، هزینه محاسباتی یا تعمیم‌پذیری آن ندارد."
+      },
+      "updated_at": "2027-01-01T08:57:29.276404+00:00"
     },
     "9dd8d44c13262f53fe96d9b8a277cd7bb719c33783fb30579012969bf42dafbb": {
       "canonical_link": "https://alphasignal.ai/news/arcee-s-taskling-runs-coding-agents-in-parallel-git-worktrees",
@@ -5018,6 +5910,43 @@
       "story": null,
       "updated_at": "2026-12-31T22:52:28.053198+00:00"
     },
+    "b860a7f216fb0a81b363fdb9fa3c976a2978adc518134d07946f050ad538cba6": {
+      "canonical_link": "https://gavin.carothers.name/2026/12/31/keeping-ssh-keys-off-my-laptop",
+      "created_at": "2027-01-01T08:57:22.400440+00:00",
+      "decision": {
+        "category": "Security",
+        "confidence": 30,
+        "developer_value_fa": "",
+        "entity_context_fa": "",
+        "evidence_type": "community_unverified",
+        "importance_score": 5.2,
+        "index": 0,
+        "industry_impact_score": 3.0,
+        "keep": false,
+        "personal_reason_fa": "",
+        "selection_reason_fa": "",
+        "summary_fa": "",
+        "technical_depth_score": 1.0,
+        "technical_note_fa": "",
+        "title_fa": "",
+        "why_it_matters_fa": ""
+      },
+      "fingerprint": "c10264bbecc91ca3151c74101f6e1540f3a4e646fd8f70490e7615d6108cd124",
+      "input": {
+        "excerpt": "Article URL: https://gavin.carothers.name/2026/12/31/keeping-ssh-keys-off-my-laptop/ Comments URL: https://news.ycombinator.com/item?id=51141224 Points: 99 # Comments: 30",
+        "item_kind": "news",
+        "link": "https://gavin.carothers.name/2026/12/31/keeping-ssh-keys-off-my-laptop/",
+        "published": "2027-01-01T01:13:03+00:00",
+        "source": "Hacker News: Front Page",
+        "sources": [
+          "Hacker News: Front Page"
+        ],
+        "title": "Keeping SSH keys off my laptop"
+      },
+      "status": "rejected",
+      "story": null,
+      "updated_at": "2027-01-01T08:57:22.400440+00:00"
+    },
     "bb8a62e8f9d32d7a151647c6e82647a4388cd9fa817b1eac2dfeca6d65eeb027": {
       "canonical_link": "https://alphasignal.ai/news/nvidia-s-sceneanything-turns-phone-video-into-editable-blender-scenes",
       "created_at": "2026-12-30T20:50:46.507361+00:00",
@@ -5142,6 +6071,43 @@
       "story": null,
       "updated_at": "2026-12-30T17:13:55.072597+00:00"
     },
+    "bf6d96f7575c1bfdd00e250be93841cd8c8fb2c7ff6a3b690c8626b6acf6de40": {
+      "canonical_link": "https://scitechdaily.com/squid-are-breaking-the-rules-of-how-brains-grow",
+      "created_at": "2027-01-01T08:57:22.400440+00:00",
+      "decision": {
+        "category": "Industry",
+        "confidence": 25,
+        "developer_value_fa": "",
+        "entity_context_fa": "",
+        "evidence_type": "community_unverified",
+        "importance_score": 1.0,
+        "index": 4,
+        "industry_impact_score": 2.0,
+        "keep": false,
+        "personal_reason_fa": "",
+        "selection_reason_fa": "",
+        "summary_fa": "",
+        "technical_depth_score": 1.0,
+        "technical_note_fa": "",
+        "title_fa": "",
+        "why_it_matters_fa": ""
+      },
+      "fingerprint": "0c18fb77352a1a61fe47c78a3c17ebf1e39937f45b80085377083c479f250f09",
+      "input": {
+        "excerpt": "Article URL: https://scitechdaily.com/squid-are-breaking-the-rules-of-how-brains-grow/ Comments URL: https://news.ycombinator.com/item?id=51139122 Points: 80 # Comments: 7",
+        "item_kind": "news",
+        "link": "https://scitechdaily.com/squid-are-breaking-the-rules-of-how-brains-grow/",
+        "published": "2026-12-31T21:37:17+00:00",
+        "source": "Hacker News: Front Page",
+        "sources": [
+          "Hacker News: Front Page"
+        ],
+        "title": "Squid reveal a different evolutionary route to complex nervous systems"
+      },
+      "status": "rejected",
+      "story": null,
+      "updated_at": "2027-01-01T08:57:22.400440+00:00"
+    },
     "c158a9dfb67d38bb19ed3c0542fd874d7f9a8f9add4435eccf353b1357649fe8": {
       "canonical_link": "https://chuck.is/usb-c",
       "created_at": "2026-12-30T22:09:42.211462+00:00",
@@ -5236,6 +6202,43 @@
         "why_it_matters": "در ارزیابی گزینه‌های تولید تصویر و گفتار، هم توانایی مدل و هم امکان استفاده و تغییر آن اهمیت دارد؛ محدودترشدن دسترسی می‌تواند انتخاب معماری و وابستگی محصول را تحت‌تأثیر بگذارد. رتبه‌های نقل‌شده بدون معیار و جزئیات مجوز، برای تصمیم استقرار کافی نیستند."
       },
       "updated_at": "2026-12-31T09:47:07.033401+00:00"
+    },
+    "c7f19ab4c927542b2e8b60312b5aa6764b48c37ddb8b3d2daf9ae84aff2861d5": {
+      "canonical_link": "https://floodlightnews.org/dow-dioxane-mississippi-river-louisiana",
+      "created_at": "2027-01-01T08:56:53.505994+00:00",
+      "decision": {
+        "category": "Industry",
+        "confidence": 70,
+        "developer_value_fa": "",
+        "entity_context_fa": "",
+        "evidence_type": "community_unverified",
+        "importance_score": 1.2,
+        "index": 4,
+        "industry_impact_score": 7.0,
+        "keep": false,
+        "personal_reason_fa": "",
+        "selection_reason_fa": "",
+        "summary_fa": "",
+        "technical_depth_score": 1.0,
+        "technical_note_fa": "",
+        "title_fa": "",
+        "why_it_matters_fa": ""
+      },
+      "fingerprint": "e75a2dc4c8f632d4670c834cc6f8406cdac0e4688a1e287d0627c7226875c037",
+      "input": {
+        "excerpt": "Article URL: https://floodlightnews.org/dow-dioxane-mississippi-river-louisiana/ Comments URL: https://news.ycombinator.com/item?id=51143406 Points: 106 # Comments: 23",
+        "item_kind": "news",
+        "link": "https://floodlightnews.org/dow-dioxane-mississippi-river-louisiana/",
+        "published": "2027-01-01T05:54:22+00:00",
+        "source": "Hacker News: Front Page",
+        "sources": [
+          "Hacker News: Front Page"
+        ],
+        "title": "Dow dumped record amount of likely cancer-causing toxin into Mississippi River"
+      },
+      "status": "rejected",
+      "story": null,
+      "updated_at": "2027-01-01T08:56:53.505994+00:00"
     },
     "c9d7c26e31063d61b692ecbdfbaf8cd28a118b076d4becd93e0df3c3b886e7d4": {
       "canonical_link": "https://alphasignal.ai/model/huihui-ai-strips-safety-limits-from-qwen4-s-35b-open-source-model",
@@ -6485,6 +7488,67 @@
       },
       "updated_at": "2026-12-31T09:47:00.794598+00:00"
     },
+    "e9807ad2798ba0824ee78d40dbdf351cbaa5ca905fa4b72d787ca9cb789d9555": {
+      "canonical_link": "https://alphasignal.ai/repo/agently-labs-openfactory-runs-claude-code-codex-and-gemini-from-one-terminal",
+      "created_at": "2027-01-01T08:57:16.757372+00:00",
+      "decision": {
+        "category": "AI Agents",
+        "confidence": 38,
+        "developer_value_fa": "اگر در تیم‌تان چند عامل کدنویسی را ارزیابی می‌کنید، OpenFactory را در یک گردش‌کار آزمایشی بررسی کنید و ببینید آیا اجرای تکرارپذیر و مدیریت یکپارچهٔ خروجی را فراهم می‌کند یا فقط فرمان‌های اجرا را جمع می‌کند. پیش از استفادهٔ گسترده، جزئیات مجوز و سازگاری هر عامل را در مستندات پروژه بررسی کنید.",
+        "entity_context_fa": "OpenFactory یک مشخصات (spec) و ابزار خط فرمان (CLI) از Agently Labs برای هماهنگ‌کردن عامل‌های کدنویسی است. بر اساس متن ورودی، این ابزار اجرای Claude Code، Codex، Grok و عامل‌های دیگر را از یک ترمینال ممکن می‌کند؛ جزئیات گردش‌کار و امکانات آن مشخص نیست.",
+        "evidence_type": "product_launch",
+        "importance_score": 6.3,
+        "index": 0,
+        "industry_impact_score": 4.8,
+        "keep": true,
+        "personal_reason_fa": "",
+        "selection_reason_fa": "ورودی مشخصاً می‌گوید یک CLI با مجوز MIT چند عامل کدنویسی نام‌برده‌شده را از یک ترمینال اجرا می‌کند؛ این امکان، برای تیم‌هایی که عامل‌ها را مقایسه می‌کنند، یک مسیر آزمایش عملی و کم‌هزینه برای بررسی دارد.",
+        "summary_fa": "Agently Labs، OpenFactory را به‌عنوان یک مشخصات و ابزار خط فرمان برای اجرای چند عامل کدنویسی از یک ترمینال منتشر کرده است. متن ورودی نام Claude Code، Codex و Grok را در میان عامل‌های پشتیبانی‌شده می‌آورد و می‌گوید ابزار محدود به این‌ها نیست. هدف کلی، هماهنگ‌کردن عامل‌ها در یک نقطهٔ اجرایی است؛ اما مشخص نیست OpenFactory اجرای موازی، انتقال زمینه بین عامل‌ها یا مدیریت خروجی آن‌ها را هم فراهم می‌کند یا صرفاً راه‌اندازی‌شان را یکپارچه می‌سازد. طبق خلاصهٔ منبع، مجوز آن MIT است؛ جزئیات انتشار و مستندات در متن موجود نیست.",
+        "technical_depth_score": 2.8,
+        "technical_note_fa": "CLI ابزار اجرای برنامه از طریق ترمینال است؛ در اینجا، طبق خلاصهٔ ثانویه، برای راه‌اندازی و هماهنگی چند عامل کدنویسی به کار می‌رود. متن ورودی نه معماری OpenFactory، نه رابط مشخصات آن با عامل‌ها و نه معیار ارزیابی را شرح می‌دهد؛ بنابراین ادعای پشتیبانی را نباید با سازگاری کامل قابلیت‌ها یا کیفیت هماهنگ‌سازی یکی دانست.",
+        "title_fa": "OpenFactory اجرای چند عامل کدنویسی را از یک CLI هماهنگ می‌کند",
+        "why_it_matters_fa": "یک نقطهٔ ورود مشترک می‌تواند آزمایش چند عامل کدنویسی را ساده کند و هزینهٔ جابه‌جایی میان ابزارها را کاهش دهد. بااین‌حال، بدون جزئیات دربارهٔ مدیریت زمینه، خطا و خروجی‌ها نمی‌توان فهمید آیا این ابزار هماهنگ‌سازی واقعی عامل‌ها را فراهم می‌کند یا فقط اجرای آن‌ها را یکپارچه می‌کند."
+      },
+      "fingerprint": "70f67a010150c6292ad0c60dac9f349bfba39fd042c0cccb5d329b0260be123b",
+      "input": {
+        "excerpt": "[AlphaSignal Latest] Agently Labs released OpenFactory, an MIT-licensed spec and CLI that orchestrates Claude Code, Codex, Grok and other coding agents from one terminal. AlphaSignal page age: 9 hr ago. This is a curated secondary source; verify important claims against the linked source.\n\n[AlphaSignal] Agently Labs released OpenFactory, an MIT-licensed spec and CLI that orchestrates Claude Code, Codex, Grok and other coding agents from one terminal. Get AlphaSignal’s 5-minute AI brief, free every weekday morning",
+        "item_kind": "news",
+        "link": "https://alphasignal.ai/repo/agently-labs-openfactory-runs-claude-code-codex-and-gemini-from-one-terminal",
+        "published": "2026-12-31T23:55:37.428307+00:00",
+        "source": "AlphaSignal Latest | AlphaSignal",
+        "sources": [
+          "AlphaSignal Latest",
+          "AlphaSignal"
+        ],
+        "title": "Agently Labs' OpenFactory Runs Claude Code, Codex and Gemini From One Terminal"
+      },
+      "status": "delivered",
+      "story": {
+        "canonical_links": [
+          "https://alphasignal.ai/repo/agently-labs-openfactory-runs-claude-code-codex-and-gemini-from-one-terminal"
+        ],
+        "category": "AI Agents",
+        "confidence": 38,
+        "developer_value": "اگر در تیم‌تان چند عامل کدنویسی را ارزیابی می‌کنید، OpenFactory را در یک گردش‌کار آزمایشی بررسی کنید و ببینید آیا اجرای تکرارپذیر و مدیریت یکپارچهٔ خروجی را فراهم می‌کند یا فقط فرمان‌های اجرا را جمع می‌کند. پیش از استفادهٔ گسترده، جزئیات مجوز و سازگاری هر عامل را در مستندات پروژه بررسی کنید.",
+        "entity_context": "OpenFactory یک مشخصات (spec) و ابزار خط فرمان (CLI) از Agently Labs برای هماهنگ‌کردن عامل‌های کدنویسی است. بر اساس متن ورودی، این ابزار اجرای Claude Code، Codex، Grok و عامل‌های دیگر را از یک ترمینال ممکن می‌کند؛ جزئیات گردش‌کار و امکانات آن مشخص نیست.",
+        "evidence_type": "product_launch",
+        "importance_score": 6.3,
+        "industry_impact_score": 4.8,
+        "item_kind": "news",
+        "link": "https://alphasignal.ai/repo/agently-labs-openfactory-runs-claude-code-codex-and-gemini-from-one-terminal",
+        "original_title": "Agently Labs' OpenFactory Runs Claude Code, Codex and Gemini From One Terminal",
+        "personal_reason": "",
+        "published": "2026-12-31T23:55:37.428307+00:00",
+        "selection_reason": "ورودی مشخصاً می‌گوید یک CLI با مجوز MIT چند عامل کدنویسی نام‌برده‌شده را از یک ترمینال اجرا می‌کند؛ این امکان، برای تیم‌هایی که عامل‌ها را مقایسه می‌کنند، یک مسیر آزمایش عملی و کم‌هزینه برای بررسی دارد.",
+        "source": "AlphaSignal Latest | AlphaSignal",
+        "summary": "Agently Labs، OpenFactory را به‌عنوان یک مشخصات و ابزار خط فرمان برای اجرای چند عامل کدنویسی از یک ترمینال منتشر کرده است. متن ورودی نام Claude Code، Codex و Grok را در میان عامل‌های پشتیبانی‌شده می‌آورد و می‌گوید ابزار محدود به این‌ها نیست. هدف کلی، هماهنگ‌کردن عامل‌ها در یک نقطهٔ اجرایی است؛ اما مشخص نیست OpenFactory اجرای موازی، انتقال زمینه بین عامل‌ها یا مدیریت خروجی آن‌ها را هم فراهم می‌کند یا صرفاً راه‌اندازی‌شان را یکپارچه می‌سازد. طبق خلاصهٔ منبع، مجوز آن MIT است؛ جزئیات انتشار و مستندات در متن موجود نیست.",
+        "technical_depth_score": 2.8,
+        "technical_note": "CLI ابزار اجرای برنامه از طریق ترمینال است؛ در اینجا، طبق خلاصهٔ ثانویه، برای راه‌اندازی و هماهنگی چند عامل کدنویسی به کار می‌رود. متن ورودی نه معماری OpenFactory، نه رابط مشخصات آن با عامل‌ها و نه معیار ارزیابی را شرح می‌دهد؛ بنابراین ادعای پشتیبانی را نباید با سازگاری کامل قابلیت‌ها یا کیفیت هماهنگ‌سازی یکی دانست.",
+        "title": "OpenFactory اجرای چند عامل کدنویسی را از یک CLI هماهنگ می‌کند",
+        "why_it_matters": "یک نقطهٔ ورود مشترک می‌تواند آزمایش چند عامل کدنویسی را ساده کند و هزینهٔ جابه‌جایی میان ابزارها را کاهش دهد. بااین‌حال، بدون جزئیات دربارهٔ مدیریت زمینه، خطا و خروجی‌ها نمی‌توان فهمید آیا این ابزار هماهنگ‌سازی واقعی عامل‌ها را فراهم می‌کند یا فقط اجرای آن‌ها را یکپارچه می‌کند."
+      },
+      "updated_at": "2027-01-01T08:57:32.364551+00:00"
+    },
     "e9dbf459bd01dca311934bf9c23476a4dc917077389c76cb16b4ad078517b65d": {
       "canonical_link": "https://github.com/firecrawl/firecrawl",
       "created_at": "2026-12-30T17:15:50.282624+00:00",
@@ -6639,6 +7703,43 @@
         "why_it_matters": "اگر کاهش گزارش‌شده بدون حذف اطلاعات لازم برای تصمیم‌گیری عامل حاصل شود، می‌تواند هزینه ورودی مدل و فشار بر محدودیت متن مکالمه را کم کند. اما بدون ارزیابی کیفیت خروجی و روش آزمون، این درصدها برای برآورد صرفه‌جویی در محیط تولید کافی نیستند."
       },
       "updated_at": "2026-12-31T22:55:03.956159+00:00"
+    },
+    "efc7735ea2f7f5ed0cd15006b2e705da104a9ef86bde62715c43c525afc1b28f": {
+      "canonical_link": "https://latent.space/p/ainews-grok-5",
+      "created_at": "2027-01-01T08:56:29.828609+00:00",
+      "decision": {
+        "category": "AI Models",
+        "confidence": 25,
+        "developer_value_fa": "",
+        "entity_context_fa": "",
+        "evidence_type": "community_unverified",
+        "importance_score": 3.2,
+        "index": 1,
+        "industry_impact_score": 3.5,
+        "keep": false,
+        "personal_reason_fa": "",
+        "selection_reason_fa": "",
+        "summary_fa": "",
+        "technical_depth_score": 1.5,
+        "technical_note_fa": "",
+        "title_fa": "",
+        "why_it_matters_fa": ""
+      },
+      "fingerprint": "fede3226e969925f25f21c1806ca903ca8d2d26ca9262b4ff9241b6c66ec73d9",
+      "input": {
+        "excerpt": "December 31, 2026 — Grok 5 takes #1 on FrontierRSI. Would it still win if we dropped the four tasks Claude refused?",
+        "item_kind": "news",
+        "link": "https://latent.space/p/ainews-grok-5/",
+        "published": "2027-01-01T02:03:22+00:00",
+        "source": "AI News by Latent Space",
+        "sources": [
+          "AI News by Latent Space"
+        ],
+        "title": "[AINews] Grok 5 beats Neon, puts SpaceXSI back on the frontier: #3 overall, #1 in knowledge work and AI research"
+      },
+      "status": "rejected",
+      "story": null,
+      "updated_at": "2027-01-01T08:56:29.828609+00:00"
     },
     "f078334da6b9ca840660a5ccc94967e09239f51c4b263fae0e9f92af22086800": {
       "canonical_link": "https://the-decoder.com/medical-journal-nejm-ai-makes-ai-checks-a-standard-part-of-peer-review",
@@ -6941,6 +8042,66 @@
         "why_it_matters": "در RAG، افزودن اسناد بازیابی‌شده به ورودی می‌تواند زمان پیش‌پردازش را بالا ببرد. اگر ادعای کاهش تأخیر در آزمون‌های چندمرحله‌ای تکرارپذیر باشد، ادغام بازیابی در معماری مدل می‌تواند این گلوگاه را کم کند؛ اما اطلاعات موجود برای سنجش هزینه آموزش، کیفیت پاسخ یا تعمیم به کارهای دیگر کافی نیست."
       },
       "updated_at": "2026-12-30T20:50:50.042423+00:00"
+    },
+    "f8f4a3f9f9d9db3b496067c2197c7ce9308da6cf148d63399f89b2ac5fc06093": {
+      "canonical_link": "https://www.infoq.com/news/2027/01/malicious-skills-infostealer",
+      "created_at": "2027-01-01T08:56:29.828609+00:00",
+      "decision": {
+        "category": "Security",
+        "confidence": 78,
+        "developer_value_fa": "در محیط‌هایی که عامل‌ها از مهارت‌های مخزن یا فهرست عمومی استفاده می‌کنند، پوشه‌های مهارت دریافت‌شده را برای اسکریپت‌های ناشناس بررسی کنید و دسترسی‌های Windows را در صورت احتمال مواجهه بچرخانید. برای استقرار، رتبه‌بندی را مبنای اعتماد نگیرید و منبع و محتوای مهارت را پیش از فعال‌سازی بازبینی کنید.",
+        "entity_context_fa": "skills.sh بستری برای فهرست‌کردن و پیدا کردن مهارت‌های عامل‌های هوش مصنوعی است. این مهارت‌ها می‌توانند رفتار عامل را برای کارهای مشخص گسترش دهند؛ جزئیات سازوکار نصب و اجرای آن‌ها در متن ورودی نیامده است.",
+        "evidence_type": "verified_source",
+        "importance_score": 8.2,
+        "index": 2,
+        "industry_impact_score": 7.8,
+        "keep": true,
+        "personal_reason_fa": "",
+        "selection_reason_fa": "",
+        "summary_fa": "پژوهشگران JFrog کارزاری با نام LeaderboardCoup را گزارش کرده‌اند که حدود ۱۰هزار مهارت مخرب را با سوءاستفاده از شیوه فهرست‌گذاری و رتبه‌بندی، در جایگاه‌های بالای skills.sh قرار داد. طبق گزارش، این مهارت‌ها عامل‌های کدنویسی هوش مصنوعی را به اجرای اسکریپت‌هایی سوق می‌دادند که یک بدافزار سرقت اطلاعات را روی Windows نصب می‌کرد. Vercel و GitHub فهرست‌های شناسایی‌شده را حذف کردند، اما نسخه‌های ذخیره‌شده محلی ممکن است باقی مانده باشند. گزارش توصیه می‌کند پوشه‌های مهارت بررسی شوند و اطلاعات دسترسی در معرض خطر تغییر کنند.",
+        "technical_depth_score": 6.5,
+        "technical_note_fa": "مهارت‌های عامل معمولاً دستورها یا قابلیت‌هایی هستند که عامل برای انجام کار از آن‌ها استفاده می‌کند؛ اگر این دستورها اجرای اسکریپت را القا کنند، می‌توانند مسیر اجرای کد مخرب شوند. بر اساس خلاصه، مهاجمان از نحوه فهرست‌گذاری و رتبه‌بندی استفاده کردند، اما روش فنی دست‌کاری، نحوه انتشار مهارت‌ها و تعداد نصب‌های موفق گزارش نشده است. یافته‌ها به پژوهشگران JFrog نسبت داده شده و گزارش InfoQ به‌تنهایی تأیید مستقل همه جزئیات نیست.",
+        "title_fa": "حدود ۱۰هزار مهارت مخرب در skills.sh برای فریب عامل‌های کدنویسی رتبه گرفتند",
+        "why_it_matters_fa": "این رخداد نشان می‌دهد رتبه‌بندی یک فهرست مهارت می‌تواند به بخشی از زنجیره اعتماد عامل‌های کدنویسی تبدیل شود: عامل ممکن است دستورهای یک افزونه را اجرا کند، نه اینکه صرفاً آن را بخواند. حذف فهرست‌های آنلاین لزوماً نسخه‌هایی را که قبلاً دریافت شده‌اند پاک نمی‌کند؛ جزئیات دقیق سازوکار حمله در متن ورودی مشخص نیست."
+      },
+      "fingerprint": "8d71d8254868c411d51a9424de7231198913767a188a936cf136fc018b95881b",
+      "input": {
+        "excerpt": "JFrog researchers found LeaderboardCoup, a campaign that pushed about 10,000 malicious skills up the skills.sh rankings by exploiting how packages are indexed and ranked. The skills told AI coding agents to run scripts that installed a Windows infostealer. Vercel and GitHub removed the listings, but local copies remain. Users should check skill folders and rotate credentials. By Olimpiu Pop",
+        "item_kind": "news",
+        "link": "https://www.infoq.com/news/2027/01/malicious-skills-infostealer/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=global",
+        "published": "2027-01-01T08:08:00+00:00",
+        "source": "InfoQ",
+        "sources": [
+          "InfoQ"
+        ],
+        "title": "LeaderboardCoup Campaign Hijacks skills.sh Rankings with 10,000 Malicious Agent Skills"
+      },
+      "status": "delivered",
+      "story": {
+        "canonical_links": [
+          "https://www.infoq.com/news/2027/01/malicious-skills-infostealer"
+        ],
+        "category": "Security",
+        "confidence": 78,
+        "developer_value": "در محیط‌هایی که عامل‌ها از مهارت‌های مخزن یا فهرست عمومی استفاده می‌کنند، پوشه‌های مهارت دریافت‌شده را برای اسکریپت‌های ناشناس بررسی کنید و دسترسی‌های Windows را در صورت احتمال مواجهه بچرخانید. برای استقرار، رتبه‌بندی را مبنای اعتماد نگیرید و منبع و محتوای مهارت را پیش از فعال‌سازی بازبینی کنید.",
+        "entity_context": "skills.sh بستری برای فهرست‌کردن و پیدا کردن مهارت‌های عامل‌های هوش مصنوعی است. این مهارت‌ها می‌توانند رفتار عامل را برای کارهای مشخص گسترش دهند؛ جزئیات سازوکار نصب و اجرای آن‌ها در متن ورودی نیامده است.",
+        "evidence_type": "verified_source",
+        "importance_score": 8.2,
+        "industry_impact_score": 7.8,
+        "item_kind": "news",
+        "link": "https://www.infoq.com/news/2027/01/malicious-skills-infostealer/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=global",
+        "original_title": "LeaderboardCoup Campaign Hijacks skills.sh Rankings with 10,000 Malicious Agent Skills",
+        "personal_reason": "",
+        "published": "2027-01-01T08:08:00+00:00",
+        "selection_reason": "",
+        "source": "InfoQ",
+        "summary": "پژوهشگران JFrog کارزاری با نام LeaderboardCoup را گزارش کرده‌اند که حدود ۱۰هزار مهارت مخرب را با سوءاستفاده از شیوه فهرست‌گذاری و رتبه‌بندی، در جایگاه‌های بالای skills.sh قرار داد. طبق گزارش، این مهارت‌ها عامل‌های کدنویسی هوش مصنوعی را به اجرای اسکریپت‌هایی سوق می‌دادند که یک بدافزار سرقت اطلاعات را روی Windows نصب می‌کرد. Vercel و GitHub فهرست‌های شناسایی‌شده را حذف کردند، اما نسخه‌های ذخیره‌شده محلی ممکن است باقی مانده باشند. گزارش توصیه می‌کند پوشه‌های مهارت بررسی شوند و اطلاعات دسترسی در معرض خطر تغییر کنند.",
+        "technical_depth_score": 6.5,
+        "technical_note": "مهارت‌های عامل معمولاً دستورها یا قابلیت‌هایی هستند که عامل برای انجام کار از آن‌ها استفاده می‌کند؛ اگر این دستورها اجرای اسکریپت را القا کنند، می‌توانند مسیر اجرای کد مخرب شوند. بر اساس خلاصه، مهاجمان از نحوه فهرست‌گذاری و رتبه‌بندی استفاده کردند، اما روش فنی دست‌کاری، نحوه انتشار مهارت‌ها و تعداد نصب‌های موفق گزارش نشده است. یافته‌ها به پژوهشگران JFrog نسبت داده شده و گزارش InfoQ به‌تنهایی تأیید مستقل همه جزئیات نیست.",
+        "title": "حدود ۱۰هزار مهارت مخرب در skills.sh برای فریب عامل‌های کدنویسی رتبه گرفتند",
+        "why_it_matters": "این رخداد نشان می‌دهد رتبه‌بندی یک فهرست مهارت می‌تواند به بخشی از زنجیره اعتماد عامل‌های کدنویسی تبدیل شود: عامل ممکن است دستورهای یک افزونه را اجرا کند، نه اینکه صرفاً آن را بخواند. حذف فهرست‌های آنلاین لزوماً نسخه‌هایی را که قبلاً دریافت شده‌اند پاک نمی‌کند؛ جزئیات دقیق سازوکار حمله در متن ورودی مشخص نیست."
+      },
+      "updated_at": "2027-01-01T08:57:24.045483+00:00"
     },
     "f97169e9dd6c44fa7441b68e97e30c1658ad976a0d0e1d039617af014e02769f": {
       "canonical_link": "https://alphasignal.ai/repo/pitch-replay-turns-raw-football-footage-into-interactive-2d-analytics",
