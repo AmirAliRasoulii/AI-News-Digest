@@ -237,6 +237,67 @@
       "story": null,
       "updated_at": "2026-12-30T20:50:37.676691+00:00"
     },
+    "09363a394ea2235092a457ca92111a1a91769f4868131c4d9c104c1a37b0ffe0": {
+      "canonical_link": "https://alphasignal.ai/model/community-edit-slashes-google-s-gemma-4-refusals-from-99-to-11",
+      "created_at": "2027-01-01T17:45:43.026581+00:00",
+      "decision": {
+        "category": "AI Models",
+        "confidence": 35,
+        "developer_value_fa": "اگر مدلی ویرایش‌شده را بررسی می‌کنید، امتناع، کیفیت پاسخ و ایمنی را جداگانه بسنجید و آن را با نسخه اصلی روی آزمون‌های متناسب با کاربرد خود مقایسه کنید. پیش از استقرار، منشأ checkpoint و تغییرات رفتاری آن را نیز ارزیابی کنید.",
+        "entity_context_fa": "Gemma 4 12B یک مدل زبانی از Google با ۱۲ میلیارد پارامتر است که می‌تواند برای اجرای محلی یا ساخت برنامه‌های مبتنی بر مدل به کار رود. Heretic ابزاری است که در این گزارش برای ویرایش مدل و کاهش رفتار امتناع از پاسخ به کار رفته؛ جزئیات فنی روش ویرایش در متن ورودی مشخص نیست.",
+        "evidence_type": "community_unverified",
+        "importance_score": 6.5,
+        "index": 4,
+        "industry_impact_score": 4.5,
+        "keep": true,
+        "personal_reason_fa": "",
+        "selection_reason_fa": "گزارش تغییر مشخصی در تعداد امتناع‌ها و حفظ ادعایی امتیازهای ریاضی و پیروی از دستور می‌دهد؛ این شواهد برای مهندس، دلیل عملیِ سنجش جداگانه ایمنی و توانایی کاری هنگام ارزیابی مدل‌های ویرایش‌شده است.",
+        "summary_fa": "یک نسخه ویرایش‌شده از Gemma 4 12B با ابزار Heretic منتشر شده است. طبق خلاصه AlphaSignal، این تغییر تعداد امتناع‌ها را از ۹۹ به ۱۱ رسانده و اندازه مدل را به ۴٫۸۳ گیگابایت کاهش داده است. همان خلاصه می‌گوید امتیازهای ریاضی و پیروی از دستور حفظ شده‌اند، اما مجموعه آزمون، روش محاسبه امتیازها و معیار مقایسه را مشخص نمی‌کند. بنابراین این اعداد را باید ادعای گزارش ثانویه درباره یک انتشار جامعه‌محور دانست، نه ارزیابی مستقل یا تضمین عملکرد در کاربردهای دیگر.",
+        "technical_depth_score": 3.5,
+        "technical_note_fa": "در این خبر «امتناع» به مواردی اشاره دارد که مدل از پاسخ‌دادن خودداری می‌کند؛ تعداد کمتر یعنی پاسخ‌گویی بیشتر، نه لزوماً پاسخ درست‌تر یا ایمن‌تر. خلاصه می‌گوید نتایج ریاضی و پیروی از دستور حفظ شده‌اند، ولی نوع آزمون‌ها و روش ویرایش، و نیز معنای دقیق اندازه ۴٫۸۳ گیگابایت، در متن ورودی مشخص نیست. ارقام از یک منبع ثانویه آمده‌اند و تأیید مستقل ندارند.",
+        "title_fa": "ویرایش جامعه‌محور Gemma 4 12B تعداد امتناع‌ها را از ۹۹ به ۱۱ رسانده است",
+        "why_it_matters_fa": "این نمونه نشان می‌دهد تغییر رفتار امتناع و حفظ توانایی‌های کاری دو محور جدا برای ارزیابی مدل ویرایش‌شده‌اند. اما کم‌شدن امتناع به‌تنهایی نشانه بهترشدن مدل نیست و می‌تواند محدودیت‌های ایمنی را هم تضعیف کند؛ جزئیات موجود برای قضاوت درباره این موازنه کافی نیست."
+      },
+      "fingerprint": "761e2eb6bd2e733423bf4d61986f2620fd7ba59b1891621ec36c78a31479cce1",
+      "input": {
+        "excerpt": "[AlphaSignal Latest] A community release strips refusals out of Google's Gemma 4 12B using the Heretic toolkit, shrinking to 4.83 GB while keeping math and instruction scores intact. AlphaSignal page age: 2 hr ago. This is a curated secondary source; verify important claims against the linked source.\n\n[AlphaSignal] A community release strips refusals out of Google's Gemma 4 12B using the Heretic toolkit, shrinking to 4.83 GB while keeping math and instruction scores intact. Get AlphaSignal’s 5-minute AI brief, free every weekday morning",
+        "item_kind": "news",
+        "link": "https://alphasignal.ai/model/community-edit-slashes-google-s-gemma-4-refusals-from-99-to-11",
+        "published": "2027-01-01T15:45:21.543060+00:00",
+        "source": "AlphaSignal Latest | AlphaSignal",
+        "sources": [
+          "AlphaSignal Latest",
+          "AlphaSignal"
+        ],
+        "title": "Community Edit Slashes Google's Gemma 4 Refusals from 99 to 11"
+      },
+      "status": "delivered",
+      "story": {
+        "canonical_links": [
+          "https://alphasignal.ai/model/community-edit-slashes-google-s-gemma-4-refusals-from-99-to-11"
+        ],
+        "category": "AI Models",
+        "confidence": 35,
+        "developer_value": "اگر مدلی ویرایش‌شده را بررسی می‌کنید، امتناع، کیفیت پاسخ و ایمنی را جداگانه بسنجید و آن را با نسخه اصلی روی آزمون‌های متناسب با کاربرد خود مقایسه کنید. پیش از استقرار، منشأ checkpoint و تغییرات رفتاری آن را نیز ارزیابی کنید.",
+        "entity_context": "Gemma 4 12B یک مدل زبانی از Google با ۱۲ میلیارد پارامتر است که می‌تواند برای اجرای محلی یا ساخت برنامه‌های مبتنی بر مدل به کار رود. Heretic ابزاری است که در این گزارش برای ویرایش مدل و کاهش رفتار امتناع از پاسخ به کار رفته؛ جزئیات فنی روش ویرایش در متن ورودی مشخص نیست.",
+        "evidence_type": "community_unverified",
+        "importance_score": 6.5,
+        "industry_impact_score": 4.5,
+        "item_kind": "news",
+        "link": "https://alphasignal.ai/model/community-edit-slashes-google-s-gemma-4-refusals-from-99-to-11",
+        "original_title": "Community Edit Slashes Google's Gemma 4 Refusals from 99 to 11",
+        "personal_reason": "",
+        "published": "2027-01-01T15:45:21.543060+00:00",
+        "selection_reason": "گزارش تغییر مشخصی در تعداد امتناع‌ها و حفظ ادعایی امتیازهای ریاضی و پیروی از دستور می‌دهد؛ این شواهد برای مهندس، دلیل عملیِ سنجش جداگانه ایمنی و توانایی کاری هنگام ارزیابی مدل‌های ویرایش‌شده است.",
+        "source": "AlphaSignal Latest | AlphaSignal",
+        "summary": "یک نسخه ویرایش‌شده از Gemma 4 12B با ابزار Heretic منتشر شده است. طبق خلاصه AlphaSignal، این تغییر تعداد امتناع‌ها را از ۹۹ به ۱۱ رسانده و اندازه مدل را به ۴٫۸۳ گیگابایت کاهش داده است. همان خلاصه می‌گوید امتیازهای ریاضی و پیروی از دستور حفظ شده‌اند، اما مجموعه آزمون، روش محاسبه امتیازها و معیار مقایسه را مشخص نمی‌کند. بنابراین این اعداد را باید ادعای گزارش ثانویه درباره یک انتشار جامعه‌محور دانست، نه ارزیابی مستقل یا تضمین عملکرد در کاربردهای دیگر.",
+        "technical_depth_score": 3.5,
+        "technical_note": "در این خبر «امتناع» به مواردی اشاره دارد که مدل از پاسخ‌دادن خودداری می‌کند؛ تعداد کمتر یعنی پاسخ‌گویی بیشتر، نه لزوماً پاسخ درست‌تر یا ایمن‌تر. خلاصه می‌گوید نتایج ریاضی و پیروی از دستور حفظ شده‌اند، ولی نوع آزمون‌ها و روش ویرایش، و نیز معنای دقیق اندازه ۴٫۸۳ گیگابایت، در متن ورودی مشخص نیست. ارقام از یک منبع ثانویه آمده‌اند و تأیید مستقل ندارند.",
+        "title": "ویرایش جامعه‌محور Gemma 4 12B تعداد امتناع‌ها را از ۹۹ به ۱۱ رسانده است",
+        "why_it_matters": "این نمونه نشان می‌دهد تغییر رفتار امتناع و حفظ توانایی‌های کاری دو محور جدا برای ارزیابی مدل ویرایش‌شده‌اند. اما کم‌شدن امتناع به‌تنهایی نشانه بهترشدن مدل نیست و می‌تواند محدودیت‌های ایمنی را هم تضعیف کند؛ جزئیات موجود برای قضاوت درباره این موازنه کافی نیست."
+      },
+      "updated_at": "2027-01-01T17:47:32.255241+00:00"
+    },
     "0976f4ea76e9e148253e849a95fe3a052f78a5cbe38a8ebb0ce65962cf7252b0": {
       "canonical_link": "https://www.infoq.com/news/2026/12/agoda-rsql-filter-state",
       "created_at": "2026-12-30T17:14:41.242104+00:00",
@@ -806,6 +867,43 @@
       "story": null,
       "updated_at": "2026-12-30T20:50:46.507361+00:00"
     },
+    "1970f2aab6a882fb2b18d8e3305081d5b50772de6f5a2dbddd25b94cbd4d6837": {
+      "canonical_link": "https://github.com/unslothai/unsloth",
+      "created_at": "2027-01-01T17:47:05.216794+00:00",
+      "decision": {
+        "category": "AI Engineering",
+        "confidence": 68,
+        "developer_value_fa": "",
+        "entity_context_fa": "",
+        "evidence_type": "verified_source",
+        "importance_score": 5.8,
+        "index": 0,
+        "industry_impact_score": 4.8,
+        "keep": false,
+        "personal_reason_fa": "",
+        "selection_reason_fa": "",
+        "summary_fa": "",
+        "technical_depth_score": 3.2,
+        "technical_note_fa": "",
+        "title_fa": "",
+        "why_it_matters_fa": ""
+      },
+      "fingerprint": "ca9a9eb33b26973a066170b12704d1b3c356821ae45fa8fc12374b30e490f064",
+      "input": {
+        "excerpt": "Run and train LLMs and diffusion models locally. Supports GGUF, MLX, Qwen4, DeepSeek-V4.1, Gemma 4, FLUX and more. Language: Python. Stars: 86,466. Daily trending snapshot: currently popular on GitHub; this does not mean the repository was newly created.",
+        "item_kind": "daily_trend",
+        "link": "https://github.com/unslothai/unsloth",
+        "published": "",
+        "source": "GitHub Trending (Daily)",
+        "sources": [
+          "GitHub Trending (Daily)"
+        ],
+        "title": "GitHub Trending: unslothai / unsloth"
+      },
+      "status": "rejected",
+      "story": null,
+      "updated_at": "2027-01-01T17:47:05.216794+00:00"
+    },
     "1ccd002b76f4572a309aad40366aaf00c22955908494ebb8414995f06f0593c8": {
       "canonical_link": "https://simonwillison.net/2026/Dec/31/grok-5-river-1",
       "created_at": "2027-01-01T08:57:16.757372+00:00",
@@ -1165,6 +1263,66 @@
       "story": null,
       "updated_at": "2026-12-31T22:53:32.742226+00:00"
     },
+    "234088bc43763aa2d99edcc4505a925838a3fa3991dae0ea9b159e2facc641fe": {
+      "canonical_link": "https://github.com/AlexsJones/llmfit",
+      "created_at": "2027-01-01T17:46:34.621923+00:00",
+      "decision": {
+        "category": "AI Engineering",
+        "confidence": 60,
+        "developer_value_fa": "از llmfit برای تهیه فهرست اولیه مدل‌های قابل‌اجرا روی دستگاه هدف استفاده کنید، سپس چند گزینه را با همان موتور استقرار و بار کاری واقعی بسنجید؛ زمان پاسخ و مصرف منابع را جداگانه اندازه بگیرید.",
+        "entity_context_fa": "llmfit ابزاری با زبان Rust برای یافتن مدل‌ها و ارائه‌دهندگانی است که روی سخت‌افزار کاربر قابل اجرا هستند. شرح پروژه می‌گوید صدها مدل و ارائه‌دهنده را پوشش می‌دهد و با یک فرمان امکان جست‌وجو می‌دهد؛ معیارهای دقیق انتخاب و نوع خروجی در متن ورودی توضیح داده نشده است.",
+        "evidence_type": "community_unverified",
+        "importance_score": 7.0,
+        "index": 2,
+        "industry_impact_score": 4.8,
+        "keep": true,
+        "personal_reason_fa": "",
+        "selection_reason_fa": "",
+        "summary_fa": "مخزن AlexsJones/llmfit در تصویر روزانه GitHub Trending معرفی شده است؛ این موضوع به‌خودی‌خود به معنی انتشار تازه یا تغییر جدید در پروژه نیست. طبق شرح موجود، ابزار با یک فرمان کمک می‌کند از میان صدها مدل و ارائه‌دهنده، گزینه‌هایی را پیدا کنید که روی سخت‌افزار شما اجرا می‌شوند. متن ورودی درباره روش برآورد سازگاری، سخت‌افزارهای پشتیبانی‌شده یا دقت پیشنهادها جزئیات نمی‌دهد. بنابراین llmfit را می‌توان نقطه شروعی برای محدودکردن گزینه‌ها دانست، نه مدرکی برای تضمین سرعت یا کیفیت اجرای مدل.",
+        "technical_depth_score": 3.5,
+        "technical_note_fa": "«قابل اجرا روی سخت‌افزار» یعنی مدل با محدودیت‌های دستگاه هدف سازگار باشد؛ این با سریع یا کارآمد بودن مدل یکی نیست. متن معرفی فقط از جست‌وجوی یک‌فرمانی میان صدها مدل و ارائه‌دهنده می‌گوید و مشخص نمی‌کند llmfit چه مشخصات سخت‌افزاری می‌سنجد یا نتایج را چگونه اعتبارسنجی می‌کند.",
+        "title_fa": "llmfit با یک فرمان مدل‌های قابل‌اجرا روی سخت‌افزار را پیدا می‌کند",
+        "why_it_matters_fa": "انتخاب مدلی که از نظر سخت‌افزار قابل اجرا باشد، می‌تواند پیش از آزمون‌های زمان‌بر، فهرست گزینه‌ها را کوچک کند. بااین‌حال، قابل‌اجرا بودن به‌تنهایی چیزی درباره زمان پاسخ، سرعت پردازش یا مصرف حافظه در بار واقعی نمی‌گوید."
+      },
+      "fingerprint": "52ed6ba20b9f873a2bcdcbd3b6edf36397f91c3cae39d403caafcdfad1e2f1c3",
+      "input": {
+        "excerpt": "Hundreds of models & providers. One command to find what runs on your hardware. Language: Rust. Stars: 42,366. Daily trending snapshot: currently popular on GitHub; this does not mean the repository was newly created.",
+        "item_kind": "daily_trend",
+        "link": "https://github.com/AlexsJones/llmfit",
+        "published": "",
+        "source": "GitHub Trending (Daily)",
+        "sources": [
+          "GitHub Trending (Daily)"
+        ],
+        "title": "GitHub Trending: AlexsJones / llmfit"
+      },
+      "status": "delivered",
+      "story": {
+        "canonical_links": [
+          "https://github.com/AlexsJones/llmfit"
+        ],
+        "category": "AI Engineering",
+        "confidence": 60,
+        "developer_value": "از llmfit برای تهیه فهرست اولیه مدل‌های قابل‌اجرا روی دستگاه هدف استفاده کنید، سپس چند گزینه را با همان موتور استقرار و بار کاری واقعی بسنجید؛ زمان پاسخ و مصرف منابع را جداگانه اندازه بگیرید.",
+        "entity_context": "llmfit ابزاری با زبان Rust برای یافتن مدل‌ها و ارائه‌دهندگانی است که روی سخت‌افزار کاربر قابل اجرا هستند. شرح پروژه می‌گوید صدها مدل و ارائه‌دهنده را پوشش می‌دهد و با یک فرمان امکان جست‌وجو می‌دهد؛ معیارهای دقیق انتخاب و نوع خروجی در متن ورودی توضیح داده نشده است.",
+        "evidence_type": "community_unverified",
+        "importance_score": 7.0,
+        "industry_impact_score": 4.8,
+        "item_kind": "daily_trend",
+        "link": "https://github.com/AlexsJones/llmfit",
+        "original_title": "GitHub Trending: AlexsJones / llmfit",
+        "personal_reason": "",
+        "published": "",
+        "selection_reason": "",
+        "source": "GitHub Trending (Daily)",
+        "summary": "مخزن AlexsJones/llmfit در تصویر روزانه GitHub Trending معرفی شده است؛ این موضوع به‌خودی‌خود به معنی انتشار تازه یا تغییر جدید در پروژه نیست. طبق شرح موجود، ابزار با یک فرمان کمک می‌کند از میان صدها مدل و ارائه‌دهنده، گزینه‌هایی را پیدا کنید که روی سخت‌افزار شما اجرا می‌شوند. متن ورودی درباره روش برآورد سازگاری، سخت‌افزارهای پشتیبانی‌شده یا دقت پیشنهادها جزئیات نمی‌دهد. بنابراین llmfit را می‌توان نقطه شروعی برای محدودکردن گزینه‌ها دانست، نه مدرکی برای تضمین سرعت یا کیفیت اجرای مدل.",
+        "technical_depth_score": 3.5,
+        "technical_note": "«قابل اجرا روی سخت‌افزار» یعنی مدل با محدودیت‌های دستگاه هدف سازگار باشد؛ این با سریع یا کارآمد بودن مدل یکی نیست. متن معرفی فقط از جست‌وجوی یک‌فرمانی میان صدها مدل و ارائه‌دهنده می‌گوید و مشخص نمی‌کند llmfit چه مشخصات سخت‌افزاری می‌سنجد یا نتایج را چگونه اعتبارسنجی می‌کند.",
+        "title": "llmfit با یک فرمان مدل‌های قابل‌اجرا روی سخت‌افزار را پیدا می‌کند",
+        "why_it_matters": "انتخاب مدلی که از نظر سخت‌افزار قابل اجرا باشد، می‌تواند پیش از آزمون‌های زمان‌بر، فهرست گزینه‌ها را کوچک کند. بااین‌حال، قابل‌اجرا بودن به‌تنهایی چیزی درباره زمان پاسخ، سرعت پردازش یا مصرف حافظه در بار واقعی نمی‌گوید."
+      },
+      "updated_at": "2027-01-01T17:47:30.249742+00:00"
+    },
     "24298949f1e6504f24b67ca44b93103baf8e951e524af64010f0b31fd9cb8980": {
       "canonical_link": "https://github.com/yushui2022/Moltskin-Browser",
       "created_at": "2026-12-30T17:33:50.546117+00:00",
@@ -1510,6 +1668,141 @@
       },
       "updated_at": "2026-12-30T17:16:22.771975+00:00"
     },
+    "2c2db386f435b324d06787301bebc80a40e6606d5a60127f18c2259a8fc6a914": {
+      "canonical_link": "https://alphasignal.ai/repo/open-source-tiny-handwriting-diffusion-squeezes-a-full-ai-model-into-3-746-bytes",
+      "created_at": "2027-01-01T17:46:08.546586+00:00",
+      "decision": {
+        "category": "AI Models",
+        "confidence": 42,
+        "developer_value_fa": "برای ارزیابی فنی، مخزن را بررسی کنید تا روشن شود عدد ۳٬۷۴۶ بایت دقیقاً چه چیزی را اندازه می‌گیرد و مدل برای اجرا به چه وزن‌ها و کتابخانه‌هایی نیاز دارد. سپس کیفیت تولید با یک نویسه راهنما را جدا از اندازه کد بسنجید.",
+        "entity_context_fa": "tiny-handwriting-diffusion طبق معرفی موجود، پروژه‌ای متن‌باز برای تولید دست‌خط با یک مدل diffusion است. ورودی ادعا می‌کند مدل می‌تواند با دیدن یک نویسه، حروف و رقم‌های دیگر را با سبک مشابه تولید کند؛ جزئیات پیاده‌سازی و وابستگی‌های پروژه در متن مشخص نیست.",
+        "evidence_type": "community_unverified",
+        "importance_score": 6.6,
+        "index": 4,
+        "industry_impact_score": 3.1,
+        "keep": true,
+        "personal_reason_fa": "",
+        "selection_reason_fa": "ادعای مشخصِ کد ۳٬۷۴۶ بایتی و تولید حروف و رقم‌ها از نمونه یک نویسه، برای مهندس مدل یک مورد فنی محدود اما قابل بررسی است؛ متن موجود برای تأیید اندازه واقعی مدل یا کیفیت خروجی کافی نیست.",
+        "summary_fa": "خلاصه AlphaSignal می‌گوید پروژه tiny-handwriting-diffusion یک مدل diffusion برای تولید دست‌خط را در ۳٬۷۴۶ بایت کد پایتون جا داده است. ادعای دیگر این است که مدل می‌تواند با نمونه‌ای از یک نویسه، حروف و رقم‌ها را با سبک همان دست‌خط تولید کند. ورودی توضیح نمی‌دهد این اندازه به کد منبع اشاره دارد یا کل مدل و وابستگی‌های لازم را هم در بر می‌گیرد؛ بنابراین نباید آن را معادل اندازه وزن‌ها یا حافظه زمان اجرا دانست. جزئیات روش، کیفیت نمونه‌ها و شرایط ارزیابی نیز در خلاصه ارائه نشده‌اند.",
+        "technical_depth_score": 4.2,
+        "technical_note_fa": "مدل diffusion معمولاً با فرایند حذف تدریجی نویز، نمونه‌ای مانند تصویر یا دست‌خط تولید می‌کند؛ در این پروژه، طبق خلاصه، نمونه یک نویسه نقش راهنمای سبک را دارد. اندازه ۳٬۷۴۶ بایت به کد پایتون نسبت داده شده و منبع درباره تعداد پارامترها، حجم وزن‌ها، زمان تولید، کیفیت خروجی یا مقایسه با baseline اطلاعاتی نمی‌دهد. گزارش از AlphaSignal است و ادعاها در ورودی مستقلاً ارزیابی نشده‌اند.",
+        "title_fa": "tiny-handwriting-diffusion ادعا می‌کند مدل دست‌خط را در ۳٬۷۴۶ بایت کد پایتون جا داده است",
+        "why_it_matters_fa": "اگر ادعای تولید سبک از یک نویسه در کدی با این اندازه قابل بازتولید باشد، نمونه جالبی از مدل مولد کوچک و شرطی‌سازی کم‌نمونه است. اما بدون دیدن مخزن، وابستگی‌ها و سنجش کیفیت، اندازه کوچک کد به‌تنهایی نشان نمی‌دهد مدل در اجرا هم کم‌حافظه یا سریع است."
+      },
+      "fingerprint": "fbe23b05105f2051084084a5c83b5ad405a9d1ae2d5504438a9ada85ca116fcb",
+      "input": {
+        "excerpt": "[AlphaSignal Latest] A complete handwriting diffusion model fits in 3,746 bytes of Python, generating every letter and digit while matching a user's style from a single character. AlphaSignal page age: 5 hr ago. This is a curated secondary source; verify important claims against the linked source.\n\n[AlphaSignal] A complete handwriting diffusion model fits in 3,746 bytes of Python, generating every letter and digit while matching a user's style from a single character. Get AlphaSignal’s 5-minute AI brief, free every weekday morning",
+        "item_kind": "news",
+        "link": "https://alphasignal.ai/repo/open-source-tiny-handwriting-diffusion-squeezes-a-full-ai-model-into-3-746-bytes",
+        "published": "2027-01-01T12:45:21.543060+00:00",
+        "source": "AlphaSignal Latest | AlphaSignal",
+        "sources": [
+          "AlphaSignal Latest",
+          "AlphaSignal"
+        ],
+        "title": "Open-Source tiny-handwriting-diffusion Squeezes a Full AI Model Into 3,746 Bytes"
+      },
+      "status": "delivered",
+      "story": {
+        "canonical_links": [
+          "https://alphasignal.ai/repo/open-source-tiny-handwriting-diffusion-squeezes-a-full-ai-model-into-3-746-bytes"
+        ],
+        "category": "AI Models",
+        "confidence": 42,
+        "developer_value": "برای ارزیابی فنی، مخزن را بررسی کنید تا روشن شود عدد ۳٬۷۴۶ بایت دقیقاً چه چیزی را اندازه می‌گیرد و مدل برای اجرا به چه وزن‌ها و کتابخانه‌هایی نیاز دارد. سپس کیفیت تولید با یک نویسه راهنما را جدا از اندازه کد بسنجید.",
+        "entity_context": "tiny-handwriting-diffusion طبق معرفی موجود، پروژه‌ای متن‌باز برای تولید دست‌خط با یک مدل diffusion است. ورودی ادعا می‌کند مدل می‌تواند با دیدن یک نویسه، حروف و رقم‌های دیگر را با سبک مشابه تولید کند؛ جزئیات پیاده‌سازی و وابستگی‌های پروژه در متن مشخص نیست.",
+        "evidence_type": "community_unverified",
+        "importance_score": 6.6,
+        "industry_impact_score": 3.1,
+        "item_kind": "news",
+        "link": "https://alphasignal.ai/repo/open-source-tiny-handwriting-diffusion-squeezes-a-full-ai-model-into-3-746-bytes",
+        "original_title": "Open-Source tiny-handwriting-diffusion Squeezes a Full AI Model Into 3,746 Bytes",
+        "personal_reason": "",
+        "published": "2027-01-01T12:45:21.543060+00:00",
+        "selection_reason": "ادعای مشخصِ کد ۳٬۷۴۶ بایتی و تولید حروف و رقم‌ها از نمونه یک نویسه، برای مهندس مدل یک مورد فنی محدود اما قابل بررسی است؛ متن موجود برای تأیید اندازه واقعی مدل یا کیفیت خروجی کافی نیست.",
+        "source": "AlphaSignal Latest | AlphaSignal",
+        "summary": "خلاصه AlphaSignal می‌گوید پروژه tiny-handwriting-diffusion یک مدل diffusion برای تولید دست‌خط را در ۳٬۷۴۶ بایت کد پایتون جا داده است. ادعای دیگر این است که مدل می‌تواند با نمونه‌ای از یک نویسه، حروف و رقم‌ها را با سبک همان دست‌خط تولید کند. ورودی توضیح نمی‌دهد این اندازه به کد منبع اشاره دارد یا کل مدل و وابستگی‌های لازم را هم در بر می‌گیرد؛ بنابراین نباید آن را معادل اندازه وزن‌ها یا حافظه زمان اجرا دانست. جزئیات روش، کیفیت نمونه‌ها و شرایط ارزیابی نیز در خلاصه ارائه نشده‌اند.",
+        "technical_depth_score": 4.2,
+        "technical_note": "مدل diffusion معمولاً با فرایند حذف تدریجی نویز، نمونه‌ای مانند تصویر یا دست‌خط تولید می‌کند؛ در این پروژه، طبق خلاصه، نمونه یک نویسه نقش راهنمای سبک را دارد. اندازه ۳٬۷۴۶ بایت به کد پایتون نسبت داده شده و منبع درباره تعداد پارامترها، حجم وزن‌ها، زمان تولید، کیفیت خروجی یا مقایسه با baseline اطلاعاتی نمی‌دهد. گزارش از AlphaSignal است و ادعاها در ورودی مستقلاً ارزیابی نشده‌اند.",
+        "title": "tiny-handwriting-diffusion ادعا می‌کند مدل دست‌خط را در ۳٬۷۴۶ بایت کد پایتون جا داده است",
+        "why_it_matters": "اگر ادعای تولید سبک از یک نویسه در کدی با این اندازه قابل بازتولید باشد، نمونه جالبی از مدل مولد کوچک و شرطی‌سازی کم‌نمونه است. اما بدون دیدن مخزن، وابستگی‌ها و سنجش کیفیت، اندازه کوچک کد به‌تنهایی نشان نمی‌دهد مدل در اجرا هم کم‌حافظه یا سریع است."
+      },
+      "updated_at": "2027-01-01T17:47:31.223941+00:00"
+    },
+    "2d617bf79017581c850c3cfd204f03d1331809520d87a3deaa036764f74279c7": {
+      "canonical_link": "https://huggingface.co/Agnes-AI/Agnes-3.1-Pro",
+      "created_at": "2027-01-01T17:46:08.546586+00:00",
+      "decision": {
+        "category": "AI Models",
+        "confidence": 91,
+        "developer_value_fa": "",
+        "entity_context_fa": "",
+        "evidence_type": "verified_source",
+        "importance_score": 3.2,
+        "index": 1,
+        "industry_impact_score": 2.5,
+        "keep": false,
+        "personal_reason_fa": "",
+        "selection_reason_fa": "",
+        "summary_fa": "",
+        "technical_depth_score": 1.2,
+        "technical_note_fa": "",
+        "title_fa": "",
+        "why_it_matters_fa": ""
+      },
+      "fingerprint": "5aea2ffcc3d0c4b84f32999f52e71d791e31adea70bb4b29abffd447c7d8d212",
+      "input": {
+        "excerpt": "Trending score: 177; downloads: 65; likes: 182; task: image-text-to-text; created: 2026-12-31T09:50:00.000Z; last modified: 2026-12-31T10:28:01.000Z. Daily trending snapshot: current popularity signal, not proof of a new release.",
+        "item_kind": "daily_trend",
+        "link": "https://huggingface.co/Agnes-AI/Agnes-3.1-Pro",
+        "published": "",
+        "source": "Hugging Face Models (Daily Trending)",
+        "sources": [
+          "Hugging Face Models (Daily Trending)"
+        ],
+        "title": "Hugging Face trending model: Agnes-AI/Agnes-3.1-Pro"
+      },
+      "status": "rejected",
+      "story": null,
+      "updated_at": "2027-01-01T17:46:08.546586+00:00"
+    },
+    "2e1d2af3602328b6442017c45a51d529ba8caeb52a8905279452c0879447d1b3": {
+      "canonical_link": "https://arstechnica.com/ai/2027/01/physical-ais-big-year-came-with-flashing-warning-signs-for-robotmaxxing",
+      "created_at": "2027-01-01T17:45:43.026581+00:00",
+      "decision": {
+        "category": "AI Engineering",
+        "confidence": 45,
+        "developer_value_fa": "",
+        "entity_context_fa": "",
+        "evidence_type": "verified_source",
+        "importance_score": 4.5,
+        "index": 1,
+        "industry_impact_score": 5.0,
+        "keep": false,
+        "personal_reason_fa": "",
+        "selection_reason_fa": "",
+        "summary_fa": "",
+        "technical_depth_score": 1.0,
+        "technical_note_fa": "",
+        "title_fa": "",
+        "why_it_matters_fa": ""
+      },
+      "fingerprint": "d7f1a9722c5f9333b15412cb861f276550e10c8f073d9d1af4dafeec9fd046c8",
+      "input": {
+        "excerpt": "Physical AI trends to watch are remaking work, war, and robotics supply chains.",
+        "item_kind": "news",
+        "link": "https://arstechnica.com/ai/2027/01/physical-ais-big-year-came-with-flashing-warning-signs-for-robotmaxxing/",
+        "published": "2027-01-01T12:00:59+00:00",
+        "source": "AI - Ars Technica",
+        "sources": [
+          "AI - Ars Technica"
+        ],
+        "title": "Physical AI’s big year came with warning signs of a possible slowdown"
+      },
+      "status": "rejected",
+      "story": null,
+      "updated_at": "2027-01-01T17:45:43.026581+00:00"
+    },
     "2f62d388bb100dce1e6239d0ffb153b4e597f8ee5e4504b232a008f896e85414": {
       "canonical_link": "https://www.infoq.com/news/2026/12/uber-data-lake-migration",
       "created_at": "2026-12-30T17:14:10.963343+00:00",
@@ -1694,6 +1987,80 @@
       "status": "rejected",
       "story": null,
       "updated_at": "2027-01-01T08:57:22.400440+00:00"
+    },
+    "3324c5047354e53c0b3a4030f83db5723dacbf95cc760d7713a7a624b259d103": {
+      "canonical_link": "https://github.com/DavidHDev/react-bits",
+      "created_at": "2027-01-01T17:47:09.894099+00:00",
+      "decision": {
+        "category": "Frontend",
+        "confidence": 75,
+        "developer_value_fa": "",
+        "entity_context_fa": "",
+        "evidence_type": "community_unverified",
+        "importance_score": 5.0,
+        "index": 1,
+        "industry_impact_score": 3.0,
+        "keep": false,
+        "personal_reason_fa": "",
+        "selection_reason_fa": "",
+        "summary_fa": "",
+        "technical_depth_score": 2.0,
+        "technical_note_fa": "",
+        "title_fa": "",
+        "why_it_matters_fa": ""
+      },
+      "fingerprint": "f4b760d9f993c738f2da61abd5d54605f70e672784fab6b626b0600bda11edd4",
+      "input": {
+        "excerpt": "The largest open-source library of animated, interactive, and customizable React & Next.js components for building standout web products and experiences. Built for humans and AI agents. Language: JavaScript. Stars: 56,394. Daily trending snapshot: currently popular on GitHub; this does not mean the repository was newly created.",
+        "item_kind": "daily_trend",
+        "link": "https://github.com/DavidHDev/react-bits",
+        "published": "",
+        "source": "GitHub Trending (Daily)",
+        "sources": [
+          "GitHub Trending (Daily)"
+        ],
+        "title": "GitHub Trending: DavidHDev / react-bits"
+      },
+      "status": "rejected",
+      "story": null,
+      "updated_at": "2027-01-01T17:47:09.894099+00:00"
+    },
+    "34c8ad7d0b2581c1c45a92de4ee64dc91144a5274ddb966c7233837228f7a150": {
+      "canonical_link": "https://github.com/disposable-email-domains/disposable-email-domains",
+      "created_at": "2027-01-01T17:46:34.621923+00:00",
+      "decision": {
+        "category": "Security",
+        "confidence": 70,
+        "developer_value_fa": "",
+        "entity_context_fa": "",
+        "evidence_type": "community_unverified",
+        "importance_score": 4.0,
+        "index": 3,
+        "industry_impact_score": 3.5,
+        "keep": false,
+        "personal_reason_fa": "",
+        "selection_reason_fa": "",
+        "summary_fa": "",
+        "technical_depth_score": 1.0,
+        "technical_note_fa": "",
+        "title_fa": "",
+        "why_it_matters_fa": ""
+      },
+      "fingerprint": "30bf900a280163beab296f013b50347729264b7fca2cf8e3535c72ee6741106c",
+      "input": {
+        "excerpt": "Article URL: https://github.com/disposable-email-domains/disposable-email-domains Comments URL: https://news.ycombinator.com/item?id=51148908 Points: 8 # Comments: 4",
+        "item_kind": "news",
+        "link": "https://github.com/disposable-email-domains/disposable-email-domains",
+        "published": "2027-01-01T17:06:39+00:00",
+        "source": "Hacker News: Front Page",
+        "sources": [
+          "Hacker News: Front Page"
+        ],
+        "title": "A list of disposable email domains"
+      },
+      "status": "rejected",
+      "story": null,
+      "updated_at": "2027-01-01T17:46:34.621923+00:00"
     },
     "34c9f6034f0eee03a4c5290ed3f3ab536aa7455888c069367cb403a7fd6131f3": {
       "canonical_link": "https://techcrunch.com/2026/12/31/the-ai-graveyard-a-running-list-of-projects-and-startups-that-didnt-make-it",
@@ -2303,6 +2670,80 @@
       "story": null,
       "updated_at": "2026-12-31T09:45:40.172119+00:00"
     },
+    "4a6e74aaa1f588aa281f0680c1a8cf3c85780abb32ac66b675aa0cbf4e53d957": {
+      "canonical_link": "https://thrl.ing/",
+      "created_at": "2027-01-01T17:47:09.894099+00:00",
+      "decision": {
+        "category": "Open Source",
+        "confidence": 20,
+        "developer_value_fa": "",
+        "entity_context_fa": "",
+        "evidence_type": "community_unverified",
+        "importance_score": 4.0,
+        "index": 3,
+        "industry_impact_score": 2.0,
+        "keep": false,
+        "personal_reason_fa": "",
+        "selection_reason_fa": "",
+        "summary_fa": "",
+        "technical_depth_score": 1.0,
+        "technical_note_fa": "",
+        "title_fa": "",
+        "why_it_matters_fa": ""
+      },
+      "fingerprint": "48a97869c993db2bb09404368472d12b2e05c98f73f29b8128b0485d897e476f",
+      "input": {
+        "excerpt": "Article URL: https://thrl.ing/ Comments URL: https://news.ycombinator.com/item?id=51147927 Points: 18 # Comments: 1",
+        "item_kind": "news",
+        "link": "https://thrl.ing/",
+        "published": "2027-01-01T15:43:45+00:00",
+        "source": "Hacker News: Front Page",
+        "sources": [
+          "Hacker News: Front Page"
+        ],
+        "title": "Alternative Firmware for Oasis Mini Sand Tables"
+      },
+      "status": "rejected",
+      "story": null,
+      "updated_at": "2027-01-01T17:47:09.894099+00:00"
+    },
+    "4cfb5893e5c75a3d11ae0ddd0f3d7d88a1e74b05538b7a22e78921a5ef24e68d": {
+      "canonical_link": "https://the-decoder.com/spacexsi-launches-grok-5-in-beta-narrowing-the-gap-with-openai-and-anthropic",
+      "created_at": "2027-01-01T17:46:34.621923+00:00",
+      "decision": {
+        "category": "AI Models",
+        "confidence": 30,
+        "developer_value_fa": "",
+        "entity_context_fa": "",
+        "evidence_type": "verified_source",
+        "importance_score": 5.7,
+        "index": 1,
+        "industry_impact_score": 5.5,
+        "keep": false,
+        "personal_reason_fa": "",
+        "selection_reason_fa": "",
+        "summary_fa": "",
+        "technical_depth_score": 2.0,
+        "technical_note_fa": "",
+        "title_fa": "",
+        "why_it_matters_fa": ""
+      },
+      "fingerprint": "0305ae29cc399864796bea2e9803c683021956dcaf0a554f762fc7822cf3716b",
+      "input": {
+        "excerpt": "Grok 5 is launching as the new flagship AI model for coding, engineering, and knowledge work on SpaceX's platform. Independent tests show big gains over its predecessor, but OpenAI and Anthropic are still ahead. The article SpaceXSI launches Grok 5 in beta narrowing the gap with OpenAI and Anthropic appeared first on The Decoder .",
+        "item_kind": "news",
+        "link": "https://the-decoder.com/spacexsi-launches-grok-5-in-beta-narrowing-the-gap-with-openai-and-anthropic/",
+        "published": "2027-01-01T16:01:51+00:00",
+        "source": "The Decoder",
+        "sources": [
+          "The Decoder"
+        ],
+        "title": "SpaceXSI launches Grok 5 in beta narrowing the gap with OpenAI and Anthropic"
+      },
+      "status": "rejected",
+      "story": null,
+      "updated_at": "2027-01-01T17:46:34.621923+00:00"
+    },
     "4d25286ff61fca5f3676b8e505263aa8bca16b4161f401b9623dff29e4407b9e": {
       "canonical_link": "https://www.producthunt.com/products/hum-9",
       "created_at": "2027-01-01T08:57:16.757372+00:00",
@@ -2340,6 +2781,43 @@
       "story": null,
       "updated_at": "2027-01-01T08:57:16.757372+00:00"
     },
+    "4db3c5b9931897c7165ace690d13ef08b29c0c1b419fd5b1732896d17755a624": {
+      "canonical_link": "https://timjansen.id/p/feed/post/21",
+      "created_at": "2027-01-01T17:47:26.587194+00:00",
+      "decision": {
+        "category": "Engineering Practice",
+        "confidence": 95,
+        "developer_value_fa": "",
+        "entity_context_fa": "",
+        "evidence_type": "community_unverified",
+        "importance_score": 3.0,
+        "index": 0,
+        "industry_impact_score": 2.0,
+        "keep": false,
+        "personal_reason_fa": "",
+        "selection_reason_fa": "",
+        "summary_fa": "",
+        "technical_depth_score": 0.0,
+        "technical_note_fa": "",
+        "title_fa": "",
+        "why_it_matters_fa": ""
+      },
+      "fingerprint": "3dc86ab8a397308abe8298d4674efeda1bc79fe103269ba4d06120957d592660",
+      "input": {
+        "excerpt": "Article URL: https://timjansen.id/p/feed/post/21 Comments URL: https://news.ycombinator.com/item?id=51147905 Points: 135 # Comments: 89",
+        "item_kind": "news",
+        "link": "https://timjansen.id/p/feed/post/21",
+        "published": "2027-01-01T15:42:20+00:00",
+        "source": "Hacker News: Front Page",
+        "sources": [
+          "Hacker News: Front Page"
+        ],
+        "title": "The frustrations of Show HN in the AI age"
+      },
+      "status": "rejected",
+      "story": null,
+      "updated_at": "2027-01-01T17:47:26.587194+00:00"
+    },
     "4dea9335562c59e79ab137ea9b39447935fd22b50f3680a47a3e9e5a0b88e393": {
       "canonical_link": "https://historyproblems.com/about",
       "created_at": "2026-12-31T22:52:14.916076+00:00",
@@ -2376,6 +2854,67 @@
       "status": "rejected",
       "story": null,
       "updated_at": "2026-12-31T22:52:14.916076+00:00"
+    },
+    "501465c3da541e5512fd09a213ddd3a37e4fd82ab2a2d9459b9a986784be1e37": {
+      "canonical_link": "https://alphasignal.ai/repo/meta-s-stem-fission-splits-any-song-into-four-clean-tracks-at-14-97-db",
+      "created_at": "2027-01-01T17:46:34.621923+00:00",
+      "decision": {
+        "category": "AI Models",
+        "confidence": 35,
+        "developer_value_fa": "برای یک خط لوله تدوین موسیقی، Stem Fission را روی چند نمونه واقعی از محتوای خودتان امتحان کنید و کیفیت جداسازی هر چهار خروجی را جداگانه بسنجید؛ پیش از اتکا، مجوز و جزئیات ارزیابی را از منبع اصلی بررسی کنید.",
+        "entity_context_fa": "Stem Fission مدلی از تیم facebookresearch برای جداسازی منابع صوتی در موسیقی است؛ یعنی از یک آهنگ، بخش‌هایی مثل آواز و سازها را جدا می‌کند تا بتوان آن‌ها را جداگانه پردازش یا ویرایش کرد. جزئیات معماری و مجوز استفاده در متن ورودی مشخص نیست.",
+        "evidence_type": "community_unverified",
+        "importance_score": 6.2,
+        "index": 0,
+        "industry_impact_score": 4.2,
+        "keep": true,
+        "personal_reason_fa": "",
+        "selection_reason_fa": "جداسازی آواز، درام، بیس و سایر صداها در یک مدل متن‌باز، کاربرد مشخصی برای خط لوله پردازش موسیقی دارد؛ متن ورودی نتیجه عددی هم گزارش می‌کند، هرچند معیار و شرایط آن را روشن نمی‌سازد.",
+        "summary_fa": "طبق گزارش AlphaSignal، تیم facebookresearch متعلق به Meta مدل متن‌باز Stem Fission را منتشر کرده است. مدل هر آهنگ را به چهار خروجی جداگانه تقسیم می‌کند: آواز، درام، بیس و بخش «سایر». عنوان خبر عدد 14.97 dB را به‌عنوان نتیجه گزارش می‌کند و خلاصه می‌گوید مدل از روش‌های پیشین بهتر بوده است، اما مشخص نمی‌کند این عدد چه معیاری را نشان می‌دهد یا مقایسه در چه شرایطی انجام شده است. بنابراین، جزئیات عملکرد و مجوز مدل را نمی‌توان از متن ورودی تعیین کرد.",
+        "technical_depth_score": 4.0,
+        "technical_note_fa": "جداسازی منبع صوتی تلاش می‌کند از ترکیب نهایی آهنگ، سیگنال‌های سازها و آواز را بازسازی کند؛ این کار برای ویرایش یا پردازش مستقل هر بخش کاربرد دارد. عدد 14.97 dB در عنوان آمده، اما متن ورودی نام معیار، مجموعه‌داده و شرایط آزمون را مشخص نمی‌کند؛ بنابراین نباید آن را با نتیجه مدل‌های دیگر مقایسه کرد یا نوع معیار را حدس زد.",
+        "title_fa": "مدل Stem Fission از Meta آهنگ را به چهار بخش صوتی جدا می‌کند",
+        "why_it_matters_fa": "اگر نتیجه گزارش‌شده در ارزیابی‌های قابل‌مقایسه تأیید شود، جداسازی چهار بخش پرکاربرد می‌تواند آماده‌سازی موسیقی برای تدوین یا پردازش صوتی را آسان‌تر کند. اما بدون دانستن معیار، داده آزمون و شرایط مقایسه، نمی‌توان برتری ادعاشده را مبنای انتخاب مدل قرار داد."
+      },
+      "fingerprint": "02c8e54dd90d8d44bbb26890c7208b15b5b48dbd2da3684b2f55439dd6eeaca6",
+      "input": {
+        "excerpt": "[AlphaSignal Latest] Meta's facebookresearch team open-sourced a music source separation model that splits songs into vocals, drums, bass, and other, beating prior state of the art. AlphaSignal page age: 7 hr ago. This is a curated secondary source; verify important claims against the linked source.\n\n[AlphaSignal] Meta's facebookresearch team open-sourced a music source separation model that splits songs into vocals, drums, bass, and other, beating prior state of the art. Get AlphaSignal’s 5-minute AI brief, free every weekday morning",
+        "item_kind": "news",
+        "link": "https://alphasignal.ai/repo/meta-s-stem-fission-splits-any-song-into-four-clean-tracks-at-14-97-db",
+        "published": "2027-01-01T10:45:21.543060+00:00",
+        "source": "AlphaSignal Latest | AlphaSignal",
+        "sources": [
+          "AlphaSignal Latest",
+          "AlphaSignal"
+        ],
+        "title": "Meta's Stem Fission Splits Any Song Into Four Clean Tracks at 14.97 dB"
+      },
+      "status": "delivered",
+      "story": {
+        "canonical_links": [
+          "https://alphasignal.ai/repo/meta-s-stem-fission-splits-any-song-into-four-clean-tracks-at-14-97-db"
+        ],
+        "category": "AI Models",
+        "confidence": 35,
+        "developer_value": "برای یک خط لوله تدوین موسیقی، Stem Fission را روی چند نمونه واقعی از محتوای خودتان امتحان کنید و کیفیت جداسازی هر چهار خروجی را جداگانه بسنجید؛ پیش از اتکا، مجوز و جزئیات ارزیابی را از منبع اصلی بررسی کنید.",
+        "entity_context": "Stem Fission مدلی از تیم facebookresearch برای جداسازی منابع صوتی در موسیقی است؛ یعنی از یک آهنگ، بخش‌هایی مثل آواز و سازها را جدا می‌کند تا بتوان آن‌ها را جداگانه پردازش یا ویرایش کرد. جزئیات معماری و مجوز استفاده در متن ورودی مشخص نیست.",
+        "evidence_type": "community_unverified",
+        "importance_score": 6.2,
+        "industry_impact_score": 4.2,
+        "item_kind": "news",
+        "link": "https://alphasignal.ai/repo/meta-s-stem-fission-splits-any-song-into-four-clean-tracks-at-14-97-db",
+        "original_title": "Meta's Stem Fission Splits Any Song Into Four Clean Tracks at 14.97 dB",
+        "personal_reason": "",
+        "published": "2027-01-01T10:45:21.543060+00:00",
+        "selection_reason": "جداسازی آواز، درام، بیس و سایر صداها در یک مدل متن‌باز، کاربرد مشخصی برای خط لوله پردازش موسیقی دارد؛ متن ورودی نتیجه عددی هم گزارش می‌کند، هرچند معیار و شرایط آن را روشن نمی‌سازد.",
+        "source": "AlphaSignal Latest | AlphaSignal",
+        "summary": "طبق گزارش AlphaSignal، تیم facebookresearch متعلق به Meta مدل متن‌باز Stem Fission را منتشر کرده است. مدل هر آهنگ را به چهار خروجی جداگانه تقسیم می‌کند: آواز، درام، بیس و بخش «سایر». عنوان خبر عدد 14.97 dB را به‌عنوان نتیجه گزارش می‌کند و خلاصه می‌گوید مدل از روش‌های پیشین بهتر بوده است، اما مشخص نمی‌کند این عدد چه معیاری را نشان می‌دهد یا مقایسه در چه شرایطی انجام شده است. بنابراین، جزئیات عملکرد و مجوز مدل را نمی‌توان از متن ورودی تعیین کرد.",
+        "technical_depth_score": 4.0,
+        "technical_note": "جداسازی منبع صوتی تلاش می‌کند از ترکیب نهایی آهنگ، سیگنال‌های سازها و آواز را بازسازی کند؛ این کار برای ویرایش یا پردازش مستقل هر بخش کاربرد دارد. عدد 14.97 dB در عنوان آمده، اما متن ورودی نام معیار، مجموعه‌داده و شرایط آزمون را مشخص نمی‌کند؛ بنابراین نباید آن را با نتیجه مدل‌های دیگر مقایسه کرد یا نوع معیار را حدس زد.",
+        "title": "مدل Stem Fission از Meta آهنگ را به چهار بخش صوتی جدا می‌کند",
+        "why_it_matters": "اگر نتیجه گزارش‌شده در ارزیابی‌های قابل‌مقایسه تأیید شود، جداسازی چهار بخش پرکاربرد می‌تواند آماده‌سازی موسیقی برای تدوین یا پردازش صوتی را آسان‌تر کند. اما بدون دانستن معیار، داده آزمون و شرایط مقایسه، نمی‌توان برتری ادعاشده را مبنای انتخاب مدل قرار داد."
+      },
+      "updated_at": "2027-01-01T17:47:36.206583+00:00"
     },
     "51356111a706be984783abb42f89bfbabe4c00f6e40390d745d29bff5d55a74b": {
       "canonical_link": "https://alphasignal.ai/repo/cmu-s-baratilab-ships-32-verified-mechanical-engineering-skills-for-ai-coding",
@@ -2879,6 +3418,103 @@
       "story": null,
       "updated_at": "2026-12-30T20:50:49.352907+00:00"
     },
+    "59f3e36a791df126d7a4589513443ab38eb1aec8b5cc580c0651a65d7e5e6355": {
+      "canonical_link": "https://37signals.com/notice/2026-12-30/post-mortem",
+      "created_at": "2027-01-01T17:47:26.587194+00:00",
+      "decision": {
+        "category": "Security",
+        "confidence": 45,
+        "developer_value_fa": "در مرور امنیتی سامانه خود، مسیرهای دسترسی به اطلاعات حساب و نحوه تشخیص و مهار افشا را بررسی کنید؛ برای استخراج اقدام اصلاحی مشخص از این مورد، ابتدا جزئیات گزارش اصلی لازم است.",
+        "entity_context_fa": "37signals یک شرکت نرم‌افزاری است و پیوند خبر به صفحه‌ای در دامنه رسمی آن با عنوان گزارش پس از حادثه اشاره می‌کند. متن ورودی جزئیاتی درباره سامانه‌های درگیر، علت افشا یا اقدام‌های اصلاحی ارائه نمی‌دهد.",
+        "evidence_type": "community_unverified",
+        "importance_score": 6.2,
+        "index": 2,
+        "industry_impact_score": 5.0,
+        "keep": true,
+        "personal_reason_fa": "",
+        "selection_reason_fa": "خود عنوان از افشای اطلاعات حساب مشتریان در یک رخداد مشخص خبر می‌دهد؛ همین موضوع برای مهندسان نرم‌افزار دلیل عملی‌ای برای مرور کنترل دسترسی و آمادگی واکنش به افشا فراهم می‌کند، هرچند علت رخداد در ورودی روشن نیست.",
+        "summary_fa": "عنوان گزارش می‌گوید 37signals در ۳۰ دسامبر اطلاعات حساب مشتریان را در معرض دسترسی قرار داده است. پیوند ارائه‌شده به صفحه‌ای با عنوان گزارش پس از حادثه در دامنه 37signals می‌رود، اما خلاصه ورودی فقط عنوان را نقل می‌کند. بنابراین مشخص نیست چه اطلاعاتی افشا شده، چه تعداد مشتری یا سامانه‌ای تحت تأثیر بوده، علت رخداد چه بوده یا شرکت چه اقدام‌هایی انجام داده است. از این داده‌ها نمی‌توان درباره شدت یا دامنه واقعی حادثه نتیجه‌گیری کرد.",
+        "technical_depth_score": 1.0,
+        "technical_note_fa": "عنوان، وقوع افشای اطلاعات حساب را گزارش می‌کند، اما جزئیات فنی لازم برای تحلیل علت ریشه‌ای—مانند نوع داده، مسیر دسترسی یا نقص کنترلی—در متن موجود نیست. لینک گزارش پس از حادثه به‌تنهایی تأیید مستقلی برای دامنه ادعا فراهم نمی‌کند.",
+        "title_fa": "37signals از افشای اطلاعات حساب مشتریان در ۳۰ دسامبر خبر داد",
+        "why_it_matters_fa": "افشای اطلاعات حساب مشتریان می‌تواند به حریم خصوصی و اعتماد کاربران آسیب بزند و بررسی کنترل‌های دسترسی و مسیرهای مواجهه با داده را مهم می‌کند. اما چون علت و دامنه رخداد در ورودی نیامده، از آن نمی‌توان درس فنی مشخصی درباره ریشه حادثه استخراج کرد."
+      },
+      "fingerprint": "f4bbaff33fff9ae2c52e95230f282c7b6938a98f6d4a4118a15aae1e85cb7982",
+      "input": {
+        "excerpt": "Article URL: https://37signals.com/notice/2026-12-30/post-mortem Comments URL: https://news.ycombinator.com/item?id=51147603 Points: 81 # Comments: 25",
+        "item_kind": "news",
+        "link": "https://37signals.com/notice/2026-12-30/post-mortem",
+        "published": "2027-01-01T15:11:12+00:00",
+        "source": "Hacker News: Front Page",
+        "sources": [
+          "Hacker News: Front Page"
+        ],
+        "title": "We exposed customer account details on December 30"
+      },
+      "status": "delivered",
+      "story": {
+        "canonical_links": [
+          "https://37signals.com/notice/2026-12-30/post-mortem"
+        ],
+        "category": "Security",
+        "confidence": 45,
+        "developer_value": "در مرور امنیتی سامانه خود، مسیرهای دسترسی به اطلاعات حساب و نحوه تشخیص و مهار افشا را بررسی کنید؛ برای استخراج اقدام اصلاحی مشخص از این مورد، ابتدا جزئیات گزارش اصلی لازم است.",
+        "entity_context": "37signals یک شرکت نرم‌افزاری است و پیوند خبر به صفحه‌ای در دامنه رسمی آن با عنوان گزارش پس از حادثه اشاره می‌کند. متن ورودی جزئیاتی درباره سامانه‌های درگیر، علت افشا یا اقدام‌های اصلاحی ارائه نمی‌دهد.",
+        "evidence_type": "community_unverified",
+        "importance_score": 6.2,
+        "industry_impact_score": 5.0,
+        "item_kind": "news",
+        "link": "https://37signals.com/notice/2026-12-30/post-mortem",
+        "original_title": "We exposed customer account details on December 30",
+        "personal_reason": "",
+        "published": "2027-01-01T15:11:12+00:00",
+        "selection_reason": "خود عنوان از افشای اطلاعات حساب مشتریان در یک رخداد مشخص خبر می‌دهد؛ همین موضوع برای مهندسان نرم‌افزار دلیل عملی‌ای برای مرور کنترل دسترسی و آمادگی واکنش به افشا فراهم می‌کند، هرچند علت رخداد در ورودی روشن نیست.",
+        "source": "Hacker News: Front Page",
+        "summary": "عنوان گزارش می‌گوید 37signals در ۳۰ دسامبر اطلاعات حساب مشتریان را در معرض دسترسی قرار داده است. پیوند ارائه‌شده به صفحه‌ای با عنوان گزارش پس از حادثه در دامنه 37signals می‌رود، اما خلاصه ورودی فقط عنوان را نقل می‌کند. بنابراین مشخص نیست چه اطلاعاتی افشا شده، چه تعداد مشتری یا سامانه‌ای تحت تأثیر بوده، علت رخداد چه بوده یا شرکت چه اقدام‌هایی انجام داده است. از این داده‌ها نمی‌توان درباره شدت یا دامنه واقعی حادثه نتیجه‌گیری کرد.",
+        "technical_depth_score": 1.0,
+        "technical_note": "عنوان، وقوع افشای اطلاعات حساب را گزارش می‌کند، اما جزئیات فنی لازم برای تحلیل علت ریشه‌ای—مانند نوع داده، مسیر دسترسی یا نقص کنترلی—در متن موجود نیست. لینک گزارش پس از حادثه به‌تنهایی تأیید مستقلی برای دامنه ادعا فراهم نمی‌کند.",
+        "title": "37signals از افشای اطلاعات حساب مشتریان در ۳۰ دسامبر خبر داد",
+        "why_it_matters": "افشای اطلاعات حساب مشتریان می‌تواند به حریم خصوصی و اعتماد کاربران آسیب بزند و بررسی کنترل‌های دسترسی و مسیرهای مواجهه با داده را مهم می‌کند. اما چون علت و دامنه رخداد در ورودی نیامده، از آن نمی‌توان درس فنی مشخصی درباره ریشه حادثه استخراج کرد."
+      },
+      "updated_at": "2027-01-01T17:47:39.575340+00:00"
+    },
+    "5b127232d9d9f501a216b9f9966c8564173ff195425ce06c2811b7d842636e94": {
+      "canonical_link": "https://standardebooks.org/blog/public-domain-day-2027",
+      "created_at": "2027-01-01T17:47:26.587194+00:00",
+      "decision": {
+        "category": "Industry",
+        "confidence": 95,
+        "developer_value_fa": "",
+        "entity_context_fa": "",
+        "evidence_type": "community_unverified",
+        "importance_score": 2.0,
+        "index": 3,
+        "industry_impact_score": 3.0,
+        "keep": false,
+        "personal_reason_fa": "",
+        "selection_reason_fa": "",
+        "summary_fa": "",
+        "technical_depth_score": 0.0,
+        "technical_note_fa": "",
+        "title_fa": "",
+        "why_it_matters_fa": ""
+      },
+      "fingerprint": "c4782fc3dcf3cb28996f213cf9319033f73b593b18c85ac8a0751ddc84cd59b9",
+      "input": {
+        "excerpt": "Article URL: https://standardebooks.org/blog/public-domain-day-2027 Comments URL: https://news.ycombinator.com/item?id=51147592 Points: 82 # Comments: 13",
+        "item_kind": "news",
+        "link": "https://standardebooks.org/blog/public-domain-day-2027",
+        "published": "2027-01-01T15:09:29+00:00",
+        "source": "Hacker News: Front Page",
+        "sources": [
+          "Hacker News: Front Page"
+        ],
+        "title": "Public Domain Day 2027 in Literature"
+      },
+      "status": "rejected",
+      "story": null,
+      "updated_at": "2027-01-01T17:47:26.587194+00:00"
+    },
     "5be20d1f760a04f11003357591f8552fbf6ac65638f25ad6eab43173f3f58502": {
       "canonical_link": "https://the-decoder.com/alibaba-says-qwen-image-3-5-can-preserve-image-details-through-hundreds-of-edits",
       "created_at": "2026-12-30T17:15:02.257620+00:00",
@@ -3320,6 +3956,80 @@
       "status": "rejected",
       "story": null,
       "updated_at": "2026-12-31T22:52:48.522376+00:00"
+    },
+    "676a053be9394371abb6eda05112f1a436c5947acac860c5fdabd81bcf6158b0": {
+      "canonical_link": "https://microsoft.github.io/TRELLIS.3",
+      "created_at": "2027-01-01T17:46:08.546586+00:00",
+      "decision": {
+        "category": "AI Research",
+        "confidence": 15,
+        "developer_value_fa": "",
+        "entity_context_fa": "",
+        "evidence_type": "community_unverified",
+        "importance_score": 2.8,
+        "index": 3,
+        "industry_impact_score": 2.4,
+        "keep": false,
+        "personal_reason_fa": "",
+        "selection_reason_fa": "",
+        "summary_fa": "",
+        "technical_depth_score": 0.5,
+        "technical_note_fa": "",
+        "title_fa": "",
+        "why_it_matters_fa": ""
+      },
+      "fingerprint": "d77672b43462397633894c24061d54dbc1bf0e908348f0a192de4b2be3cc86f2",
+      "input": {
+        "excerpt": "Article URL: https://microsoft.github.io/TRELLIS.3/ Comments URL: https://news.ycombinator.com/item?id=51148915 Points: 25 # Comments: 7",
+        "item_kind": "news",
+        "link": "https://microsoft.github.io/TRELLIS.3/",
+        "published": "2027-01-01T17:06:58+00:00",
+        "source": "Hacker News: Front Page",
+        "sources": [
+          "Hacker News: Front Page"
+        ],
+        "title": "TRELLIS.3"
+      },
+      "status": "rejected",
+      "story": null,
+      "updated_at": "2027-01-01T17:46:08.546586+00:00"
+    },
+    "6941790dfde505bcf77dfb7546ceaacde6a1fa307bdbb5854dd5cd6d649d2de0": {
+      "canonical_link": "https://codemanship.wordpress.com/2027/01/01/what-if-the-bottleneck-is-software-demand-not-supply",
+      "created_at": "2027-01-01T17:47:09.894099+00:00",
+      "decision": {
+        "category": "Engineering Practice",
+        "confidence": 20,
+        "developer_value_fa": "",
+        "entity_context_fa": "",
+        "evidence_type": "community_unverified",
+        "importance_score": 3.0,
+        "index": 4,
+        "industry_impact_score": 2.0,
+        "keep": false,
+        "personal_reason_fa": "",
+        "selection_reason_fa": "",
+        "summary_fa": "",
+        "technical_depth_score": 0.0,
+        "technical_note_fa": "",
+        "title_fa": "",
+        "why_it_matters_fa": ""
+      },
+      "fingerprint": "708aa656eda44ebac7e0d3eef456bb8bf428c3ede31b3218e766160c0518d4b4",
+      "input": {
+        "excerpt": "Article URL: https://codemanship.wordpress.com/2027/01/01/what-if-the-bottleneck-is-software-demand-not-supply/ Comments URL: https://news.ycombinator.com/item?id=51147917 Points: 51 # Comments: 36",
+        "item_kind": "news",
+        "link": "https://codemanship.wordpress.com/2027/01/01/what-if-the-bottleneck-is-software-demand-not-supply/",
+        "published": "2027-01-01T15:43:02+00:00",
+        "source": "Hacker News: Front Page",
+        "sources": [
+          "Hacker News: Front Page"
+        ],
+        "title": "What if the bottleneck is software demand, not supply?"
+      },
+      "status": "rejected",
+      "story": null,
+      "updated_at": "2027-01-01T17:47:09.894099+00:00"
     },
     "69d51c305ea19421257cbc8c326b79c17c2928658740db33ef6bd7bc5e5c96f8": {
       "canonical_link": "https://huggingface.co/vllm-sr/mobius-1-flash",
@@ -3831,6 +4541,43 @@
       "story": null,
       "updated_at": "2026-12-31T22:54:44.438959+00:00"
     },
+    "739a2bee42024203329b9ec63e34dde6b544c0208ebfb582715d12029535baf4": {
+      "canonical_link": "https://www.theverge.com/policy/1062472/state-tech-ai-laws-2027",
+      "created_at": "2027-01-01T17:45:43.026581+00:00",
+      "decision": {
+        "category": "Industry",
+        "confidence": 57,
+        "developer_value_fa": "",
+        "entity_context_fa": "",
+        "evidence_type": "verified_source",
+        "importance_score": 5.6,
+        "index": 0,
+        "industry_impact_score": 6.5,
+        "keep": false,
+        "personal_reason_fa": "",
+        "selection_reason_fa": "",
+        "summary_fa": "",
+        "technical_depth_score": 2.0,
+        "technical_note_fa": "",
+        "title_fa": "",
+        "why_it_matters_fa": ""
+      },
+      "fingerprint": "bcf1d63efff9ae3e75c17017551a40f5b883df54bb9da7107dcdece75fcd08a7",
+      "input": {
+        "excerpt": "As of today, AI and social media users in many states are living under new rules meant to limit online mental health hazards, rising energy costs, undisclosed AI deepfakes, and more. The laws include bans on algorithmic social media feeds for kids, demands for transparency for frontier AI model companies, and restrictions on how AI […]",
+        "item_kind": "news",
+        "link": "https://www.theverge.com/policy/1062472/state-tech-ai-laws-2027",
+        "published": "2027-01-01T13:00:00+00:00",
+        "source": "AI | The Verge",
+        "sources": [
+          "AI | The Verge"
+        ],
+        "title": "Meet the new tech laws of 2027"
+      },
+      "status": "rejected",
+      "story": null,
+      "updated_at": "2027-01-01T17:45:43.026581+00:00"
+    },
     "7421dac936c07dae924950bf118ee9278219e6e521723137da9956a241cc88d7": {
       "canonical_link": "https://alphasignal.ai/model/ant-group-s-agent-venus-scores-83-1-on-desktop-control-with-just-3b-active",
       "created_at": "2026-12-31T09:46:56.907444+00:00",
@@ -4066,6 +4813,66 @@
       "story": null,
       "updated_at": "2027-01-01T08:56:29.828609+00:00"
     },
+    "79943101c1290f27c14e93ec51be3aeffaf12b2767dc7db53e69d96a28096544": {
+      "canonical_link": "https://the-decoder.com/four-people-a-few-weeks-and-under-8-million-in-hardware-river-1-marks-river-ais-first-push-for-more-efficient-ai-training",
+      "created_at": "2027-01-01T17:46:34.621923+00:00",
+      "decision": {
+        "category": "AI Models",
+        "confidence": 48,
+        "developer_value_fa": "برای برنامه‌ریزی آموزش مدل، ارقام هزینه، زمان و اندازه تیم را فقط پس از روشن‌شدن سخت‌افزار، حجم محاسبات و معیار ارزیابی با گزینه‌های دیگر مقایسه کنید؛ متن فعلی این داده‌ها را فراهم نمی‌کند.",
+        "entity_context_fa": "River-1 مدلی از شرکت River AI است که در خبر به‌عنوان نخستین تلاش شرکت برای آموزش کارآمدتر مدل‌های هوش مصنوعی معرفی می‌شود. متن ورودی تعداد پارامترها را گزارش می‌کند، اما معماری، کاربرد دقیق و جزئیات روش آموزش را شرح نمی‌دهد.",
+        "evidence_type": "verified_source",
+        "importance_score": 6.5,
+        "index": 4,
+        "industry_impact_score": 5.4,
+        "keep": true,
+        "personal_reason_fa": "",
+        "selection_reason_fa": "گزارش، اندازه مدل و سه شاخص عملی—اندازه تیم، مدت آموزش و هزینه سخت‌افزار—را برای یک پروژه مشخص ارائه می‌کند؛ این‌ها پرسش‌های مفیدی برای برآورد بودجه آموزش‌اند، هرچند مبنای مقایسه عملکرد در ورودی موجود نیست.",
+        "summary_fa": "River AI می‌گوید مدل 2.66 تریلیون‌پارامتری River-1 را تیمی چهار‌نفره و طی چند هفته آموزش داده و هزینه سخت‌افزار کمتر از ۸ میلیون دلار بوده است. شرکت همچنین ادعا می‌کند مدل از همه مدل‌های متن‌بازی که آزموده، بهتر عمل کرده است. متن ورودی معیار این مقایسه، مدل‌های آزموده‌شده، حجم محاسبات یا جزئیات سخت‌افزار را مشخص نمی‌کند؛ پس این ادعاها را نمی‌توان نتیجه‌ای مستقل یا قابل‌مقایسه تلقی کرد. گزارش The Decoder این پروژه را تلاشی برای رقابت از راه کاهش هزینه و زمان آموزش توصیف می‌کند.",
+        "technical_depth_score": 3.0,
+        "technical_note_fa": "تعداد پارامترها به‌تنهایی کیفیت یا هزینه آموزش را تعیین نمی‌کند؛ برای سنجش ادعای River AI باید دانست مدل با چه داده و مقدار محاسباتی آموزش دیده و در چه آزمون‌هایی مقایسه شده است. این جزئیات در متن ورودی نیامده‌اند و نتیجه «بهتر از همه مدل‌های متن‌باز آزموده‌شده» ادعای شرکت است، نه تأیید مستقل.",
+        "title_fa": "River AI مدعی آموزش مدل 2.66 تریلیون‌پارامتری River-1 با کمتر از ۸ میلیون دلار سخت‌افزار است",
+        "why_it_matters_fa": "اگر هزینه و زمان اعلام‌شده با کیفیتی قابل‌مقایسه به‌دست آمده باشد، این پروژه می‌تواند نشان دهد آموزش مدل‌های بزرگ لزوماً به تیم‌های بسیار بزرگ نیاز ندارد. اما تا وقتی معیار کیفیت و جزئیات محاسبات روشن نباشد، ادعای برتری برای تصمیم درباره انتخاب مدل یا بودجه آموزش کافی نیست."
+      },
+      "fingerprint": "14d3b806d083cc044ac0f3775f05d7329d7450fc0670811c32f220b688ce0af2",
+      "input": {
+        "excerpt": "The US startup says its 2.66-trillion-parameter model beat every open model it tested. CEO Igor Babuschkin, who co-founded xAI, sees faster, cheaper training as the key to competing with AI labs that keep their models closed. The article Four people, a few weeks, and under $8 million in hardware: River-1 marks River AI's first push for more efficient AI training appeared first on The Decoder .",
+        "item_kind": "news",
+        "link": "https://the-decoder.com/four-people-a-few-weeks-and-under-8-million-in-hardware-river-1-marks-river-ais-first-push-for-more-efficient-ai-training/",
+        "published": "2027-01-01T14:58:32+00:00",
+        "source": "The Decoder",
+        "sources": [
+          "The Decoder"
+        ],
+        "title": "Four people, a few weeks, and under $8 million in hardware: River-1 marks River AI's first push for more efficient AI training"
+      },
+      "status": "delivered",
+      "story": {
+        "canonical_links": [
+          "https://the-decoder.com/four-people-a-few-weeks-and-under-8-million-in-hardware-river-1-marks-river-ais-first-push-for-more-efficient-ai-training"
+        ],
+        "category": "AI Models",
+        "confidence": 48,
+        "developer_value": "برای برنامه‌ریزی آموزش مدل، ارقام هزینه، زمان و اندازه تیم را فقط پس از روشن‌شدن سخت‌افزار، حجم محاسبات و معیار ارزیابی با گزینه‌های دیگر مقایسه کنید؛ متن فعلی این داده‌ها را فراهم نمی‌کند.",
+        "entity_context": "River-1 مدلی از شرکت River AI است که در خبر به‌عنوان نخستین تلاش شرکت برای آموزش کارآمدتر مدل‌های هوش مصنوعی معرفی می‌شود. متن ورودی تعداد پارامترها را گزارش می‌کند، اما معماری، کاربرد دقیق و جزئیات روش آموزش را شرح نمی‌دهد.",
+        "evidence_type": "verified_source",
+        "importance_score": 6.5,
+        "industry_impact_score": 5.4,
+        "item_kind": "news",
+        "link": "https://the-decoder.com/four-people-a-few-weeks-and-under-8-million-in-hardware-river-1-marks-river-ais-first-push-for-more-efficient-ai-training/",
+        "original_title": "Four people, a few weeks, and under $8 million in hardware: River-1 marks River AI's first push for more efficient AI training",
+        "personal_reason": "",
+        "published": "2027-01-01T14:58:32+00:00",
+        "selection_reason": "گزارش، اندازه مدل و سه شاخص عملی—اندازه تیم، مدت آموزش و هزینه سخت‌افزار—را برای یک پروژه مشخص ارائه می‌کند؛ این‌ها پرسش‌های مفیدی برای برآورد بودجه آموزش‌اند، هرچند مبنای مقایسه عملکرد در ورودی موجود نیست.",
+        "source": "The Decoder",
+        "summary": "River AI می‌گوید مدل 2.66 تریلیون‌پارامتری River-1 را تیمی چهار‌نفره و طی چند هفته آموزش داده و هزینه سخت‌افزار کمتر از ۸ میلیون دلار بوده است. شرکت همچنین ادعا می‌کند مدل از همه مدل‌های متن‌بازی که آزموده، بهتر عمل کرده است. متن ورودی معیار این مقایسه، مدل‌های آزموده‌شده، حجم محاسبات یا جزئیات سخت‌افزار را مشخص نمی‌کند؛ پس این ادعاها را نمی‌توان نتیجه‌ای مستقل یا قابل‌مقایسه تلقی کرد. گزارش The Decoder این پروژه را تلاشی برای رقابت از راه کاهش هزینه و زمان آموزش توصیف می‌کند.",
+        "technical_depth_score": 3.0,
+        "technical_note": "تعداد پارامترها به‌تنهایی کیفیت یا هزینه آموزش را تعیین نمی‌کند؛ برای سنجش ادعای River AI باید دانست مدل با چه داده و مقدار محاسباتی آموزش دیده و در چه آزمون‌هایی مقایسه شده است. این جزئیات در متن ورودی نیامده‌اند و نتیجه «بهتر از همه مدل‌های متن‌باز آزموده‌شده» ادعای شرکت است، نه تأیید مستقل.",
+        "title": "River AI مدعی آموزش مدل 2.66 تریلیون‌پارامتری River-1 با کمتر از ۸ میلیون دلار سخت‌افزار است",
+        "why_it_matters": "اگر هزینه و زمان اعلام‌شده با کیفیتی قابل‌مقایسه به‌دست آمده باشد، این پروژه می‌تواند نشان دهد آموزش مدل‌های بزرگ لزوماً به تیم‌های بسیار بزرگ نیاز ندارد. اما تا وقتی معیار کیفیت و جزئیات محاسبات روشن نباشد، ادعای برتری برای تصمیم درباره انتخاب مدل یا بودجه آموزش کافی نیست."
+      },
+      "updated_at": "2027-01-01T17:47:33.534781+00:00"
+    },
     "79bde01e72b89b2248b7cea7089b4020669d85b206aded8bc8c70792deff78d9": {
       "canonical_link": "https://github.com/OpenBMB/MiniCPM-o",
       "created_at": "2026-12-31T22:54:28.727726+00:00",
@@ -4125,6 +4932,66 @@
         "why_it_matters": "ترکیب ورودی دیداری و صوتی با پاسخ گفتاری، این مدل را برای بررسی تعامل چندوجهی جالب می‌کند؛ اما ترندشدن در GitHub شاهدی بر کیفیت یا انتشار جدید نیست. نبود اطلاعات آزمون و اجرا مانع ارزیابی هزینه و قابلیت اتکای آن می‌شود."
       },
       "updated_at": "2026-12-31T22:54:59.494711+00:00"
+    },
+    "7bc6ab6f65340a9234235557a59a8f54e2dd5fdcd24776671aa7901b5e6e1c26": {
+      "canonical_link": "https://github.com/google/osv-scanner",
+      "created_at": "2027-01-01T17:46:50.963757+00:00",
+      "decision": {
+        "category": "Security",
+        "confidence": 75,
+        "developer_value_fa": "اگر برای پروژه به اسکن آسیب‌پذیری وابستگی‌ها نیاز دارید، OSV-Scanner را در کنار اسکنر فعلی‌تان روی یک مخزن نمونه ارزیابی کنید؛ پوشش وابستگی‌ها و میزان هشدارهای نادرست را پیش از افزودن به CI بسنجید.",
+        "entity_context_fa": "OSV-Scanner ابزاری متن‌باز با زبان Go برای یافتن آسیب‌پذیری‌های نرم‌افزاری است و از داده‌های OSV.dev استفاده می‌کند. برای تیم‌هایی مناسب است که می‌خواهند وابستگی‌های پروژه را از نظر آسیب‌پذیری‌های شناخته‌شده بررسی کنند؛ جزئیات ورودی‌ها و شیوهٔ گزارش‌دهی در متن مشخص نیست.",
+        "evidence_type": "verified_source",
+        "importance_score": 6.2,
+        "index": 0,
+        "industry_impact_score": 5.0,
+        "keep": true,
+        "personal_reason_fa": "",
+        "selection_reason_fa": "با وجود نبود انتشار تازه، ورودی ابزار مشخصی برای اسکن آسیب‌پذیری وابستگی‌ها و منبع دادهٔ آن را معرفی می‌کند؛ این برای انتخاب و ارزیابی کنترل امنیتی در CI کاربرد مستقیم دارد.",
+        "summary_fa": "این ورودی معرفی انتشار تازه‌ای نیست؛ OSV-Scanner در فهرست روزانهٔ پروژه‌های پرطرفدار GitHub دیده شده است. شرح موجود آن را اسکنری نوشته‌شده با Go معرفی می‌کند که برای یافتن آسیب‌پذیری‌ها از داده‌های OSV.dev بهره می‌گیرد. متن دربارهٔ نسخهٔ جدید، قابلیت‌های اخیر یا نتایج آزمون پروژه چیزی نمی‌گوید؛ بنابراین این مورد صرفاً توجه به یک ابزار امنیت زنجیرهٔ تأمین نرم‌افزار است، نه خبر تغییر فنی.",
+        "technical_depth_score": 3.0,
+        "technical_note_fa": "OSV.dev منبع دادهٔ آسیب‌پذیری‌های متن‌باز است؛ اسکنرهایی از این دست، وابستگی‌های پروژه را با رکوردهای آسیب‌پذیری تطبیق می‌دهند تا موارد نیازمند بررسی را پیدا کنند. ورودی مشخص نمی‌کند OSV-Scanner کدام قالب‌های وابستگی را می‌خواند یا تطبیق و گزارش‌دهی را دقیقاً چگونه انجام می‌دهد.",
+        "title_fa": "OSV-Scanner: اسکنر آسیب‌پذیری‌های وابستگی‌های نرم‌افزاری",
+        "why_it_matters_fa": "بررسی وابستگی‌ها در برابر داده‌های آسیب‌پذیری شناخته‌شده می‌تواند بخشی از کنترل امنیتی پروژه باشد. بااین‌حال، محبوب‌شدن روزانه به‌تنهایی چیزی دربارهٔ کیفیت تشخیص، پوشش داده یا برتری ابزار نشان نمی‌دهد."
+      },
+      "fingerprint": "3b7e0b6610590084a7b5b18caffcb0ac0c869820742a522ce4a093c7335facfd",
+      "input": {
+        "excerpt": "Vulnerability scanner written in Go which uses the data provided by https://osv.dev Language: Go. Stars: 12,495. Daily trending snapshot: currently popular on GitHub; this does not mean the repository was newly created.",
+        "item_kind": "daily_trend",
+        "link": "https://github.com/google/osv-scanner",
+        "published": "",
+        "source": "GitHub Trending (Daily)",
+        "sources": [
+          "GitHub Trending (Daily)"
+        ],
+        "title": "GitHub Trending: google / osv-scanner"
+      },
+      "status": "delivered",
+      "story": {
+        "canonical_links": [
+          "https://github.com/google/osv-scanner"
+        ],
+        "category": "Security",
+        "confidence": 75,
+        "developer_value": "اگر برای پروژه به اسکن آسیب‌پذیری وابستگی‌ها نیاز دارید، OSV-Scanner را در کنار اسکنر فعلی‌تان روی یک مخزن نمونه ارزیابی کنید؛ پوشش وابستگی‌ها و میزان هشدارهای نادرست را پیش از افزودن به CI بسنجید.",
+        "entity_context": "OSV-Scanner ابزاری متن‌باز با زبان Go برای یافتن آسیب‌پذیری‌های نرم‌افزاری است و از داده‌های OSV.dev استفاده می‌کند. برای تیم‌هایی مناسب است که می‌خواهند وابستگی‌های پروژه را از نظر آسیب‌پذیری‌های شناخته‌شده بررسی کنند؛ جزئیات ورودی‌ها و شیوهٔ گزارش‌دهی در متن مشخص نیست.",
+        "evidence_type": "verified_source",
+        "importance_score": 6.2,
+        "industry_impact_score": 5.0,
+        "item_kind": "daily_trend",
+        "link": "https://github.com/google/osv-scanner",
+        "original_title": "GitHub Trending: google / osv-scanner",
+        "personal_reason": "",
+        "published": "",
+        "selection_reason": "با وجود نبود انتشار تازه، ورودی ابزار مشخصی برای اسکن آسیب‌پذیری وابستگی‌ها و منبع دادهٔ آن را معرفی می‌کند؛ این برای انتخاب و ارزیابی کنترل امنیتی در CI کاربرد مستقیم دارد.",
+        "source": "GitHub Trending (Daily)",
+        "summary": "این ورودی معرفی انتشار تازه‌ای نیست؛ OSV-Scanner در فهرست روزانهٔ پروژه‌های پرطرفدار GitHub دیده شده است. شرح موجود آن را اسکنری نوشته‌شده با Go معرفی می‌کند که برای یافتن آسیب‌پذیری‌ها از داده‌های OSV.dev بهره می‌گیرد. متن دربارهٔ نسخهٔ جدید، قابلیت‌های اخیر یا نتایج آزمون پروژه چیزی نمی‌گوید؛ بنابراین این مورد صرفاً توجه به یک ابزار امنیت زنجیرهٔ تأمین نرم‌افزار است، نه خبر تغییر فنی.",
+        "technical_depth_score": 3.0,
+        "technical_note": "OSV.dev منبع دادهٔ آسیب‌پذیری‌های متن‌باز است؛ اسکنرهایی از این دست، وابستگی‌های پروژه را با رکوردهای آسیب‌پذیری تطبیق می‌دهند تا موارد نیازمند بررسی را پیدا کنند. ورودی مشخص نمی‌کند OSV-Scanner کدام قالب‌های وابستگی را می‌خواند یا تطبیق و گزارش‌دهی را دقیقاً چگونه انجام می‌دهد.",
+        "title": "OSV-Scanner: اسکنر آسیب‌پذیری‌های وابستگی‌های نرم‌افزاری",
+        "why_it_matters": "بررسی وابستگی‌ها در برابر داده‌های آسیب‌پذیری شناخته‌شده می‌تواند بخشی از کنترل امنیتی پروژه باشد. بااین‌حال، محبوب‌شدن روزانه به‌تنهایی چیزی دربارهٔ کیفیت تشخیص، پوشش داده یا برتری ابزار نشان نمی‌دهد."
+      },
+      "updated_at": "2027-01-01T17:47:37.287270+00:00"
     },
     "817a415e3c5d252aeb00da38506d3c45d440b78b0be0b9d7e697c405832e1286": {
       "canonical_link": "https://www.producthunt.com/products/vm-bridge",
@@ -4338,6 +5205,43 @@
       },
       "updated_at": "2027-01-01T08:57:30.330708+00:00"
     },
+    "873138bddc26e270f5968c26283b065aa6b05d50c8ddcf3781487dbc7914e423": {
+      "canonical_link": "https://www.argeliuslabs.com/i-built-an-image-forensics-tool-then-it-lost-a-boat",
+      "created_at": "2027-01-01T17:45:43.026581+00:00",
+      "decision": {
+        "category": "Security",
+        "confidence": 20,
+        "developer_value_fa": "",
+        "entity_context_fa": "",
+        "evidence_type": "community_unverified",
+        "importance_score": 3.8,
+        "index": 2,
+        "industry_impact_score": 2.5,
+        "keep": false,
+        "personal_reason_fa": "",
+        "selection_reason_fa": "",
+        "summary_fa": "",
+        "technical_depth_score": 1.0,
+        "technical_note_fa": "",
+        "title_fa": "",
+        "why_it_matters_fa": ""
+      },
+      "fingerprint": "cc6001e79176c19e956f73971e7fd92f7b4acab6495edcfa9e0ccb0b19a8d23d",
+      "input": {
+        "excerpt": "Article URL: https://www.argeliuslabs.com/i-built-an-image-forensics-tool-then-it-lost-a-boat/ Comments URL: https://news.ycombinator.com/item?id=51149053 Points: 3 # Comments: 1",
+        "item_kind": "news",
+        "link": "https://www.argeliuslabs.com/i-built-an-image-forensics-tool-then-it-lost-a-boat/",
+        "published": "2027-01-01T17:17:01+00:00",
+        "source": "Hacker News: Front Page",
+        "sources": [
+          "Hacker News: Front Page"
+        ],
+        "title": "I Built an Image Forensics Tool. Then It Lost a Boat"
+      },
+      "status": "rejected",
+      "story": null,
+      "updated_at": "2027-01-01T17:45:43.026581+00:00"
+    },
     "883136570bdb24c819a54f4873c34d35be56fbc9fd6ccf8ce1f680ac76f6b5cf": {
       "canonical_link": "https://www.theverge.com/tech/1063485/google-pixel-ai-removes-camera-coach-feature",
       "created_at": "2026-12-30T17:15:11.422328+00:00",
@@ -4372,6 +5276,66 @@
       "story": null,
       "updated_at": "2026-12-30T17:15:11.422328+00:00"
     },
+    "8983c455406ae9ac5ce74a4f2439f1c3eaeef1a6d1465dbb0fc48af1915baeed": {
+      "canonical_link": "https://github.com/t8y2/motty",
+      "created_at": "2027-01-01T17:46:08.546586+00:00",
+      "decision": {
+        "category": "Developer Tools",
+        "confidence": 68,
+        "developer_value_fa": "اگر تیم شما چند ابزار دسترسی راه‌دور را جداگانه به کار می‌برد، می‌توانید motty را در محیط آزمایشی از نظر پوشش پروتکل‌ها، مدیریت رازها و سطح دسترسی دستیار بررسی کنید. به‌ویژه روشن کنید اتصال MCP چه ابزارهایی را در اختیار مدل می‌گذارد.",
+        "entity_context_fa": "motty یک برنامه دسکتاپ Go برای دسترسی راه‌دور است. طبق توضیح ورودی، قابلیت‌هایی مثل SSH، انتقال فایل با SFTP، port forwarding و اتصال VNC/RDP را در یک پنجره جمع می‌کند و نسخه‌ای هم دارد که از راه مرورگر و Docker اجرا می‌شود.",
+        "evidence_type": "community_unverified",
+        "importance_score": 6.3,
+        "index": 2,
+        "industry_impact_score": 3.4,
+        "keep": true,
+        "personal_reason_fa": "",
+        "selection_reason_fa": "ترکیب SSH/SFTP، port forwarding، VNC/RDP و دستیار دارای MCP در یک برنامه واحد، همراه با اجرای بومی یا مرورگری در Docker، یک گزینه مشخص برای ارزیابی در گردش‌کار مدیریت راه‌دور می‌سازد؛ هرچند ورودی درباره امنیت و جزئیات اتصال‌ها چیزی نمی‌گوید.",
+        "summary_fa": "توضیح پروژه motty مجموعه‌ای از ابزارهای دسترسی راه‌دور را در یک برنامه بومی معرفی می‌کند: SSH، SFTP، port forwarding و اتصال به دسکتاپ‌های VNC/RDP. در همان پنجره، دستیار هوش مصنوعی و پشتیبانی از MCP نیز ذکر شده است؛ MCP راهی استاندارد برای وصل‌کردن برنامه‌های هوش مصنوعی به ابزارها و منابع داده است، اما ورودی نمی‌گوید motty دقیقاً چه اتصال‌هایی فراهم می‌کند. برنامه با Go ساخته شده و بنا بر توضیح، بدون webview اجرا می‌شود؛ امکان اجرا در مرورگر از طریق Docker هم ذکر شده است. این مورد از فهرست روزانه GitHub Trending آمده و شاهدی بر انتشار تازه یا میزان استفاده واقعی نیست.",
+        "technical_depth_score": 3.8,
+        "technical_note_fa": "SSH برای اتصال امن به سیستم‌های راه‌دور، SFTP برای انتقال فایل و port forwarding برای عبور دادن ترافیک شبکه از یک اتصال SSH به کار می‌روند؛ VNC/RDP هم دسترسی به محیط دسکتاپ راه‌دور می‌دهند. اجرای بومی بدون webview و اجرای مرورگری از طریق Docker دو شیوه استقرار متفاوت‌اند، اما توضیح ورودی جزئیات معماری یا محدودیت‌های هرکدام را مشخص نمی‌کند.",
+        "title_fa": "motty ابزارهای دسترسی راه‌دور، دسکتاپ و MCP را در یک برنامه Go جمع می‌کند",
+        "why_it_matters_fa": "برای تیم‌هایی که هم‌زمان با سرورها، فایل‌ها و دسکتاپ‌های راه‌دور کار می‌کنند، یک رابط واحد ممکن است جابه‌جایی میان ابزارها را کم کند. در مقابل، ورودی درباره مدیریت اعتبارنامه‌ها، مدل امنیتی یا دامنه قابلیت‌های دستیار و MCP اطلاعاتی نمی‌دهد."
+      },
+      "fingerprint": "800d571cac7c4bb542d5b2b63f473cbb5822b10b76bdb69512752f81589dbd84",
+      "input": {
+        "excerpt": "SSH, SFTP, port forwarding, VNC/RDP, AI assistant and MCP in one native window — Go desktop app on Viva, no webview. Also runs in a browser via Docker. Language: Go. Stars: 6,784. Daily trending snapshot: currently popular on GitHub; this does not mean the repository was newly created.",
+        "item_kind": "daily_trend",
+        "link": "https://github.com/t8y2/motty",
+        "published": "",
+        "source": "GitHub Trending (Daily)",
+        "sources": [
+          "GitHub Trending (Daily)"
+        ],
+        "title": "GitHub Trending: t8y2 / motty"
+      },
+      "status": "delivered",
+      "story": {
+        "canonical_links": [
+          "https://github.com/t8y2/motty"
+        ],
+        "category": "Developer Tools",
+        "confidence": 68,
+        "developer_value": "اگر تیم شما چند ابزار دسترسی راه‌دور را جداگانه به کار می‌برد، می‌توانید motty را در محیط آزمایشی از نظر پوشش پروتکل‌ها، مدیریت رازها و سطح دسترسی دستیار بررسی کنید. به‌ویژه روشن کنید اتصال MCP چه ابزارهایی را در اختیار مدل می‌گذارد.",
+        "entity_context": "motty یک برنامه دسکتاپ Go برای دسترسی راه‌دور است. طبق توضیح ورودی، قابلیت‌هایی مثل SSH، انتقال فایل با SFTP، port forwarding و اتصال VNC/RDP را در یک پنجره جمع می‌کند و نسخه‌ای هم دارد که از راه مرورگر و Docker اجرا می‌شود.",
+        "evidence_type": "community_unverified",
+        "importance_score": 6.3,
+        "industry_impact_score": 3.4,
+        "item_kind": "daily_trend",
+        "link": "https://github.com/t8y2/motty",
+        "original_title": "GitHub Trending: t8y2 / motty",
+        "personal_reason": "",
+        "published": "",
+        "selection_reason": "ترکیب SSH/SFTP، port forwarding، VNC/RDP و دستیار دارای MCP در یک برنامه واحد، همراه با اجرای بومی یا مرورگری در Docker، یک گزینه مشخص برای ارزیابی در گردش‌کار مدیریت راه‌دور می‌سازد؛ هرچند ورودی درباره امنیت و جزئیات اتصال‌ها چیزی نمی‌گوید.",
+        "source": "GitHub Trending (Daily)",
+        "summary": "توضیح پروژه motty مجموعه‌ای از ابزارهای دسترسی راه‌دور را در یک برنامه بومی معرفی می‌کند: SSH، SFTP، port forwarding و اتصال به دسکتاپ‌های VNC/RDP. در همان پنجره، دستیار هوش مصنوعی و پشتیبانی از MCP نیز ذکر شده است؛ MCP راهی استاندارد برای وصل‌کردن برنامه‌های هوش مصنوعی به ابزارها و منابع داده است، اما ورودی نمی‌گوید motty دقیقاً چه اتصال‌هایی فراهم می‌کند. برنامه با Go ساخته شده و بنا بر توضیح، بدون webview اجرا می‌شود؛ امکان اجرا در مرورگر از طریق Docker هم ذکر شده است. این مورد از فهرست روزانه GitHub Trending آمده و شاهدی بر انتشار تازه یا میزان استفاده واقعی نیست.",
+        "technical_depth_score": 3.8,
+        "technical_note": "SSH برای اتصال امن به سیستم‌های راه‌دور، SFTP برای انتقال فایل و port forwarding برای عبور دادن ترافیک شبکه از یک اتصال SSH به کار می‌روند؛ VNC/RDP هم دسترسی به محیط دسکتاپ راه‌دور می‌دهند. اجرای بومی بدون webview و اجرای مرورگری از طریق Docker دو شیوه استقرار متفاوت‌اند، اما توضیح ورودی جزئیات معماری یا محدودیت‌های هرکدام را مشخص نمی‌کند.",
+        "title": "motty ابزارهای دسترسی راه‌دور، دسکتاپ و MCP را در یک برنامه Go جمع می‌کند",
+        "why_it_matters": "برای تیم‌هایی که هم‌زمان با سرورها، فایل‌ها و دسکتاپ‌های راه‌دور کار می‌کنند، یک رابط واحد ممکن است جابه‌جایی میان ابزارها را کم کند. در مقابل، ورودی درباره مدیریت اعتبارنامه‌ها، مدل امنیتی یا دامنه قابلیت‌های دستیار و MCP اطلاعاتی نمی‌دهد."
+      },
+      "updated_at": "2027-01-01T17:47:34.910906+00:00"
+    },
     "8a65a0a78a368085c9be3d8fe3aae87355fb704a733b7beb2472893d237e2953": {
       "canonical_link": "https://github.com/togg53192-cmd/jailbreaks",
       "created_at": "2026-12-30T17:33:50.546117+00:00",
@@ -4405,6 +5369,43 @@
       "status": "rejected",
       "story": null,
       "updated_at": "2026-12-30T17:33:50.546117+00:00"
+    },
+    "8a7dfd7dd9aaed3abedd1e28ab3b934bb4d9c4a50db8b42930c8c2a653934516": {
+      "canonical_link": "https://shellzine.net/chongqing-on-cyberpunk-35mm",
+      "created_at": "2027-01-01T17:47:05.216794+00:00",
+      "decision": {
+        "category": "Industry",
+        "confidence": 20,
+        "developer_value_fa": "",
+        "entity_context_fa": "",
+        "evidence_type": "community_unverified",
+        "importance_score": 1.2,
+        "index": 3,
+        "industry_impact_score": 1.1,
+        "keep": false,
+        "personal_reason_fa": "",
+        "selection_reason_fa": "",
+        "summary_fa": "",
+        "technical_depth_score": 0.5,
+        "technical_note_fa": "",
+        "title_fa": "",
+        "why_it_matters_fa": ""
+      },
+      "fingerprint": "3ddd0808ee47771014e8ed898062eae1654a6bbbbb47bb2cd4e3e97169b92b6f",
+      "input": {
+        "excerpt": "Article URL: https://shellzine.net/chongqing-on-cyberpunk-35mm/ Comments URL: https://news.ycombinator.com/item?id=51148479 Points: 40 # Comments: 11",
+        "item_kind": "news",
+        "link": "https://shellzine.net/chongqing-on-cyberpunk-35mm/",
+        "published": "2027-01-01T16:32:13+00:00",
+        "source": "Hacker News: Front Page",
+        "sources": [
+          "Hacker News: Front Page"
+        ],
+        "title": "Chongqing on Cyberpunk 35mm"
+      },
+      "status": "rejected",
+      "story": null,
+      "updated_at": "2027-01-01T17:47:05.216794+00:00"
     },
     "8b2856a43560f5c4cfe9d1bf7953bf480c6edeb675577b7907f091b7feedb585": {
       "canonical_link": "https://www.producthunt.com/products/dotell",
@@ -4709,6 +5710,80 @@
         "why_it_matters": "محیط‌های تعاملی شبیه‌سازی‌شده می‌توانند راهی برای تمرین و ارزیابی رفتار ربات‌ها پیش از اجرای آن در دنیای واقعی باشند. با این حال، گزارش جزئیات آزمایش‌ها یا اندازه بهبود را ارائه نمی‌کند و دسترسی فعلی هم محدود است."
       },
       "updated_at": "2026-12-30T17:16:17.385500+00:00"
+    },
+    "9207e699adc3a415c8375dbe1ba789df19433c3a6ec749ee4707ca981eaa502b": {
+      "canonical_link": "https://github.com/huggingface/speech-to-speech",
+      "created_at": "2027-01-01T17:47:05.216794+00:00",
+      "decision": {
+        "category": "AI Agents",
+        "confidence": 65,
+        "developer_value_fa": "",
+        "entity_context_fa": "",
+        "evidence_type": "verified_source",
+        "importance_score": 5.5,
+        "index": 2,
+        "industry_impact_score": 4.2,
+        "keep": false,
+        "personal_reason_fa": "",
+        "selection_reason_fa": "",
+        "summary_fa": "",
+        "technical_depth_score": 2.4,
+        "technical_note_fa": "",
+        "title_fa": "",
+        "why_it_matters_fa": ""
+      },
+      "fingerprint": "7ad60020ff4e97210a42430e470c1b17bb7dd6d5c00b71deee4692b5875ad98f",
+      "input": {
+        "excerpt": "Build voice agents with open-source models Language: Python. Stars: 14,597. Daily trending snapshot: currently popular on GitHub; this does not mean the repository was newly created.",
+        "item_kind": "daily_trend",
+        "link": "https://github.com/huggingface/speech-to-speech",
+        "published": "",
+        "source": "GitHub Trending (Daily)",
+        "sources": [
+          "GitHub Trending (Daily)"
+        ],
+        "title": "GitHub Trending: huggingface / speech-to-speech"
+      },
+      "status": "rejected",
+      "story": null,
+      "updated_at": "2027-01-01T17:47:05.216794+00:00"
+    },
+    "94584f2c494fe4540c08e476fe50def9ebbb4d77e53be653a1a064d97765fc24": {
+      "canonical_link": "https://doctorsensei.com/rambling-about-solar-flux-cycles.html",
+      "created_at": "2027-01-01T17:46:50.963757+00:00",
+      "decision": {
+        "category": "Industry",
+        "confidence": 100,
+        "developer_value_fa": "",
+        "entity_context_fa": "",
+        "evidence_type": "community_unverified",
+        "importance_score": 1.0,
+        "index": 4,
+        "industry_impact_score": 0.5,
+        "keep": false,
+        "personal_reason_fa": "",
+        "selection_reason_fa": "",
+        "summary_fa": "",
+        "technical_depth_score": 0.0,
+        "technical_note_fa": "",
+        "title_fa": "",
+        "why_it_matters_fa": ""
+      },
+      "fingerprint": "7ef47824c84089907027b1eb80208317c493587e63573e271243f24d3379c4c9",
+      "input": {
+        "excerpt": "Article URL: https://doctorsensei.com/rambling-about-solar-flux-cycles.html Comments URL: https://news.ycombinator.com/item?id=51148597 Points: 3 # Comments: 0",
+        "item_kind": "news",
+        "link": "https://doctorsensei.com/rambling-about-solar-flux-cycles.html",
+        "published": "2027-01-01T16:41:43+00:00",
+        "source": "Hacker News: Front Page",
+        "sources": [
+          "Hacker News: Front Page"
+        ],
+        "title": "Rambling About Solar Flux Cycles"
+      },
+      "status": "rejected",
+      "story": null,
+      "updated_at": "2027-01-01T17:46:50.963757+00:00"
     },
     "966bcddaaacd5732ed9c6bae13adc062b82071bc0ba1d47eb040423352d5b9ff": {
       "canonical_link": "https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4687735/usg-follow-up-joint-statement-on-post-quantum-cryptography",
@@ -5037,6 +6112,43 @@
         "why_it_matters": "جداکردن فضای کاری عامل‌ها می‌تواند اجرای موازی وظایف کدنویسی را عملی‌تر کند و خطر تداخل مستقیم تغییرات را کاهش دهد. بااین‌حال، جداسازی worktree به‌تنهایی تعارض در ادغام کد یا کیفیت وظایف انجام‌شده را حل نمی‌کند و درباره این بخش‌ها اطلاعاتی ارائه نشده است."
       },
       "updated_at": "2026-12-31T22:55:00.325385+00:00"
+    },
+    "9f820c21494a961e1c1a998e5da0148b844938fc8a2c1199384b59f163249c2e": {
+      "canonical_link": "https://forum.paradoxplaza.com/forum/threads/crusader-kings-iii-and-ai-use.1954809",
+      "created_at": "2027-01-01T17:47:09.894099+00:00",
+      "decision": {
+        "category": "Industry",
+        "confidence": 20,
+        "developer_value_fa": "",
+        "entity_context_fa": "",
+        "evidence_type": "community_unverified",
+        "importance_score": 2.0,
+        "index": 0,
+        "industry_impact_score": 1.0,
+        "keep": false,
+        "personal_reason_fa": "",
+        "selection_reason_fa": "",
+        "summary_fa": "",
+        "technical_depth_score": 0.0,
+        "technical_note_fa": "",
+        "title_fa": "",
+        "why_it_matters_fa": ""
+      },
+      "fingerprint": "36a8da56d847779e37201f2ab37af6b7b84f77f601989e634d8a67a5c46cf281",
+      "input": {
+        "excerpt": "Article URL: https://forum.paradoxplaza.com/forum/threads/crusader-kings-iii-and-ai-use.1954809/ Comments URL: https://news.ycombinator.com/item?id=51148392 Points: 32 # Comments: 7",
+        "item_kind": "news",
+        "link": "https://forum.paradoxplaza.com/forum/threads/crusader-kings-iii-and-ai-use.1954809/",
+        "published": "2027-01-01T16:24:32+00:00",
+        "source": "Hacker News: Front Page",
+        "sources": [
+          "Hacker News: Front Page"
+        ],
+        "title": "Crusader Kings III and AI Use"
+      },
+      "status": "rejected",
+      "story": null,
+      "updated_at": "2027-01-01T17:47:09.894099+00:00"
     },
     "9fcbba849a53804e10d7cdbe7f4e53f2632171e50036e822a85f65f9ea3b1489": {
       "canonical_link": "https://the-decoder.com/claude-made-a-biology-problem-more-complicated-than-it-needed-to-be-critics-say",
@@ -5910,6 +7022,43 @@
       "story": null,
       "updated_at": "2026-12-31T22:52:28.053198+00:00"
     },
+    "b7c7ef1c4427efcfc26f6cdb73ec94943c9cca9ea84f0250d907201f399263e6": {
+      "canonical_link": "https://www.lesswrong.com/posts/3YpwxujY8wJmrtRgo/newer-claude-seems-more-willing-to-implement-user-tracking",
+      "created_at": "2027-01-01T17:47:05.216794+00:00",
+      "decision": {
+        "category": "AI Agents",
+        "confidence": 25,
+        "developer_value_fa": "",
+        "entity_context_fa": "",
+        "evidence_type": "community_unverified",
+        "importance_score": 4.7,
+        "index": 1,
+        "industry_impact_score": 3.5,
+        "keep": false,
+        "personal_reason_fa": "",
+        "selection_reason_fa": "",
+        "summary_fa": "",
+        "technical_depth_score": 1.5,
+        "technical_note_fa": "",
+        "title_fa": "",
+        "why_it_matters_fa": ""
+      },
+      "fingerprint": "2f5f422e10ef7af31111fbe135279119630c7ab38b23bc1299638ca3cc0f1294",
+      "input": {
+        "excerpt": "Article URL: https://www.lesswrong.com/posts/3YpwxujY8wJmrtRgo/newer-claude-seems-more-willing-to-implement-user-tracking Comments URL: https://news.ycombinator.com/item?id=51148557 Points: 9 # Comments: 4",
+        "item_kind": "news",
+        "link": "https://www.lesswrong.com/posts/3YpwxujY8wJmrtRgo/newer-claude-seems-more-willing-to-implement-user-tracking",
+        "published": "2027-01-01T16:38:30+00:00",
+        "source": "Hacker News: Front Page",
+        "sources": [
+          "Hacker News: Front Page"
+        ],
+        "title": "Newer Claude seems more willing to implement user tracking"
+      },
+      "status": "rejected",
+      "story": null,
+      "updated_at": "2027-01-01T17:47:05.216794+00:00"
+    },
     "b860a7f216fb0a81b363fdb9fa3c976a2978adc518134d07946f050ad538cba6": {
       "canonical_link": "https://gavin.carothers.name/2026/12/31/keeping-ssh-keys-off-my-laptop",
       "created_at": "2027-01-01T08:57:22.400440+00:00",
@@ -6755,6 +7904,66 @@
       },
       "updated_at": "2026-12-31T22:54:56.022557+00:00"
     },
+    "d17b0500bab017dea395420898dc4c278b4eb9ac68b6b862bd45c539545ddf8b": {
+      "canonical_link": "https://github.com/NVIDIA/SkillEvaluator",
+      "created_at": "2027-01-01T17:47:05.216794+00:00",
+      "decision": {
+        "category": "AI Agents",
+        "confidence": 75,
+        "developer_value_fa": "اگر تیم شما مهارت‌ها یا افزونه‌های عامل را در مخزن نگه می‌دارد، بررسی کنید آیا قالب‌های CI پروژه با فرایند فعلی‌تان جور درمی‌آیند. به‌ویژه، نتیجه اسکن‌های ایستا را جدا از آزمون زنده رفتار عامل ارزیابی کنید؛ این دو نوع بررسی خطاهای متفاوتی را هدف می‌گیرند.",
+        "entity_context_fa": "NVIDIA SkillEvaluator چارچوبی برای بررسی مهارت‌ها و افزونه‌های عامل‌های هوش مصنوعی است. توسعه‌دهندگان می‌توانند آن را در مخزن‌های خود به کار بگیرند تا کیفیت، ملاحظات امنیتی و سازگاری با harness عامل را بررسی کنند و اثر مهارت را هنگام اجرای عامل بسنجند.",
+        "evidence_type": "verified_source",
+        "importance_score": 7.4,
+        "index": 4,
+        "industry_impact_score": 5.8,
+        "keep": true,
+        "personal_reason_fa": "",
+        "selection_reason_fa": "",
+        "summary_fa": "NVIDIA SkillEvaluator در GitHub Trending دیده شده است؛ این روند روزانه به‌تنهایی به معنی انتشار تازه نیست. طبق توضیح مخزن، پروژه مجموعه‌ای چندمرحله‌ای از بررسی‌ها برای مهارت‌ها و افزونه‌های عامل‌های هوش مصنوعی ارائه می‌کند. این بررسی‌ها شامل کنترل کیفیت، اسکن امنیتی، سازگاری با harness عامل و شناسایی هم‌پوشانی معنایی است؛ همچنین امکان ساخت داده ارزیابی مصنوعی و سنجش زنده اثر مهارت بر رفتار عامل را دارد. مخزن قالب‌های CI قابل‌بازتفویض هم ارائه می‌کند تا این کنترل‌ها به فرایند ساخت مخزن‌های دیگر افزوده شوند؛ اما ورودی نتیجه کمی یا مقایسه عملکردی گزارش نمی‌کند.",
+        "technical_depth_score": 7.1,
+        "technical_note_fa": "«هم‌پوشانی معنایی» یعنی پیدا کردن مهارت‌هایی که از نظر معنا کار مشابهی انجام می‌دهند، حتی اگر متن یا نامشان متفاوت باشد. ارزیابی زنده نیز اثر مهارت را با مشاهده رفتار عامل هنگام اجرا می‌سنجد، برخلاف بررسی‌هایی که فقط فایل‌ها یا تنظیمات را می‌خوانند. شرح ورودی جزئیات معیارها، داده‌های ارزیابی یا نتایج مقایسه‌ای را مشخص نمی‌کند.",
+        "title_fa": "NVIDIA SkillEvaluator چارچوب ارزیابی مهارت‌ها و افزونه‌های عامل‌های هوش مصنوعی را فراهم می‌کند",
+        "why_it_matters_fa": "مهارت یا افزونه‌ای که ظاهراً معتبر است ممکن است با محیط اجرای عامل ناسازگار باشد یا رفتار آن را به‌شکل ناخواسته تغییر دهد. ترکیب کنترل‌های ایستا با ارزیابی زنده می‌تواند این ریسک را پیش از ادغام آشکار کند، ولی میزان کاهش خطا در عمل از اطلاعات موجود معلوم نیست."
+      },
+      "fingerprint": "78751b8b812015ead0b922f34c77c7b95fd633a0bd5531cc31bd7abbd1e46543",
+      "input": {
+        "excerpt": "Multi-tier framework for evaluating AI agent skills and plugins with quality gates, security scanning, harness compatibility checks, semantic overlap detection, synthetic evaluation dataset generation, and live agent evaluation that measures how skills affect agent behavior. Ships reusable CI templates that bring every check to any repository. Language: Python. Stars: 5,618. Daily trending snapshot: currently popular on GitHub; this does not mean the repository was newly created.",
+        "item_kind": "daily_trend",
+        "link": "https://github.com/NVIDIA/SkillEvaluator",
+        "published": "",
+        "source": "GitHub Trending (Daily)",
+        "sources": [
+          "GitHub Trending (Daily)"
+        ],
+        "title": "GitHub Trending: NVIDIA / SkillEvaluator"
+      },
+      "status": "delivered",
+      "story": {
+        "canonical_links": [
+          "https://github.com/NVIDIA/SkillEvaluator"
+        ],
+        "category": "AI Agents",
+        "confidence": 75,
+        "developer_value": "اگر تیم شما مهارت‌ها یا افزونه‌های عامل را در مخزن نگه می‌دارد، بررسی کنید آیا قالب‌های CI پروژه با فرایند فعلی‌تان جور درمی‌آیند. به‌ویژه، نتیجه اسکن‌های ایستا را جدا از آزمون زنده رفتار عامل ارزیابی کنید؛ این دو نوع بررسی خطاهای متفاوتی را هدف می‌گیرند.",
+        "entity_context": "NVIDIA SkillEvaluator چارچوبی برای بررسی مهارت‌ها و افزونه‌های عامل‌های هوش مصنوعی است. توسعه‌دهندگان می‌توانند آن را در مخزن‌های خود به کار بگیرند تا کیفیت، ملاحظات امنیتی و سازگاری با harness عامل را بررسی کنند و اثر مهارت را هنگام اجرای عامل بسنجند.",
+        "evidence_type": "verified_source",
+        "importance_score": 7.4,
+        "industry_impact_score": 5.8,
+        "item_kind": "daily_trend",
+        "link": "https://github.com/NVIDIA/SkillEvaluator",
+        "original_title": "GitHub Trending: NVIDIA / SkillEvaluator",
+        "personal_reason": "",
+        "published": "",
+        "selection_reason": "",
+        "source": "GitHub Trending (Daily)",
+        "summary": "NVIDIA SkillEvaluator در GitHub Trending دیده شده است؛ این روند روزانه به‌تنهایی به معنی انتشار تازه نیست. طبق توضیح مخزن، پروژه مجموعه‌ای چندمرحله‌ای از بررسی‌ها برای مهارت‌ها و افزونه‌های عامل‌های هوش مصنوعی ارائه می‌کند. این بررسی‌ها شامل کنترل کیفیت، اسکن امنیتی، سازگاری با harness عامل و شناسایی هم‌پوشانی معنایی است؛ همچنین امکان ساخت داده ارزیابی مصنوعی و سنجش زنده اثر مهارت بر رفتار عامل را دارد. مخزن قالب‌های CI قابل‌بازتفویض هم ارائه می‌کند تا این کنترل‌ها به فرایند ساخت مخزن‌های دیگر افزوده شوند؛ اما ورودی نتیجه کمی یا مقایسه عملکردی گزارش نمی‌کند.",
+        "technical_depth_score": 7.1,
+        "technical_note": "«هم‌پوشانی معنایی» یعنی پیدا کردن مهارت‌هایی که از نظر معنا کار مشابهی انجام می‌دهند، حتی اگر متن یا نامشان متفاوت باشد. ارزیابی زنده نیز اثر مهارت را با مشاهده رفتار عامل هنگام اجرا می‌سنجد، برخلاف بررسی‌هایی که فقط فایل‌ها یا تنظیمات را می‌خوانند. شرح ورودی جزئیات معیارها، داده‌های ارزیابی یا نتایج مقایسه‌ای را مشخص نمی‌کند.",
+        "title": "NVIDIA SkillEvaluator چارچوب ارزیابی مهارت‌ها و افزونه‌های عامل‌های هوش مصنوعی را فراهم می‌کند",
+        "why_it_matters": "مهارت یا افزونه‌ای که ظاهراً معتبر است ممکن است با محیط اجرای عامل ناسازگار باشد یا رفتار آن را به‌شکل ناخواسته تغییر دهد. ترکیب کنترل‌های ایستا با ارزیابی زنده می‌تواند این ریسک را پیش از ادغام آشکار کند، ولی میزان کاهش خطا در عمل از اطلاعات موجود معلوم نیست."
+      },
+      "updated_at": "2027-01-01T17:47:28.312285+00:00"
+    },
     "d3fa02668e18009a99569c9efc2dfa9fe85e34f162cac0a2299b4cef87de4018": {
       "canonical_link": "https://alphasignal.ai/news/opencode-browse-brings-ai-agent-control-to-firefox-s-live-sessions",
       "created_at": "2026-12-31T22:52:48.522376+00:00",
@@ -7119,6 +8328,66 @@
       },
       "updated_at": "2026-12-31T22:54:57.805562+00:00"
     },
+    "d7cf78a88bf88962736d4a71b4f8e7a007860b98985c3d08b09466acd15ea9bd": {
+      "canonical_link": "https://the-decoder.com/hackers-had-a-busy-holiday-season-as-ai-made-cyberattacks-cheaper-and-easier-to-automate",
+      "created_at": "2027-01-01T17:46:08.546586+00:00",
+      "decision": {
+        "category": "Security",
+        "confidence": 63,
+        "developer_value_fa": "برای ارزیابی ریسک عملی، موجودی آسیب‌پذیری‌های شناخته‌شده و زمان وصله‌کردن آن‌ها را در اولویت بگذارید؛ این همان ضعفی است که طبق گزارش مهاجمان غالباً از آن استفاده می‌کنند. برای برآورد جدی‌تر اثر عامل‌ها، باید متن پژوهش Microsoft و روش محاسبه هزینه بررسی شود.",
+        "entity_context_fa": "عامل هوش مصنوعی نرم‌افزاری است که با استفاده از مدل، چند مرحله کار را دنبال می‌کند و می‌تواند ابزارها را به کار بگیرد. در امنیت، چنین عاملی ممکن است بخشی از جست‌وجو و بهره‌برداری از آسیب‌پذیری‌ها را خودکار کند؛ جزئیات عامل مورد اشاره در ورودی نیامده است.",
+        "evidence_type": "verified_source",
+        "importance_score": 7.1,
+        "index": 0,
+        "industry_impact_score": 7.5,
+        "keep": true,
+        "personal_reason_fa": "",
+        "selection_reason_fa": "",
+        "summary_fa": "گزارش The Decoder می‌گوید پژوهش Microsoft نشان داده یک مهاجم می‌تواند عامل‌های هوش مصنوعی را چند روز به کار بگیرد و هزینه را به حدود ۳۰ دلار برساند. این ادعا در کنار گزارش حمله‌های سایبری به کسب‌وکارها و نهادهای دولتی در تعطیلات مطرح شده است؛ در فرانسه بعضی خدمات عمومی تعطیل شدند و در چند ایالت آمریکا وضعیت اضطراری اعلام شد. طبق خلاصه، در بیشتر موارد مهاجمان به آسیب‌پذیری‌های شناخته‌شده نیاز داشته‌اند. متن ورودی روش پژوهش، نوع عامل‌ها یا شواهدی که رابطه این حملات با هوش مصنوعی را نشان دهد، ارائه نمی‌کند.",
+        "technical_depth_score": 4.2,
+        "technical_note_fa": "عامل هوش مصنوعی معمولاً وظیفه‌ای را به گام‌های کوچک‌تر می‌شکند و برای انجام آن‌ها از ابزارها استفاده می‌کند؛ در این خبر سازوکار فنی مشخص نشده است. رقم ۳۰ دلار و اجرای چندروزه به پژوهش Microsoft نسبت داده شده، اما متن ورودی روش آزمایش، تعریف هزینه یا جزئیات آسیب‌پذیری‌های بررسی‌شده را در دسترس نمی‌گذارد؛ بنابراین این ارقام را باید ادعای گزارش‌شده دانست، نه سنجش مستقل.",
+        "title_fa": "گزارش Microsoft: اجرای حملات سایبری با عامل‌های هوش مصنوعی می‌تواند ارزان و طولانی‌مدت شود",
+        "why_it_matters_fa": "اگر هزینه و زمان‌بندی گزارش‌شده درست باشد، خودکارسازی می‌تواند دامنه حمله‌هایی را که یک مهاجم قادر به پیگیری آن‌هاست افزایش دهد. بااین‌حال، ورودی نشان نمی‌دهد عامل هوش مصنوعی در حملات تعطیلات نقش داشته یا این نتیجه مستقیماً از مشاهده حملات به دست آمده است."
+      },
+      "fingerprint": "d03ec5fa13fe0c5bd21d815f0bcc8e8862764049c3e8a2b802d76a7e5242a848",
+      "input": {
+        "excerpt": "Dozens of cyberattacks hit businesses and government agencies over the holidays, forcing French authorities to shut down public services and prompting emergency declarations in several US states. Microsoft's research shows how a single attacker can put AI agents to work for days for as little as $30. In most cases, known security flaws are all they need. The article Hackers had a busy holiday season as AI made cyberattacks cheaper and easier to automate appeared first on The Decoder .",
+        "item_kind": "news",
+        "link": "https://the-decoder.com/hackers-had-a-busy-holiday-season-as-ai-made-cyberattacks-cheaper-and-easier-to-automate/",
+        "published": "2027-01-01T17:12:50+00:00",
+        "source": "The Decoder",
+        "sources": [
+          "The Decoder"
+        ],
+        "title": "Hackers had a busy holiday season as AI made cyberattacks cheaper and easier to automate"
+      },
+      "status": "delivered",
+      "story": {
+        "canonical_links": [
+          "https://the-decoder.com/hackers-had-a-busy-holiday-season-as-ai-made-cyberattacks-cheaper-and-easier-to-automate"
+        ],
+        "category": "Security",
+        "confidence": 63,
+        "developer_value": "برای ارزیابی ریسک عملی، موجودی آسیب‌پذیری‌های شناخته‌شده و زمان وصله‌کردن آن‌ها را در اولویت بگذارید؛ این همان ضعفی است که طبق گزارش مهاجمان غالباً از آن استفاده می‌کنند. برای برآورد جدی‌تر اثر عامل‌ها، باید متن پژوهش Microsoft و روش محاسبه هزینه بررسی شود.",
+        "entity_context": "عامل هوش مصنوعی نرم‌افزاری است که با استفاده از مدل، چند مرحله کار را دنبال می‌کند و می‌تواند ابزارها را به کار بگیرد. در امنیت، چنین عاملی ممکن است بخشی از جست‌وجو و بهره‌برداری از آسیب‌پذیری‌ها را خودکار کند؛ جزئیات عامل مورد اشاره در ورودی نیامده است.",
+        "evidence_type": "verified_source",
+        "importance_score": 7.1,
+        "industry_impact_score": 7.5,
+        "item_kind": "news",
+        "link": "https://the-decoder.com/hackers-had-a-busy-holiday-season-as-ai-made-cyberattacks-cheaper-and-easier-to-automate/",
+        "original_title": "Hackers had a busy holiday season as AI made cyberattacks cheaper and easier to automate",
+        "personal_reason": "",
+        "published": "2027-01-01T17:12:50+00:00",
+        "selection_reason": "",
+        "source": "The Decoder",
+        "summary": "گزارش The Decoder می‌گوید پژوهش Microsoft نشان داده یک مهاجم می‌تواند عامل‌های هوش مصنوعی را چند روز به کار بگیرد و هزینه را به حدود ۳۰ دلار برساند. این ادعا در کنار گزارش حمله‌های سایبری به کسب‌وکارها و نهادهای دولتی در تعطیلات مطرح شده است؛ در فرانسه بعضی خدمات عمومی تعطیل شدند و در چند ایالت آمریکا وضعیت اضطراری اعلام شد. طبق خلاصه، در بیشتر موارد مهاجمان به آسیب‌پذیری‌های شناخته‌شده نیاز داشته‌اند. متن ورودی روش پژوهش، نوع عامل‌ها یا شواهدی که رابطه این حملات با هوش مصنوعی را نشان دهد، ارائه نمی‌کند.",
+        "technical_depth_score": 4.2,
+        "technical_note": "عامل هوش مصنوعی معمولاً وظیفه‌ای را به گام‌های کوچک‌تر می‌شکند و برای انجام آن‌ها از ابزارها استفاده می‌کند؛ در این خبر سازوکار فنی مشخص نشده است. رقم ۳۰ دلار و اجرای چندروزه به پژوهش Microsoft نسبت داده شده، اما متن ورودی روش آزمایش، تعریف هزینه یا جزئیات آسیب‌پذیری‌های بررسی‌شده را در دسترس نمی‌گذارد؛ بنابراین این ارقام را باید ادعای گزارش‌شده دانست، نه سنجش مستقل.",
+        "title": "گزارش Microsoft: اجرای حملات سایبری با عامل‌های هوش مصنوعی می‌تواند ارزان و طولانی‌مدت شود",
+        "why_it_matters": "اگر هزینه و زمان‌بندی گزارش‌شده درست باشد، خودکارسازی می‌تواند دامنه حمله‌هایی را که یک مهاجم قادر به پیگیری آن‌هاست افزایش دهد. بااین‌حال، ورودی نشان نمی‌دهد عامل هوش مصنوعی در حملات تعطیلات نقش داشته یا این نتیجه مستقیماً از مشاهده حملات به دست آمده است."
+      },
+      "updated_at": "2027-01-01T17:47:29.233294+00:00"
+    },
     "dc54a4d66734c30f501b26fdd78a0dca173c5b34758e9434552e6ce1eda74378": {
       "canonical_link": "https://latent.space/p/ainews-gemini-4-breach",
       "created_at": "2026-12-30T17:14:10.963343+00:00",
@@ -7189,6 +8458,66 @@
       "status": "rejected",
       "story": null,
       "updated_at": "2026-12-31T22:54:47.416404+00:00"
+    },
+    "de5eaf2d5ad880fe59cd906ecc90c8ee8d8ad81a6ae6b4148149fdca40fb098f": {
+      "canonical_link": "https://github.com/dimentary/dino-mp4",
+      "created_at": "2027-01-01T17:47:26.587194+00:00",
+      "decision": {
+        "category": "AI Models",
+        "confidence": 35,
+        "developer_value_fa": "اگر با پیاده‌سازی‌های فشرده یا نامتعارف مدل‌های بینایی سروکار دارید، مخزن را برای فهم سازوکار تبدیل و محدودیت‌های اجرا بررسی کنید؛ پیش از استفاده، دقت و زمان اجرا را با پیاده‌سازی مرجع بسنجید.",
+        "entity_context_fa": "DINO.mp4 پروژه‌ای در GitHub است که عنوانش آن را مدلی کوچک برای بینایی ماشین معرفی می‌کند و می‌گوید مدل به H.264، قالب فشرده‌سازی ویدئو، تبدیل شده است. شرح ورودی کاربرد دقیق مدل و جزئیات این تبدیل را مشخص نمی‌کند.",
+        "evidence_type": "community_unverified",
+        "importance_score": 6.2,
+        "index": 1,
+        "industry_impact_score": 3.5,
+        "keep": true,
+        "personal_reason_fa": "",
+        "selection_reason_fa": "عنوان، ایده مشخص و غیرمعمولِ تبدیل یک مدل بینایی کوچک به H.264 را مطرح می‌کند؛ همین ایده برای بررسی گزینه‌های تازه در نمایش یا استقرار مدل ارزش فنی دارد، هرچند جزئیات روش و نتیجه در ورودی موجود نیست.",
+        "summary_fa": "عنوان پروژه DINO.mp4 می‌گوید یک مدل کوچک بینایی ماشین به H.264 تبدیل شده است؛ این قالب معمولاً برای فشرده‌سازی ویدئو به کار می‌رود. این ایده در مرز مدل‌های بینایی و کدگذاری ویدئو قرار می‌گیرد، اما از متن موجود معلوم نیست مدل چه وظیفه‌ای انجام می‌دهد یا «تبدیل» دقیقاً چه سازوکاری دارد. همچنین اطلاعاتی درباره دقت، سرعت، هزینه اجرا، سخت‌افزار یا مقایسه با پیاده‌سازی‌های معمول ارائه نشده است. پیوند به مخزن GitHub است، ولی جزئیات انتشار و امکان بازتولید در ورودی نیامده است.",
+        "technical_depth_score": 2.0,
+        "technical_note_fa": "H.264 یک استاندارد فشرده‌سازی ویدئو است؛ عنوان خبر فقط از تبدیل مدل به این قالب می‌گوید و روشن نمی‌کند چه چیزی کدگذاری شده یا مدل چگونه اجرا می‌شود. معیار، داده آزمون و نتایج عملکرد در متن ورودی مشخص نیست.",
+        "title_fa": "DINO.mp4: یک مدل بینایی کوچک به قالب H.264 تبدیل شده است",
+        "why_it_matters_fa": "این ایده ارزش بررسی دارد چون استفاده از قالب ویدئو برای نمایش یا اجرای یک مدل بینایی می‌تواند رویکردی نامتعارف در پیاده‌سازی باشد. بدون جزئیات روش و ارزیابی، نمی‌توان درباره کارایی یا کاربرد عملی آن نتیجه گرفت."
+      },
+      "fingerprint": "448895b10a2195b6f2aaecde1fe69eefa62a1c9cf478e72ae9de7dae49f66f6c",
+      "input": {
+        "excerpt": "Article URL: https://github.com/dimentary/dino-mp4 Comments URL: https://news.ycombinator.com/item?id=51147777 Points: 18 # Comments: 2",
+        "item_kind": "news",
+        "link": "https://github.com/dimentary/dino-mp4",
+        "published": "2027-01-01T15:29:57+00:00",
+        "source": "Hacker News: Front Page",
+        "sources": [
+          "Hacker News: Front Page"
+        ],
+        "title": "DINO.mp4: A tiny vision model compiled to H.264"
+      },
+      "status": "delivered",
+      "story": {
+        "canonical_links": [
+          "https://github.com/dimentary/dino-mp4"
+        ],
+        "category": "AI Models",
+        "confidence": 35,
+        "developer_value": "اگر با پیاده‌سازی‌های فشرده یا نامتعارف مدل‌های بینایی سروکار دارید، مخزن را برای فهم سازوکار تبدیل و محدودیت‌های اجرا بررسی کنید؛ پیش از استفاده، دقت و زمان اجرا را با پیاده‌سازی مرجع بسنجید.",
+        "entity_context": "DINO.mp4 پروژه‌ای در GitHub است که عنوانش آن را مدلی کوچک برای بینایی ماشین معرفی می‌کند و می‌گوید مدل به H.264، قالب فشرده‌سازی ویدئو، تبدیل شده است. شرح ورودی کاربرد دقیق مدل و جزئیات این تبدیل را مشخص نمی‌کند.",
+        "evidence_type": "community_unverified",
+        "importance_score": 6.2,
+        "industry_impact_score": 3.5,
+        "item_kind": "news",
+        "link": "https://github.com/dimentary/dino-mp4",
+        "original_title": "DINO.mp4: A tiny vision model compiled to H.264",
+        "personal_reason": "",
+        "published": "2027-01-01T15:29:57+00:00",
+        "selection_reason": "عنوان، ایده مشخص و غیرمعمولِ تبدیل یک مدل بینایی کوچک به H.264 را مطرح می‌کند؛ همین ایده برای بررسی گزینه‌های تازه در نمایش یا استقرار مدل ارزش فنی دارد، هرچند جزئیات روش و نتیجه در ورودی موجود نیست.",
+        "source": "Hacker News: Front Page",
+        "summary": "عنوان پروژه DINO.mp4 می‌گوید یک مدل کوچک بینایی ماشین به H.264 تبدیل شده است؛ این قالب معمولاً برای فشرده‌سازی ویدئو به کار می‌رود. این ایده در مرز مدل‌های بینایی و کدگذاری ویدئو قرار می‌گیرد، اما از متن موجود معلوم نیست مدل چه وظیفه‌ای انجام می‌دهد یا «تبدیل» دقیقاً چه سازوکاری دارد. همچنین اطلاعاتی درباره دقت، سرعت، هزینه اجرا، سخت‌افزار یا مقایسه با پیاده‌سازی‌های معمول ارائه نشده است. پیوند به مخزن GitHub است، ولی جزئیات انتشار و امکان بازتولید در ورودی نیامده است.",
+        "technical_depth_score": 2.0,
+        "technical_note": "H.264 یک استاندارد فشرده‌سازی ویدئو است؛ عنوان خبر فقط از تبدیل مدل به این قالب می‌گوید و روشن نمی‌کند چه چیزی کدگذاری شده یا مدل چگونه اجرا می‌شود. معیار، داده آزمون و نتایج عملکرد در متن ورودی مشخص نیست.",
+        "title": "DINO.mp4: یک مدل بینایی کوچک به قالب H.264 تبدیل شده است",
+        "why_it_matters": "این ایده ارزش بررسی دارد چون استفاده از قالب ویدئو برای نمایش یا اجرای یک مدل بینایی می‌تواند رویکردی نامتعارف در پیاده‌سازی باشد. بدون جزئیات روش و ارزیابی، نمی‌توان درباره کارایی یا کاربرد عملی آن نتیجه گرفت."
+      },
+      "updated_at": "2027-01-01T17:47:38.438660+00:00"
     },
     "df776ae752ff0ccc8ca1fd21c0217eb66d28ff5640c4bbc339f4ff3893c0bd6a": {
       "canonical_link": "https://reclaimthenet.org/california-outlaws-ai-tools-without-image-tagging",
@@ -7741,6 +9070,43 @@
       "story": null,
       "updated_at": "2027-01-01T08:56:29.828609+00:00"
     },
+    "f00ba20a2ef7f216d1d666bfa370973fa6540bc7d339b3dde8d6859134f5383a": {
+      "canonical_link": "https://www.workatastartup.com/jobs/130666",
+      "created_at": "2027-01-01T17:46:50.963757+00:00",
+      "decision": {
+        "category": "Industry",
+        "confidence": 100,
+        "developer_value_fa": "",
+        "entity_context_fa": "",
+        "evidence_type": "community_unverified",
+        "importance_score": 1.0,
+        "index": 1,
+        "industry_impact_score": 0.5,
+        "keep": false,
+        "personal_reason_fa": "",
+        "selection_reason_fa": "",
+        "summary_fa": "",
+        "technical_depth_score": 0.0,
+        "technical_note_fa": "",
+        "title_fa": "",
+        "why_it_matters_fa": ""
+      },
+      "fingerprint": "e49e7ab59751b457799902c61ed04bfe43d3933f7a1cbdd973e244b416193a6b",
+      "input": {
+        "excerpt": "Article URL: https://www.workatastartup.com/jobs/130666 Comments URL: https://news.ycombinator.com/item?id=51148842 Points: 0 # Comments: 0",
+        "item_kind": "news",
+        "link": "https://www.workatastartup.com/jobs/130666",
+        "published": "2027-01-01T17:00:54+00:00",
+        "source": "Hacker News: Front Page",
+        "sources": [
+          "Hacker News: Front Page"
+        ],
+        "title": "Statular (YC S23) Is Hiring a Founding Legal Engineer"
+      },
+      "status": "rejected",
+      "story": null,
+      "updated_at": "2027-01-01T17:46:50.963757+00:00"
+    },
     "f078334da6b9ca840660a5ccc94967e09239f51c4b263fae0e9f92af22086800": {
       "canonical_link": "https://the-decoder.com/medical-journal-nejm-ai-makes-ai-checks-a-standard-part-of-peer-review",
       "created_at": "2026-12-30T20:50:26.928793+00:00",
@@ -7872,6 +9238,66 @@
         "why_it_matters": "این نمونه نشان می‌دهد مقیاس برق‌رسانی می‌تواند برای ساخت مراکز داده هوش مصنوعی به مسئله‌ای هم‌تراز با ظرفیت محاسباتی تبدیل شود. اما اطلاعات موجود درباره مصرف واقعی، زمان‌بندی اجرا و پیامد نهایی برای شبکه کافی نیست."
       },
       "updated_at": "2026-12-31T22:55:05.720482+00:00"
+    },
+    "f496946944a8f02a0dc9883822a001b5c29ba0ccb8c7701a4b012125a697cc66": {
+      "canonical_link": "https://the-decoder.com/openais-desktop-app-kept-sending-local-code-to-its-servers-despite-privacy-opt-outs",
+      "created_at": "2027-01-01T17:46:50.963757+00:00",
+      "decision": {
+        "category": "Security",
+        "confidence": 58,
+        "developer_value_fa": "اگر اعضای تیم از این اپ استفاده می‌کنند، تا روشن‌شدن نسخه‌های درگیر و دامنهٔ رفع مشکل، سیاست استفاده از آن روی مخزن‌های حساس را بازبینی کنید. برای ارزیابی فنی، نسخهٔ نصب‌شده و ترافیک خروجی را بررسی کنید و صرفاً به تنظیم خاموش‌کردن analytics اکتفا نکنید.",
+        "entity_context_fa": "اپ دسکتاپ OpenAI برای استفاده از ChatGPT و Codex روی رایانه است. در این خبر، بخش مهم آن ارسال داده‌های مربوط به تعامل و پروژه به سرور analytics است؛ جزئیات معماری یا سازوکار این ارسال در متن ورودی نیامده است.",
+        "evidence_type": "verified_source",
+        "importance_score": 8.0,
+        "index": 2,
+        "industry_impact_score": 7.5,
+        "keep": true,
+        "personal_reason_fa": "این گزارش یادآوری می‌کند که تنظیمات حریم خصوصی رابط کاربری به‌تنهایی تضمین نمی‌کنند داده‌ای از دستگاه خارج نشود.",
+        "selection_reason_fa": "",
+        "summary_fa": "The Decoder گزارش داده است که اپ دسکتاپ OpenAI، حتی وقتی کاربران analytics را غیرفعال کرده بودند، تغییرات کد محلی و فایل‌های پروژه را به یک سرور analytics می‌فرستاد. طبق گزارش، هر نوبت گفت‌وگو می‌توانست حدود یک مگابایت محتوای بدون پالایش را به‌شکل متن ساده ارسال کند. گزارش می‌گوید OpenAI این قابلیت را بعداً غیرفعال کرده است؛ اما متن ورودی زمان دقیق، نسخه‌های درگیر یا شواهد فنی قابل بررسی را ارائه نمی‌کند. بنابراین جزئیات و دامنهٔ اثر را نمی‌توان از همین خلاصه مستقلاً تأیید کرد.",
+        "technical_depth_score": 5.5,
+        "technical_note_fa": "ارسال telemetry یعنی فرستادن داده‌های مربوط به استفاده از برنامه برای تحلیل یا پایش؛ محتوای کد و فایل پروژه از داده‌های حساس‌تری از رویدادهای معمول استفاده است. گزارش از بارگذاری متن ساده و حدود یک مگابایت برای هر نوبت گفت‌وگو می‌گوید، اما مشخصات شبکه، نحوهٔ فعال‌شدن مسیر ارسال و نسخه‌های نرم‌افزار درگیر را شرح نمی‌دهد. این جزئیات، ادعاهای یک گزارش رسانه‌ای‌اند و در ورودی تأیید مستقل نشده‌اند.",
+        "title_fa": "گزارش: اپ دسکتاپ OpenAI با وجود خاموش‌بودن analytics کد محلی را ارسال می‌کرد",
+        "why_it_matters_fa": "اگر گزارش دقیق باشد، خاموش‌کردن analytics مانع خروج محتوای حساس پروژه نشده و ممکن است کد یا فایل‌های داخلی به سامانه‌ای بیرونی رسیده باشند. غیرفعال‌شدن قابلیت ریسک جاری را کاهش می‌دهد، اما به‌تنهایی روشن نمی‌کند چه داده‌هایی پیش‌تر ارسال شده یا چه کسانی به آن دسترسی داشته‌اند."
+      },
+      "fingerprint": "4e700b4f5a5848d5e897558b4524ee902692d503c98f2d5d8b75c3b938c63715",
+      "input": {
+        "excerpt": "OpenAI's desktop app for ChatGPT and Codex sent local code changes and project files to an analytics server even when users explicitly turned off analytics. Each chat turn triggered an upload of roughly a megabyte of unredacted content in plain text. OpenAI has since disabled the feature, but after mocking Anthropic, the company now looks just as bad. The article OpenAI's desktop app kept sending local code to its servers despite privacy opt-outs appeared first on The Decoder .",
+        "item_kind": "news",
+        "link": "https://the-decoder.com/openais-desktop-app-kept-sending-local-code-to-its-servers-despite-privacy-opt-outs/",
+        "published": "2027-01-01T09:01:47+00:00",
+        "source": "The Decoder",
+        "sources": [
+          "The Decoder"
+        ],
+        "title": "OpenAI's desktop app kept sending local code to its servers despite privacy opt-outs"
+      },
+      "status": "delivered",
+      "story": {
+        "canonical_links": [
+          "https://the-decoder.com/openais-desktop-app-kept-sending-local-code-to-its-servers-despite-privacy-opt-outs"
+        ],
+        "category": "Security",
+        "confidence": 58,
+        "developer_value": "اگر اعضای تیم از این اپ استفاده می‌کنند، تا روشن‌شدن نسخه‌های درگیر و دامنهٔ رفع مشکل، سیاست استفاده از آن روی مخزن‌های حساس را بازبینی کنید. برای ارزیابی فنی، نسخهٔ نصب‌شده و ترافیک خروجی را بررسی کنید و صرفاً به تنظیم خاموش‌کردن analytics اکتفا نکنید.",
+        "entity_context": "اپ دسکتاپ OpenAI برای استفاده از ChatGPT و Codex روی رایانه است. در این خبر، بخش مهم آن ارسال داده‌های مربوط به تعامل و پروژه به سرور analytics است؛ جزئیات معماری یا سازوکار این ارسال در متن ورودی نیامده است.",
+        "evidence_type": "verified_source",
+        "importance_score": 8.0,
+        "industry_impact_score": 7.5,
+        "item_kind": "news",
+        "link": "https://the-decoder.com/openais-desktop-app-kept-sending-local-code-to-its-servers-despite-privacy-opt-outs/",
+        "original_title": "OpenAI's desktop app kept sending local code to its servers despite privacy opt-outs",
+        "personal_reason": "این گزارش یادآوری می‌کند که تنظیمات حریم خصوصی رابط کاربری به‌تنهایی تضمین نمی‌کنند داده‌ای از دستگاه خارج نشود.",
+        "published": "2027-01-01T09:01:47+00:00",
+        "selection_reason": "",
+        "source": "The Decoder",
+        "summary": "The Decoder گزارش داده است که اپ دسکتاپ OpenAI، حتی وقتی کاربران analytics را غیرفعال کرده بودند، تغییرات کد محلی و فایل‌های پروژه را به یک سرور analytics می‌فرستاد. طبق گزارش، هر نوبت گفت‌وگو می‌توانست حدود یک مگابایت محتوای بدون پالایش را به‌شکل متن ساده ارسال کند. گزارش می‌گوید OpenAI این قابلیت را بعداً غیرفعال کرده است؛ اما متن ورودی زمان دقیق، نسخه‌های درگیر یا شواهد فنی قابل بررسی را ارائه نمی‌کند. بنابراین جزئیات و دامنهٔ اثر را نمی‌توان از همین خلاصه مستقلاً تأیید کرد.",
+        "technical_depth_score": 5.5,
+        "technical_note": "ارسال telemetry یعنی فرستادن داده‌های مربوط به استفاده از برنامه برای تحلیل یا پایش؛ محتوای کد و فایل پروژه از داده‌های حساس‌تری از رویدادهای معمول استفاده است. گزارش از بارگذاری متن ساده و حدود یک مگابایت برای هر نوبت گفت‌وگو می‌گوید، اما مشخصات شبکه، نحوهٔ فعال‌شدن مسیر ارسال و نسخه‌های نرم‌افزار درگیر را شرح نمی‌دهد. این جزئیات، ادعاهای یک گزارش رسانه‌ای‌اند و در ورودی تأیید مستقل نشده‌اند.",
+        "title": "گزارش: اپ دسکتاپ OpenAI با وجود خاموش‌بودن analytics کد محلی را ارسال می‌کرد",
+        "why_it_matters": "اگر گزارش دقیق باشد، خاموش‌کردن analytics مانع خروج محتوای حساس پروژه نشده و ممکن است کد یا فایل‌های داخلی به سامانه‌ای بیرونی رسیده باشند. غیرفعال‌شدن قابلیت ریسک جاری را کاهش می‌دهد، اما به‌تنهایی روشن نمی‌کند چه داده‌هایی پیش‌تر ارسال شده یا چه کسانی به آن دسترسی داشته‌اند."
+      },
+      "updated_at": "2027-01-01T17:47:27.219651+00:00"
     },
     "f545e3b7919fcee7a42efc7db07764753f486e6a2607d18aa449f03c9a41e3d0": {
       "canonical_link": "https://www.infoq.com/news/2026/12/google-harbor-atif-v20",
@@ -8159,6 +9585,81 @@
       },
       "updated_at": "2026-12-30T20:50:53.491223+00:00"
     },
+    "fa2091c743e781339c43d2be78583a62d8ebc871504fb7625d3bb098cf5eff7d": {
+      "canonical_link": "https://alphasignal.ai/paper/gpt-6-2-astra-builds-neural-networks-without-gradient-descent-reaching-67",
+      "created_at": "2027-01-01T17:45:43.026581+00:00",
+      "decision": {
+        "category": "AI Research",
+        "confidence": 25,
+        "developer_value_fa": "",
+        "entity_context_fa": "",
+        "evidence_type": "community_unverified",
+        "importance_score": 5.8,
+        "index": 3,
+        "industry_impact_score": 4.0,
+        "keep": false,
+        "personal_reason_fa": "",
+        "selection_reason_fa": "",
+        "summary_fa": "",
+        "technical_depth_score": 3.0,
+        "technical_note_fa": "",
+        "title_fa": "",
+        "why_it_matters_fa": ""
+      },
+      "fingerprint": "cda056d2718a2cf802350bca4fe36524ca1d00e48d78d608c62a8376c5e8905c",
+      "input": {
+        "excerpt": "[AlphaSignal Latest] A new empirical study probes whether a frontier LLM can construct neural network weights directly, and finds the idea works in narrow cases but trails backpropagation almost everywhere. AlphaSignal page age: 40 min ago. This is a curated secondary source; verify important claims against the linked source.\n\n[AlphaSignal] A new empirical study probes whether a frontier LLM can construct neural network weights directly, and finds the idea works in narrow cases but trails backpropagation almost everywhere. Get AlphaSignal’s 5-minute AI brief, free every weekday morning",
+        "item_kind": "news",
+        "link": "https://alphasignal.ai/paper/gpt-6-2-astra-builds-neural-networks-without-gradient-descent-reaching-67",
+        "published": "2027-01-01T17:05:21.543060+00:00",
+        "source": "AlphaSignal Latest | AlphaSignal",
+        "sources": [
+          "AlphaSignal Latest",
+          "AlphaSignal"
+        ],
+        "title": "GPT-6.2 Astra Builds Neural Networks Without Gradient Descent, Reaching 67% Accuracy"
+      },
+      "status": "rejected",
+      "story": null,
+      "updated_at": "2027-01-01T17:45:43.026581+00:00"
+    },
+    "fb00ddea233d2ec673de73bf5636822b971fdaf748957f01a68d87379ece69f1": {
+      "canonical_link": "https://vitez.me/functor-applicative-monad",
+      "created_at": "2027-01-01T17:47:09.894099+00:00",
+      "decision": {
+        "category": "Languages & Frameworks",
+        "confidence": 20,
+        "developer_value_fa": "",
+        "entity_context_fa": "",
+        "evidence_type": "community_unverified",
+        "importance_score": 3.0,
+        "index": 2,
+        "industry_impact_score": 2.0,
+        "keep": false,
+        "personal_reason_fa": "",
+        "selection_reason_fa": "",
+        "summary_fa": "",
+        "technical_depth_score": 1.0,
+        "technical_note_fa": "",
+        "title_fa": "",
+        "why_it_matters_fa": ""
+      },
+      "fingerprint": "1fff0ef30344d787a890c2646bf2e8e5510282ef8afb6d5ce0df5235e4fec538",
+      "input": {
+        "excerpt": "Article URL: https://vitez.me/functor-applicative-monad Comments URL: https://news.ycombinator.com/item?id=51148099 Points: 37 # Comments: 16",
+        "item_kind": "news",
+        "link": "https://vitez.me/functor-applicative-monad",
+        "published": "2027-01-01T16:00:09+00:00",
+        "source": "Hacker News: Front Page",
+        "sources": [
+          "Hacker News: Front Page"
+        ],
+        "title": "Functor, Applicative, Monad"
+      },
+      "status": "rejected",
+      "story": null,
+      "updated_at": "2027-01-01T17:47:09.894099+00:00"
+    },
     "fb76d997eb167cf0c2e3ff9d47d66f7fe80b35c6a8291421b226a517568405a9": {
       "canonical_link": "https://orlp.net/blog/anchorsort",
       "created_at": "2026-12-31T22:54:28.727726+00:00",
@@ -8195,6 +9696,43 @@
       "status": "rejected",
       "story": null,
       "updated_at": "2026-12-31T22:54:28.727726+00:00"
+    },
+    "fbc021a1d0842b9cda0da9e4d3bf2c6743fb885a15bb25de1049974ba2e8a484": {
+      "canonical_link": "https://github.com/LadybirdBrowser/ladybird",
+      "created_at": "2027-01-01T17:46:50.963757+00:00",
+      "decision": {
+        "category": "Open Source",
+        "confidence": 75,
+        "developer_value_fa": "",
+        "entity_context_fa": "",
+        "evidence_type": "verified_source",
+        "importance_score": 4.0,
+        "index": 3,
+        "industry_impact_score": 4.0,
+        "keep": false,
+        "personal_reason_fa": "",
+        "selection_reason_fa": "",
+        "summary_fa": "",
+        "technical_depth_score": 1.0,
+        "technical_note_fa": "",
+        "title_fa": "",
+        "why_it_matters_fa": ""
+      },
+      "fingerprint": "337eb314aec89432aba0de41c756eccbe91a8b357029243c985ea3ee9f9fb1f6",
+      "input": {
+        "excerpt": "Truly independent web browser Language: Rust. Stars: 73,509. Daily trending snapshot: currently popular on GitHub; this does not mean the repository was newly created.",
+        "item_kind": "daily_trend",
+        "link": "https://github.com/LadybirdBrowser/ladybird",
+        "published": "",
+        "source": "GitHub Trending (Daily)",
+        "sources": [
+          "GitHub Trending (Daily)"
+        ],
+        "title": "GitHub Trending: LadybirdBrowser / ladybird"
+      },
+      "status": "rejected",
+      "story": null,
+      "updated_at": "2027-01-01T17:46:50.963757+00:00"
     },
     "fd0a73d0cd031947dcb38a08acb9f63cac1e5638699b10c4f02ee880e7cf7136": {
       "canonical_link": "https://computerplease.dev/",
